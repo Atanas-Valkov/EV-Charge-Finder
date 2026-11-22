@@ -159,6 +159,34 @@ namespace EVChargeFinder.Data.Migrations
                     b.ToTable("Connectors");
                 });
 
+            modelBuilder.Entity("EVChargeFinder.Data.DbModels.FavoriteStations", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ChargingStationId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("Type")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ChargingStationId");
+
+                    b.HasIndex("UserId", "ChargingStationId")
+                        .IsUnique();
+
+                    b.ToTable("FavoriteStations");
+                });
+
             modelBuilder.Entity("EVChargeFinder.Data.DbModels.Operator", b =>
                 {
                     b.Property<int>("Id")
@@ -419,6 +447,23 @@ namespace EVChargeFinder.Data.Migrations
                         .WithMany("Connectors")
                         .HasForeignKey("ChargingStationId")
                         .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ChargingStation");
+                });
+
+            modelBuilder.Entity("EVChargeFinder.Data.DbModels.FavoriteStations", b =>
+                {
+                    b.HasOne("EVChargeFinder.Data.DbModels.ChargingStation", "ChargingStation")
+                        .WithMany()
+                        .HasForeignKey("ChargingStationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("ChargingStation");
