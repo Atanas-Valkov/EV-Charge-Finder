@@ -64,6 +64,17 @@
             public const int ChargingSessionsSearchTermMaxLength = 100;
         }
 
+        public static class CarSpecifications
+        {
+            public const int BrandMaxLength = 50;
+            public const int ModelMaxLength = 100;
+            public const int ModificationMaxLength = 100;
+            public const int BatteryTypeMaxLength = 100;
+            public const int BatteryChemistryMaxLength = 100;
+
+
+        }
+
         
 
     }
