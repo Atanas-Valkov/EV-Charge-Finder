@@ -51,13 +51,13 @@ namespace EVChargeFinder.Data.DbModels
         [Precision(8, 2)]
         public decimal? MaxDCChargingKw { get; set; }
 
-        [MaxLength(50)]
+        [MaxLength(ACConnectorTypeMaxLength)]
         public string? ACConnectorType { get; set; }
 
-        [MaxLength(50)]
+        [MaxLength(DCConnectorTypeMaxLength)]
         public string? DCConnectorType { get; set; }
 
-        [MaxLength(50)]
+        [MaxLength(DrivetrainMaxLength)]
         public string? Drivetrain { get; set; }
 
         [Precision(8, 2)]

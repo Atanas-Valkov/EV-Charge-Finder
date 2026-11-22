@@ -54,13 +54,10 @@
 
         public static class ChargingSessionsValidationConst
         {
-            
             public const double EnergyKWhMinValue = 0.01;
             public const double EnergyKWhMaxValue = 9999.99;
-
             public const double AppliedPricePerKWhMinValue = 0.01;
             public const double AppliedPricePerKWhMaxValue = 9999.99;
-
             public const int ChargingSessionsSearchTermMaxLength = 100;
         }
 
@@ -71,11 +68,16 @@
             public const int ModificationMaxLength = 100;
             public const int BatteryTypeMaxLength = 100;
             public const int BatteryChemistryMaxLength = 100;
-
+            public const int ACConnectorTypeMaxLength = 50;
+            public const int DCConnectorTypeMaxLength = 50;
+            public const int DrivetrainMaxLength = 50;
 
         }
 
-        
+        public static class Car
+        {
+            public const int NicknameMaxLength = 100;
+        }
 
     }
 }

@@ -2,8 +2,10 @@
 
 namespace EVChargeFinder.Data.DbModels
 {
+    using Microsoft.EntityFrameworkCore;
     using System.ComponentModel.DataAnnotations;
 
+    [Index(nameof(UserId), nameof(ChargingStationId), IsUnique = true)]
     public class FavoriteStations
     {
         [Key]
@@ -16,7 +18,7 @@ namespace EVChargeFinder.Data.DbModels
 
         [ForeignKey(nameof(ChargingStation))]
         public int ChargingStationId { get; set; }
-
+        [DeleteBehavior(DeleteBehavior.Restrict)]
         public virtual ChargingStation ChargingStation { get; set; } = null!;
     }
 }
