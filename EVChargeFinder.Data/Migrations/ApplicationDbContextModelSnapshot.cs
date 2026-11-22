@@ -332,6 +332,40 @@ namespace EVChargeFinder.Data.Migrations
                     b.ToTable("Operators");
                 });
 
+            modelBuilder.Entity("EVChargeFinder.Data.DbModels.ReportVote", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("StationReportId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("VoteType")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("StationReportId", "UserId")
+                        .IsUnique();
+
+                    b.ToTable("ReportVotes");
+                });
+
             modelBuilder.Entity("EVChargeFinder.Data.DbModels.StationReport", b =>
                 {
                     b.Property<int>("Id")
@@ -668,6 +702,25 @@ namespace EVChargeFinder.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("ChargingStation");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("EVChargeFinder.Data.DbModels.ReportVote", b =>
+                {
+                    b.HasOne("EVChargeFinder.Data.DbModels.StationReport", "StationReport")
+                        .WithMany()
+                        .HasForeignKey("StationReportId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("StationReport");
 
                     b.Navigation("User");
                 });

@@ -19,7 +19,7 @@
         public virtual DbSet<CarSpecifications> CarSpecifications { get; set; } = null!;
         public virtual DbSet<Car> Cars { get; set; } = null!;
         public virtual DbSet<StationReport> StationReports { get; set; } = null!;
-
+        public virtual DbSet<ReportVote> ReportVotes { get; set; } = null!;
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
