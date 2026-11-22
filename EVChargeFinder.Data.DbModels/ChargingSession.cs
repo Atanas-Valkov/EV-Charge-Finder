@@ -28,5 +28,11 @@
         public string? UserId { get; set; } = null!;
 
         public virtual Connector Connector { get; set; } = null!;
+
+        [ForeignKey(nameof(Car))]
+        public int? CarId { get; set; }
+
+        [DeleteBehavior(DeleteBehavior.Restrict)]
+        public virtual Car? Car { get; set; }
     }
 }
