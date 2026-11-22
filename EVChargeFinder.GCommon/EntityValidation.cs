@@ -79,5 +79,12 @@
             public const int NicknameMaxLength = 100;
         }
 
+        public static class StationReport
+        {
+            public const int DescriptionMaxLength = 300;
+            public const int PhotoPathMaxLength = 500;
+
+            
+        }
     }
 }

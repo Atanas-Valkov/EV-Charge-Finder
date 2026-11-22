@@ -332,6 +332,61 @@ namespace EVChargeFinder.Data.Migrations
                     b.ToTable("Operators");
                 });
 
+            modelBuilder.Entity("EVChargeFinder.Data.DbModels.StationReport", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ChargingStationId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("ConnectorId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<DateTime?>("ExpiresAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("PhotoPath")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("ReportType")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("ResolvedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ChargingStationId");
+
+                    b.HasIndex("ConnectorId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("StationReports");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
                 {
                     b.Property<string>("Id")
@@ -613,6 +668,32 @@ namespace EVChargeFinder.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("ChargingStation");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("EVChargeFinder.Data.DbModels.StationReport", b =>
+                {
+                    b.HasOne("EVChargeFinder.Data.DbModels.ChargingStation", "ChargingStation")
+                        .WithMany()
+                        .HasForeignKey("ChargingStationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("EVChargeFinder.Data.DbModels.Connector", "Connector")
+                        .WithMany()
+                        .HasForeignKey("ConnectorId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("ChargingStation");
+
+                    b.Navigation("Connector");
 
                     b.Navigation("User");
                 });

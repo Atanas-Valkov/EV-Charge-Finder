@@ -18,6 +18,8 @@
         public virtual DbSet<FavoriteStations> FavoriteStations { get; set; } = null!;
         public virtual DbSet<CarSpecifications> CarSpecifications { get; set; } = null!;
         public virtual DbSet<Car> Cars { get; set; } = null!;
+        public virtual DbSet<StationReport> StationReports { get; set; } = null!;
+
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
