@@ -31,7 +31,24 @@
             List<CarSpecifications> specifications = new List<CarSpecifications>();
 
             specifications.AddRange(TeslaCarSpecificationsSeeder.GetCarSpecifications());
-
+            specifications.AddRange(VolkswagenCarSpecificationsSeeder.GetCarSpecifications());
+            specifications.AddRange(BMWCarSpecificationsSeeder.GetCarSpecifications());
+            specifications.AddRange(NissanCarSpecificationsSeeder.GetCarSpecifications());
+            specifications.AddRange(HyundaiCarSpecificationsSeeder.GetCarSpecifications());
+            specifications.AddRange(KiaCarSpecificationsSeeder.GetCarSpecifications());
+            specifications.AddRange(FordCarSpecificationsSeeder.GetCarSpecifications());
+            specifications.AddRange(PorscheCarSpecificationsSeeder.GetCarSpecifications());
+            specifications.AddRange(AudiCarSpecificationsSeeder.GetCarSpecifications());
+            specifications.AddRange(MercedesBenzCarSpecificationsSeeder.GetCarSpecifications());
+            specifications.AddRange(RenaultCarSpecificationsSeeder.GetCarSpecifications());
+            specifications.AddRange(ChevroletCarSpecificationsSeeder.GetCarSpecifications());
+            specifications.AddRange(JaguarCarSpecificationsSeeder.GetCarSpecifications());
+            specifications.AddRange(VolvoCarSpecificationsSeeder.GetCarSpecifications());
+            specifications.AddRange(MiniCarSpecificationsSeeder.GetCarSpecifications());
+            specifications.AddRange(OpelCarSpecificationsSeeder.GetCarSpecifications());
+            specifications.AddRange(SmartCarSpecificationsSeeder.GetCarSpecifications());
+            specifications.AddRange(MitsubishiCarSpecificationsSeeder.GetCarSpecifications());
+            
             CarSpecifications[] newSpecifications = specifications
                 .Where(c => existingKeys.Add(CreateKey(
                     c.Brand,

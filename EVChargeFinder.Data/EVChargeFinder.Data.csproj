@@ -19,8 +19,4 @@
     <ProjectReference Include="..\EVChargeFinder.Data.DbModels\EVChargeFinder.Data.DbModels.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Seeding\CarBrands\" />
-  </ItemGroup>
-
 </Project>
