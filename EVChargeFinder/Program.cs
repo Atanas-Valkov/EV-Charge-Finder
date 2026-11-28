@@ -30,6 +30,7 @@ namespace EVChargeFinder
                         ChargingStationSeeder.SeedAsync(dbContext).GetAwaiter().GetResult();
                         ConnectorSeeder.SeedAsync(dbContext).GetAwaiter().GetResult();
                         ChargingSessionSeeder.SeedAsync(dbContext).GetAwaiter().GetResult();
+                        CarSpecificationsSeeder.SeedAsync(dbContext).GetAwaiter().GetResult();
                     })
                     .UseAsyncSeeding(async (context, _, cancellationToken) =>
                     {
@@ -39,6 +40,7 @@ namespace EVChargeFinder
                         await ChargingStationSeeder.SeedAsync(dbContext);
                         await ConnectorSeeder.SeedAsync(dbContext);
                         await ChargingSessionSeeder.SeedAsync(dbContext);
+                        await CarSpecificationsSeeder.SeedAsync(dbContext);
                     });
             });
 
