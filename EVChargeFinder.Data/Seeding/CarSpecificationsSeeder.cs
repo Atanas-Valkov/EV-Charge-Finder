@@ -1,7 +1,7 @@
 ﻿namespace EVChargeFinder.Data.Seeding
 {
-    using EVChargeFinder.Data.DbModels;
-    using EVChargeFinder.Data.Seeding.CarBrands;
+    using DbModels;
+    using CarBrands;
     using Microsoft.EntityFrameworkCore;
 
     public static class CarSpecificationsSeeder
