@@ -1,0 +1,74 @@
+﻿@model IReadOnlyList<EVChargeFinder.ViewModels.Cars.CarsIndexItemViewModel>
+
+@if (Model.Count == 0)
+{
+	<div class="cars-empty-state">
+		<i class="bi bi-car-front"></i>
+
+		<h3>No cars added yet</h3>
+
+		<p>Add your first electric vehicle to get started.</p>
+
+		<a asp-controller="Cars"
+		   asp-action="Create"
+		   class="btn btn-primary">
+			<i class="bi bi-plus-lg"></i>
+			Add Car
+		</a>
+	</div>
+}
+else
+{
+	<div class="table-responsive">
+		<table class="table cars-table">
+			<thead>
+			<tr>
+				<th>Brand</th>
+				<th>Model</th>
+				<th>Modification</th>
+				<th>Year</th>
+				<th>Nickname</th>
+				<th>Battery</th>
+				<th>AC</th>
+				<th>DC</th>
+				<th>Actions</th>
+			</tr>
+			</thead>
+
+			<tbody>
+			@foreach (var car in Model)
+			{
+				<tr>
+					<td>@car.Brand</td>
+					<td>@car.Model</td>
+					<td>@car.Modification</td>
+					<td>@car.Year</td>
+
+					<td>
+						@(string.IsNullOrWhiteSpace(car.Nickname)
+							? "—"
+							: car.Nickname)
+					</td>
+
+					<td>@car.BatteryCapacityKWh kWh</td>
+					<td>@car.MaxACChargingKw kW</td>
+					<td>@car.MaxDCChargingKw kW</td>
+
+					
+					<td>
+						<a asp-controller="Cars"
+						   asp-action="Details"
+						   asp-route-id="@car.Id"
+						   class="cars-details-button"
+						   title="View Details"
+						   aria-label="View car details">
+							<i class="bi bi-eye"></i>
+						</a>
+					</td>
+
+				</tr>
+			}
+			</tbody>
+		</table>
+	</div>
+}

@@ -1,0 +1,60 @@
+﻿@model EVChargeFinder.ViewModels.Cars.CarsIndexViewModel
+
+@{
+	ViewData["Title"] = "My Cars";
+}
+
+@section Styles {
+	<link rel="stylesheet"
+	      href="~/css/cars-index.css"
+	      asp-append-version="true" />
+}
+
+<section class="container cars-index-page">
+
+	<div class="cars-index-header">
+		<div>
+			<h1>My Cars</h1>
+			<p>Manage your electric vehicles.</p>
+		</div>
+
+		<a asp-controller="Cars"
+		   asp-action="Create"
+		   class="btn btn-primary cars-add-button">
+			<i class="bi bi-plus-lg"></i>
+			Add Car
+		</a>
+	</div>
+
+	<div class="cars-index-panel">
+
+		<div class="cars-index-panel-header">
+			<div>
+				<h2>My Vehicles</h2>
+				<p>Your registered electric vehicles.</p>
+			</div>
+
+			<span class="cars-count">
+				@Model.Cars.Count cars
+			</span>
+		</div>
+
+		@if (Model.Cars.Count == 0)
+		{
+			<div class="cars-empty-state">
+				<i class="bi bi-car-front"></i>
+
+				<h3>No cars added yet</h3>
+
+				<p>Add your first electric vehicle to get started.</p>
+			</div>
+		}
+		else
+		{
+			<partial name="~/Views/Cars/Partials/_CarsIndexTable.cshtml"
+			         model="Model.Cars" />
+		}
+
+	</div>
+
+</section>
