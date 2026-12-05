@@ -22,6 +22,12 @@
     <Compile Update="ChargingSessions\ChargingSessionsIndexViewModel.cs" Link="ChargingSessions\01-Index\ChargingSessionsIndexViewModel.cs" />
     <Compile Update="ChargingSessions\ConnectorSelectViewModel.cs" Link="ChargingSessions\02-Create\ConnectorSelectViewModel.cs" />
     <Compile Update="ChargingSessions\MostUsedConnectorViewModel.cs" Link="ChargingSessions\01-Index\MostUsedConnectorViewModel.cs" />
+
+    <Compile Update="Cars\CarsIndexItemViewModel.cs" Link="Cars\01-Index\CarsIndexItemViewModel.cs" />
+    <Compile Update="Cars\CarsCreateViewModel.cs" Link="Cars\02-Create\CarsCreateViewModel.cs" />
+    <Compile Update="Cars\CarsIndexViewModel.cs" Link="Cars\01-Index\CarsIndexViewModel.cs" />
+    <Compile Update="Cars\CarsModificationSelectViewModel.cs" Link="Cars\02-Create\CarsModificationSelectViewModel.cs" />
+    <Compile Update="Cars\CarsDetailsViewModel.cs" Link="Cars\03-Details\CarsDetailsViewModel.cs" />
   </ItemGroup>
 
 </Project>
