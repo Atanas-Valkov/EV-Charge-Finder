@@ -1,4 +1,5 @@
-﻿namespace EVChargeFinder.Data.Seeding
+﻿
+namespace EVChargeFinder.Data.Seeding
 {
     using DbModels;
     using CarBrands;
@@ -8,24 +9,24 @@
     {
         public static async Task SeedAsync(ApplicationDbContext dbContext)
         {
-            var existingSpecifications = await dbContext
-                .CarSpecifications
-                .AsNoTracking()
-                .Select(c => new
-                {
-                    c.Brand,
-                    c.Model,
-                    c.Modification,
-                    c.ModelYear
-                })
-                .ToListAsync();
-
-            HashSet<string> existingKeys = existingSpecifications
+            HashSet<string> existingKeys = (await dbContext
+                    .CarSpecifications
+                    .AsNoTracking()
+                    .Select(c => new
+                    {
+                        c.Brand,
+                        c.Model,
+                        c.Modification,
+                        c.ProductionStartYear,
+                        c.ProductionEndYear
+                    })
+                    .ToListAsync())
                 .Select(c => CreateKey(
                     c.Brand,
                     c.Model,
                     c.Modification,
-                    c.ModelYear))
+                    c.ProductionStartYear,
+                    c.ProductionEndYear))
                 .ToHashSet(StringComparer.OrdinalIgnoreCase);
 
             List<CarSpecifications> specifications = new List<CarSpecifications>();
@@ -48,13 +49,14 @@
             specifications.AddRange(OpelCarSpecificationsSeeder.GetCarSpecifications());
             specifications.AddRange(SmartCarSpecificationsSeeder.GetCarSpecifications());
             specifications.AddRange(MitsubishiCarSpecificationsSeeder.GetCarSpecifications());
-            
+
             CarSpecifications[] newSpecifications = specifications
                 .Where(c => existingKeys.Add(CreateKey(
                     c.Brand,
                     c.Model,
                     c.Modification,
-                    c.ModelYear)))
+                    c.ProductionStartYear,
+                    c.ProductionEndYear)))
                 .ToArray();
 
             if (newSpecifications.Length == 0)
@@ -66,9 +68,14 @@
             await dbContext.SaveChangesAsync();
         }
 
-        private static string CreateKey( string brand, string model, string modification, int modelYear)
+        private static string CreateKey(
+            string brand,
+            string model,
+            string modification,
+            int productionStartYear,
+            int? productionEndYear)
         {
-            return $"{brand.Trim()}|{model.Trim()}|{modification.Trim()}|{modelYear}";
+            return $"{brand.Trim()}|{model.Trim()}|{modification.Trim()}|{productionStartYear}|{productionEndYear}";
         }
     }
 }
