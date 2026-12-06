@@ -60,8 +60,11 @@
                 </div>
 
                 <div class="cars-details-item">
-                    <dt>Model Year</dt>
-                    <dd>@Model.ModelYear</dd>
+	                <dt>Production Period</dt>
+	                <dd>
+		                @Model.ProductionStartYear -
+		                @(Model.ProductionEndYear?.ToString() ?? "Present")
+	                </dd>
                 </div>
 
                 <div class="cars-details-item">
@@ -244,9 +247,7 @@
                 <div class="cars-details-item">
                     <dt>Drivetrain</dt>
                     <dd>
-                        @(string.IsNullOrWhiteSpace(Model.Drivetrain)
-                            ? "Not specified"
-                            : Model.Drivetrain)
+	                    @(Model.ProductionEndYear?.ToString() ?? "Not specified")
                     </dd>
                 </div>
 

@@ -46,6 +46,7 @@ namespace EVChargeFinder.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(CarsCreateViewModel viewModel)
         {
             if (viewModel.InputModel is null)
@@ -139,5 +140,116 @@ namespace EVChargeFinder.Controllers
 
             return View(carDetails);
         }
+
+        [HttpGet]
+        public async Task<IActionResult> Edit(int? id)
+        {
+            if (!id.HasValue || id.Value <= 0)
+            {
+                return BadRequest();
+            }
+
+            string currentUserId = GetUserId();
+
+            CarsEditViewModel? carDetails = await _carService.GetEditAsync(id.Value, currentUserId);
+
+            if (carDetails is null)
+            {
+                return NotFound();
+            }
+            return View(carDetails);
+        }
+
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit( int id, CarsEditViewModel viewModel)
+        {
+            if (id <= 0)
+            {
+                return BadRequest();
+            }
+
+            viewModel.Id = id;
+
+            if (viewModel.InputModel is null)
+            {
+                ModelState.AddModelError( nameof(CarsEditViewModel.InputModel), "Car information is required.");
+            }
+
+            if (!ModelState.IsValid)
+            {
+                viewModel.Brands = await _carService.GetBrandsAsync();
+                return View(viewModel);
+            }
+
+            string currentUserId = GetUserId();
+
+            Dictionary<string, string>? validationErrors = await _carService.EditAsync( id, viewModel.InputModel, currentUserId);
+
+            if (validationErrors is null)
+            {
+                return NotFound();
+            }
+
+            foreach (KeyValuePair<string, string> error in validationErrors)
+            {
+                ModelState.AddModelError( $"{nameof(CarsEditViewModel.InputModel)}.{error.Key}", error.Value);
+            }
+
+            if (!ModelState.IsValid)
+            {
+                viewModel.Brands = await _carService.GetBrandsAsync();
+
+                return View(viewModel);
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        
+        [HttpGet]
+        public async Task<IActionResult> Delete(int? id)
+        {
+            if (!id.HasValue || id.Value <= 0)
+            {
+                return BadRequest();
+            }
+
+            string currentUserId = GetUserId();
+
+            CarsDeleteViewModel? viewModel = await _carService.GetDeleteAsync( id.Value, currentUserId);
+
+            if (viewModel is null)
+            {
+                return NotFound();
+            }
+
+            return View(viewModel);
+        }
+
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [ActionName("Delete")]
+        public async Task<IActionResult> DeleteConfirmed(int id)
+        {
+            if (id <= 0)
+            {
+                return BadRequest();
+            }
+
+            string currentUserId = GetUserId();
+
+            bool isDeleted = await _carService.DeleteAsync( id, currentUserId);
+
+            if (!isDeleted)
+            {
+                return NotFound();
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
+
     }
 }

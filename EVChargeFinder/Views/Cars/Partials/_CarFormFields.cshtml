@@ -1,0 +1,144 @@
+﻿
+@model EVChargeFinder.ViewModels.Cars.CarsCreateViewModel
+@using static EVChargeFinder.GCommon.EntityValidation.Car
+
+<div class="sessions-create-panel">
+    <div class="sessions-form-section">
+
+        <div class="sessions-form-section-header">
+            <div class="sessions-form-section-icon">
+                <i class="bi bi-car-front"></i>
+            </div>
+
+            <div>
+                <h2>Vehicle Information</h2>
+                <p>Select your car brand, model and modification.</p>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="InputModel.Brand"
+                   class="form-label">
+                Brand
+            </label>
+
+            <select asp-for="InputModel.Brand"
+                    id="carBrand"
+                    class="form-select searchable-select"
+                    data-placeholder="Select Brand"
+                    data-models-url="@Url.Action("GetModels", "Cars")">
+
+                <option value=""></option>
+
+                @foreach (string brand in Model.Brands)
+                {
+                    <option value="@brand">@brand</option>
+                }
+            </select>
+
+            <span asp-validation-for="InputModel.Brand"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="InputModel.Model"
+                   class="form-label">
+                Model
+            </label>
+
+            <select asp-for="InputModel.Model"
+                    id="carModel"
+                    class="form-select searchable-select"
+                    data-placeholder="Select Model"
+                    data-modifications-url="@Url.Action("GetModifications", "Cars")"
+                    data-selected-model="@Model.InputModel.Model"
+                    disabled>
+
+                <option value=""></option>
+            </select>
+
+            <span asp-validation-for="InputModel.Model"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="InputModel.CarSpecificationId"
+                   class="form-label">
+                Modification
+            </label>
+
+            <select asp-for="InputModel.CarSpecificationId"
+                    id="carModification"
+                    class="form-select searchable-select"
+                    data-placeholder="Select Modification"
+                    data-selected-specification-id="@Model.InputModel.CarSpecificationId"
+                    disabled>
+
+                <option value=""></option>
+            </select>
+
+            <span asp-validation-for="InputModel.CarSpecificationId"
+                  class="text-danger"></span>
+        </div>
+
+    </div>
+</div>
+
+<div class="sessions-create-panel">
+    <div class="sessions-form-section">
+
+        <div class="sessions-form-section-header">
+            <div class="sessions-form-section-icon">
+                <i class="bi bi-info-circle"></i>
+            </div>
+
+            <div>
+                <h2>Additional Information</h2>
+                <p>Enter your vehicle year and optional nickname.</p>
+            </div>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+                <label asp-for="InputModel.Year"
+                       class="form-label">
+                    Vehicle Year
+                </label>
+
+                <select asp-for="InputModel.Year"
+                        id="carYear"
+                        class="form-select searchable-select"
+                        data-placeholder="Select Year">
+
+                    <option value=""></option>
+
+                    @for (int year = DateTime.Today.Year;
+                               year >= YearMinValue;
+                               year--)
+                    {
+                        <option value="@year">@year</option>
+                    }
+                </select>
+
+                <span asp-validation-for="InputModel.Year"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="InputModel.Nickname"
+                       class="form-label">
+                    Nickname
+                </label>
+
+                <input asp-for="InputModel.Nickname"
+                       class="form-control"
+                       placeholder="e.g. My Audi" />
+
+                <span asp-validation-for="InputModel.Nickname"
+                      class="text-danger"></span>
+            </div>
+
+        </div>
+    </div>
+</div>
