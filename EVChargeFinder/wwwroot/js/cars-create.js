@@ -188,12 +188,19 @@ if (yearElement) {
                 return;
             }
 
-            modificationSelect.addOptions(
-                modifications.map(item => ({
-                    value: String(item.carSpecificationId),
-                    text: `${item.modification} (${item.modelYear})`
-                }))
-            );
+      modificationSelect.addOptions(
+    modifications.map(item => {
+        const productionPeriod = item.productionEndYear !== null &&
+                                 item.productionEndYear !== undefined
+            ? `${item.productionStartYear} - ${item.productionEndYear}`
+            : `${item.productionStartYear} - End year unknown`;
+
+        return {
+            value: String(item.carSpecificationId),
+            text: `${item.modification} (${productionPeriod})`
+        };
+    })
+);
 
             modificationSelect.refreshOptions(false);
 
