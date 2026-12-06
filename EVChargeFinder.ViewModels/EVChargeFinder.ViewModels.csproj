@@ -28,6 +28,9 @@
     <Compile Update="Cars\CarsIndexViewModel.cs" Link="Cars\01-Index\CarsIndexViewModel.cs" />
     <Compile Update="Cars\CarsModificationSelectViewModel.cs" Link="Cars\02-Create\CarsModificationSelectViewModel.cs" />
     <Compile Update="Cars\CarsDetailsViewModel.cs" Link="Cars\03-Details\CarsDetailsViewModel.cs" />
+    <Compile Update="Cars\CarsEditViewModel.cs" Link="Cars\04-Edit\CarsEditViewModel.cs" />
+    <Compile Update="Cars\CarsDeleteViewModel.cs" Link="Cars\05-Delete\CarsDeleteViewModel.cs" />
+
   </ItemGroup>
 
 </Project>

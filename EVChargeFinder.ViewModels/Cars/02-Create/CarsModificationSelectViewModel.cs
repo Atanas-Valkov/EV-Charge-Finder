@@ -6,6 +6,8 @@
 
         public string Modification { get; set; } = null!;
 
-        public int ModelYear { get; set; }
+        public int ProductionStartYear { get; set; }
+
+        public int? ProductionEndYear { get; set; }
     }
 }

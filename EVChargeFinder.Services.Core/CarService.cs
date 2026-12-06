@@ -1,4 +1,5 @@
-﻿using EVChargeFinder.GCommon;
+﻿using System.Text.Json.Nodes;
+using EVChargeFinder.GCommon;
 
 namespace EVChargeFinder.Services.Core
 {
@@ -9,7 +10,7 @@ namespace EVChargeFinder.Services.Core
     using ViewModels.Cars;
     using InputModels;
     using static EntityValidation.Car;
-    
+
 
     public class CarService : ICarService
     {
@@ -86,6 +87,7 @@ namespace EVChargeFinder.Services.Core
             return models;
         }
 
+
         public async Task<IReadOnlyList<CarsModificationSelectViewModel>> GetModificationsAsync(string brand, string model)
         {
             if (string.IsNullOrWhiteSpace(brand))
@@ -105,12 +107,13 @@ namespace EVChargeFinder.Services.Core
                 .AsNoTracking()
                 .Where(cs => cs.Brand == brand && cs.Model == model)
                 .OrderBy(cs => cs.Modification)
-                .ThenBy(cs => cs.ModelYear)
+                .ThenBy(cs => cs.ProductionStartYear)
                 .Select(cs => new CarsModificationSelectViewModel
                 {
                     CarSpecificationId = cs.Id,
                     Modification = cs.Modification,
-                    ModelYear = cs.ModelYear
+                    ProductionStartYear = cs.ProductionStartYear,
+                    ProductionEndYear = cs.ProductionEndYear
                 });
 
             CarsModificationSelectViewModel[] modifications = await modificationsQuery.ToArrayAsync();
@@ -118,17 +121,18 @@ namespace EVChargeFinder.Services.Core
             return modifications;
         }
 
-        public async Task<Dictionary<string, string>> CreateAsync(CarsCreateInputModel inputModel, string currentUserId)
+
+
+        public async Task<Dictionary<string, string>> CreateAsync( CarsCreateInputModel inputModel, string currentUserId)
         {
             if (string.IsNullOrWhiteSpace(currentUserId))
             {
-                throw new ArgumentException(
-                    "User ID cannot be empty.", nameof(currentUserId));
+                throw new ArgumentException("User ID cannot be empty.", nameof(currentUserId));
             }
 
             ArgumentNullException.ThrowIfNull(inputModel);
 
-            Dictionary<string, string> validationErrors = new();
+            Dictionary<string, string> validationErrors = new Dictionary<string, string>();
 
             if (string.IsNullOrWhiteSpace(inputModel.Brand))
             {
@@ -147,7 +151,7 @@ namespace EVChargeFinder.Services.Core
 
             if (!inputModel.Year.HasValue || inputModel.Year.Value < YearMinValue || inputModel.Year.Value > DateTime.Today.Year)
             {
-                validationErrors.Add( nameof(inputModel.Year), "Select a valid vehicle year.");
+                validationErrors.Add(nameof(inputModel.Year), "Select a valid vehicle year.");
             }
 
             string? nickname = inputModel.Nickname?.Trim();
@@ -155,6 +159,7 @@ namespace EVChargeFinder.Services.Core
             if (nickname?.Length > NicknameMaxLength)
             {
                 validationErrors.Add( nameof(inputModel.Nickname), $"Nickname cannot exceed {NicknameMaxLength} characters.");
+
             }
 
             if (validationErrors.Count > 0)
@@ -165,40 +170,42 @@ namespace EVChargeFinder.Services.Core
             string brand = inputModel.Brand!.Trim();
             string model = inputModel.Model!.Trim();
 
-            int? specificationModelYear = await _dbContext.CarSpecifications
+            CarSpecifications? specification = await _dbContext.CarSpecifications
                 .AsNoTracking()
-                .Where(cs =>
+                .FirstOrDefaultAsync(cs =>
                     cs.Id == inputModel.CarSpecificationId!.Value &&
                     cs.Brand == brand &&
-                    cs.Model == model)
-                .Select(cs => (int?)cs.ModelYear)
-                .FirstOrDefaultAsync();
+                    cs.Model == model);
 
-            if (!specificationModelYear.HasValue)
+            if (specification is null)
             {
-                validationErrors.Add(
-                    nameof(inputModel.CarSpecificationId),
-                    "The selected car specification is invalid.");
+                validationErrors.Add( nameof(inputModel.CarSpecificationId), "The selected car specification is invalid.");
 
                 return validationErrors;
             }
 
-            int earliestVehicleYear = specificationModelYear.Value - 1;
+            int vehicleYear = inputModel.Year!.Value;
 
-            if (inputModel.Year!.Value < earliestVehicleYear)
+            if (vehicleYear < specification.ProductionStartYear)
+            {
+                validationErrors.Add( nameof(inputModel.Year), $"Vehicle year cannot be earlier than {specification.ProductionStartYear} for this specification.");
+
+                return validationErrors;
+            }
+
+            if (specification.ProductionEndYear.HasValue && vehicleYear > specification.ProductionEndYear.Value)
             {
                 validationErrors.Add(
                     nameof(inputModel.Year),
-                    $"Vehicle year cannot be earlier than {earliestVehicleYear} for this specification.");
+                    $"Vehicle year cannot be later than {specification.ProductionEndYear.Value} for this specification.");
 
                 return validationErrors;
             }
 
-
             Car car = new Car
             {
-                CarSpecificationId = inputModel.CarSpecificationId!.Value,
-                Year = inputModel.Year!.Value,
+                CarSpecificationId = specification.Id,
+                Year = vehicleYear,
                 Nickname = string.IsNullOrWhiteSpace(nickname)
                     ? null
                     : nickname,
@@ -213,7 +220,7 @@ namespace EVChargeFinder.Services.Core
         }
 
 
-        public async Task<CarsDetailsViewModel?> GetDetailsAsync( int carId, string currentUserId)
+        public async Task<CarsDetailsViewModel?> GetDetailsAsync(int carId, string currentUserId)
         {
             if (carId <= 0)
             {
@@ -222,7 +229,7 @@ namespace EVChargeFinder.Services.Core
 
             if (string.IsNullOrWhiteSpace(currentUserId))
             {
-                throw new ArgumentException( "User ID cannot be empty.", nameof(currentUserId));
+                throw new ArgumentException("User ID cannot be empty.", nameof(currentUserId));
             }
 
             IQueryable<Car> carsQuery = _dbContext.Cars
@@ -236,7 +243,8 @@ namespace EVChargeFinder.Services.Core
                     Brand = c.CarSpecification.Brand,
                     Model = c.CarSpecification.Model,
                     Modification = c.CarSpecification.Modification,
-                    ModelYear = c.CarSpecification.ModelYear,
+                    ProductionStartYear = c.CarSpecification.ProductionStartYear,
+                    ProductionEndYear = c.CarSpecification.ProductionEndYear,
                     Year = c.Year,
                     Nickname = c.Nickname,
 
@@ -261,6 +269,190 @@ namespace EVChargeFinder.Services.Core
                 .FirstOrDefaultAsync();
 
             return carDetails;
+        }
+
+        public async Task<CarsEditViewModel?> GetEditAsync(int carId, string currentUserId)
+        {
+            Car? car = await _dbContext.Cars
+                .AsNoTracking()
+                .Include(c => c.CarSpecification)
+                .FirstOrDefaultAsync(c => c.Id == carId && c.UserId == currentUserId && !c.IsArchived);
+
+            if (car is null)
+            {
+                return null;
+            }
+
+            CarsEditViewModel viewModel = new CarsEditViewModel
+            {
+                Id = car.Id,
+
+                InputModel = new CarsCreateInputModel
+                {
+                    Brand = car.CarSpecification.Brand,
+                    Model = car.CarSpecification.Model,
+                    CarSpecificationId = car.CarSpecificationId,
+                    Year = car.Year,
+                    Nickname = car.Nickname
+                },
+
+                Brands = await GetBrandsAsync()
+            };
+
+            return viewModel;
+        }
+
+
+        public async Task<Dictionary<string, string>?> EditAsync( int id, CarsCreateInputModel inputModel, string currentUserId)
+        {
+            if (string.IsNullOrWhiteSpace(currentUserId))
+            {
+                throw new ArgumentException("User ID cannot be empty.", nameof(currentUserId));
+            }
+
+            ArgumentNullException.ThrowIfNull(inputModel);
+
+            Dictionary<string, string> validationErrors = new Dictionary<string, string>();
+
+            Car? car = await _dbContext.Cars
+                .FirstOrDefaultAsync(c =>
+                    c.Id == id &&
+                    c.UserId == currentUserId &&
+                    !c.IsArchived);
+
+            if (car is null)
+            {
+                return null;
+            }
+
+            if (string.IsNullOrWhiteSpace(inputModel.Brand))
+            {
+                validationErrors.Add(nameof(inputModel.Brand), "Brand is required.");
+            }
+
+            if (string.IsNullOrWhiteSpace(inputModel.Model))
+            {
+                validationErrors.Add(nameof(inputModel.Model), "Model is required.");
+            }
+
+            if (!inputModel.CarSpecificationId.HasValue || inputModel.CarSpecificationId.Value <= 0)
+            {
+                validationErrors.Add( nameof(inputModel.CarSpecificationId), "Select a valid car modification.");
+            }
+
+            if (!inputModel.Year.HasValue || inputModel.Year.Value < YearMinValue || inputModel.Year.Value > DateTime.Today.Year)
+            {
+                validationErrors.Add( nameof(inputModel.Year), "Select a valid vehicle year.");
+            }
+
+            string? nickname = inputModel.Nickname?.Trim();
+
+            if (nickname?.Length > NicknameMaxLength)
+            {
+                validationErrors.Add( nameof(inputModel.Nickname), $"Nickname cannot exceed {NicknameMaxLength} characters.");
+            }
+
+            if (validationErrors.Count > 0)
+            {
+                return validationErrors;
+            }
+
+            string brand = inputModel.Brand!.Trim();
+            string model = inputModel.Model!.Trim();
+
+            CarSpecifications? specification = await _dbContext.CarSpecifications
+                .AsNoTracking()
+                .FirstOrDefaultAsync(cs =>
+                    cs.Id == inputModel.CarSpecificationId!.Value &&
+                    cs.Brand == brand &&
+                    cs.Model == model);
+
+            if (specification is null)
+            {
+                validationErrors.Add( nameof(inputModel.CarSpecificationId), "The selected car specification is invalid.");
+
+                return validationErrors;
+            }
+
+            int vehicleYear = inputModel.Year!.Value;
+
+            if (vehicleYear < specification.ProductionStartYear)
+            {
+                validationErrors.Add( nameof(inputModel.Year), $"Vehicle year cannot be earlier than {specification.ProductionStartYear} for this specification.");
+
+                return validationErrors;
+            }
+
+            if (specification.ProductionEndYear.HasValue && vehicleYear > specification.ProductionEndYear.Value)
+            {
+                validationErrors.Add( nameof(inputModel.Year), $"Vehicle year cannot be later than {specification.ProductionEndYear.Value} for this specification.");
+
+                return validationErrors;
+            }
+
+            car.CarSpecificationId = specification.Id;
+            car.Year = vehicleYear;
+            car.Nickname = string.IsNullOrWhiteSpace(nickname)
+                ? null
+                : nickname;
+
+            await _dbContext.SaveChangesAsync();
+
+            return validationErrors;
+        }
+
+
+        public async Task<CarsDeleteViewModel?> GetDeleteAsync(int id, string currentUserId)
+        {
+            if (string.IsNullOrWhiteSpace(currentUserId))
+            {
+                throw new ArgumentException( "User ID cannot be empty.", nameof(currentUserId));
+            }
+
+            CarsDeleteViewModel? viewModel = await _dbContext.Cars
+                .AsNoTracking()
+                .Where(c =>
+                    c.Id == id &&
+                    c.UserId == currentUserId &&
+                    !c.IsArchived)
+                .Select(c => new CarsDeleteViewModel
+                {
+                    Id = c.Id,
+                    Brand = c.CarSpecification.Brand,
+                    Model = c.CarSpecification.Model,
+                    Modification = c.CarSpecification.Modification,
+                    Year = c.Year,
+                    Nickname = c.Nickname
+                })
+                .FirstOrDefaultAsync();
+
+            return viewModel;
+        }
+
+
+        public async Task<bool> DeleteAsync(int id, string currentUserId)
+        {
+            if (string.IsNullOrWhiteSpace(currentUserId))
+            {
+                throw new ArgumentException( "User ID cannot be empty.", nameof(currentUserId));
+            }
+
+            Car? car = await _dbContext.Cars
+                .FirstOrDefaultAsync(c =>
+                    c.Id == id &&
+                    c.UserId == currentUserId &&
+                    !c.IsArchived);
+
+            if (car is null)
+            {
+                return false;
+            }
+
+            car.IsArchived = true;
+
+            await _dbContext.SaveChangesAsync();
+
+            return true;
         }
 
     }
