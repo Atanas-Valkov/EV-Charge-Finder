@@ -1,4 +1,5 @@
-﻿@using System.Globalization
+﻿
+@using System.Globalization
 @using static EVChargeFinder.GCommon.ApplicationConstants
 @model IEnumerable<ChargingSessionIndexItemViewModel>
 
@@ -35,7 +36,7 @@ else
             </thead>
 
             <tbody>
-                @foreach (var session in Model)
+                @foreach (ChargingSessionIndexItemViewModel session in Model)
                 {
                     <tr>
                         <td>
@@ -52,13 +53,17 @@ else
                         </td>
 
                         <td class="text-nowrap">
-	                        @session.StartedAt.ToString(ApplicationDateTimeFormat, CultureInfo.InvariantCulture)
+                            @session.StartedAt.ToString(
+                                ApplicationDateTimeFormat,
+                                CultureInfo.InvariantCulture)
                         </td>
 
                         <td class="text-nowrap">
                             @if (session.EndedAt.HasValue)
                             {
-                                @session.EndedAt.Value.ToString(ApplicationDateTimeFormat, CultureInfo.InvariantCulture)
+                                @session.EndedAt.Value.ToString(
+                                    ApplicationDateTimeFormat,
+                                    CultureInfo.InvariantCulture)
                             }
                             else
                             {
@@ -94,36 +99,37 @@ else
                         </td>
 
                         <td>
-	                        <div class="sessions-actions">
+                            <div class="table-actions">
 
-		                        <a asp-controller="ChargingSessions"
-		                           asp-action="Details"
-		                           asp-route-id="@session.Id"
-		                           class="btn btn-sm btn-outline-primary"
-		                           title="Details"
-		                           aria-label="@($"Details for session {session.Id}")">
-			                        <i class="bi bi-eye"></i>
-		                        </a>
+                                <a asp-controller="ChargingSessions"
+                                   asp-action="Details"
+                                   asp-route-id="@session.Id"
+                                   class="btn btn-sm btn-outline-primary"
+                                   title="Details"
+                                   aria-label="@($"Details for session {session.Id}")">
+                                    <i class="bi bi-eye"></i>
+                                </a>
 
-		                        <a asp-controller="ChargingSessions"
-		                           asp-action="Edit"
-		                           asp-route-id="@session.Id"
-		                           class="btn btn-sm btn-outline-secondary"
-		                           title="Edit"
-		                           aria-label="@($"Edit session {session.Id}")">
-			                        <i class="bi bi-pencil"></i>
-		                        </a>
+                                <a asp-controller="ChargingSessions"
+                                   asp-action="Edit"
+                                   asp-route-id="@session.Id"
+                                   class="btn btn-sm btn-outline-secondary"
+                                   title="Edit"
+                                   aria-label="@($"Edit session {session.Id}")">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
 
-		                        <a asp-controller="ChargingSessions"
+                                <a asp-controller="ChargingSessions"
                                    asp-action="Delete"
-		                           asp-route-id="@session.Id"
-		                           class="btn btn-sm btn-outline-danger"
-		                           title="Delete"
-		                           aria-label="@($"Delete session {session.Id}")">
-			                        <i class="bi bi-trash"></i>
-		                        </a>
+                                   asp-route-id="@session.Id"
+                                   class="btn btn-sm btn-outline-danger"
+                                   title="Delete"
+                                   aria-label="@($"Delete session {session.Id}")">
+                                    <i class="bi bi-trash"></i>
+                                </a>
 
-	                        </div>                        </td>
+                            </div>
+                        </td>
                     </tr>
                 }
             </tbody>

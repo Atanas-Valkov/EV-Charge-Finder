@@ -633,102 +633,12 @@
         }
 
 
-    /* TABLE BUTTONS */
+    /* TABLE ACTION COLUMN */
 
-    .sessions-table .btn {
-        border-radius: 10px;
+    .sessions-table th:last-child,
+    .sessions-table td:last-child {
+        min-width: 120px;
         white-space: nowrap;
-    }
-
-
-/* ACTION BUTTONS */
-
-.sessions-actions {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    flex-wrap: nowrap;
-    gap: 7px;
-}
-
-    .sessions-actions .btn {
-        width: 32px;
-        height: 32px;
-        min-width: 32px;
-        padding: 0;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 8px;
-        box-shadow: none;
-        transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
-    }
-
-        .sessions-actions .btn i {
-            font-size: 0.9rem;
-        }
-
-.sessions-table th:last-child,
-.sessions-table td:last-child {
-    min-width: 120px;
-    white-space: nowrap;
-}
-
-
-/* DETAILS BUTTON */
-
-.sessions-table .btn-outline-primary {
-    --bs-btn-color: #78a9bd;
-    --bs-btn-border-color: #355565;
-    --bs-btn-hover-bg: #203a47;
-    --bs-btn-hover-border-color: #6fa5bd;
-    --bs-btn-hover-color: #a6d0e0;
-    background-color: #192b35;
-}
-
-    .sessions-table .btn-outline-primary:hover {
-        background-color: #203a47;
-        border-color: #6fa5bd;
-        color: #a6d0e0;
-        box-shadow: 0 0 0 2px rgba(111, 165, 189, 0.16);
-    }
-
-
-/* EDIT BUTTON */
-
-.sessions-table .btn-outline-secondary {
-    --bs-btn-color: #8f9da7;
-    --bs-btn-border-color: #3b4b57;
-    --bs-btn-hover-bg: #263540;
-    --bs-btn-hover-border-color: #71828f;
-    --bs-btn-hover-color: #c3ccd2;
-    background-color: #1b2832;
-}
-
-    .sessions-table .btn-outline-secondary:hover {
-        background-color: #263540;
-        border-color: #71828f;
-        color: #c3ccd2;
-        box-shadow: 0 0 0 2px rgba(113, 130, 143, 0.14);
-    }
-
-
-/* DELETE BUTTON */
-
-.sessions-table .btn-outline-danger {
-    --bs-btn-color: #c47b7b;
-    --bs-btn-border-color: #65464a;
-    --bs-btn-hover-bg: #402a2e;
-    --bs-btn-hover-border-color: #a7656b;
-    --bs-btn-hover-color: #e3a0a0;
-    background-color: #2b2228;
-}
-
-    .sessions-table .btn-outline-danger:hover {
-        background-color: #402a2e;
-        border-color: #a7656b;
-        color: #e3a0a0;
-        box-shadow: 0 0 0 2px rgba(167, 101, 107, 0.15);
     }
 
 
@@ -797,10 +707,10 @@
         text-align: center;
     }
 
-    .sessions-content .sessions- .page-link:focus-visible {
-        outline: 2px solid var(--sessions-accent);
-        outline-offset: 3px;
-    }
+.sessions-content .sessions- .page-link:focus-visible {
+    outline: 2px solid var(--sessions-accent);
+    outline-offset: 3px;
+}
 
 
 /* BOOTSTRAP PAGINATION FALLBACK */
