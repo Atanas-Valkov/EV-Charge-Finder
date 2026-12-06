@@ -60,6 +60,7 @@
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(ChargingSessionsCreateViewModel viewModel)
         {
             string currentUserId = GetUserId();
@@ -167,6 +168,7 @@
 
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit([FromRoute] int id, ChargingSessionsEditViewModel viewModel)
         {
             if (id <= 0)
@@ -275,6 +277,7 @@
 
         [HttpPost]
         [ActionName("Delete")]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed([FromRoute] int id)
         {
             if (id <= 0)

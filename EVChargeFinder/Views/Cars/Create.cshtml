@@ -1,0 +1,64 @@
+﻿@model EVChargeFinder.ViewModels.Cars.CarsCreateViewModel
+
+@{
+	ViewData["Title"] = "Add Car";
+}
+
+@section Styles {
+	<link rel="stylesheet"
+	      href="~/css/charging-sessions-create.css"
+	      asp-append-version="true" />
+}
+
+<section class="sessions-create-page cars-create-page">
+
+	<div class="sessions-create-header">
+		<h1 class="sessions-create-title">Add Car</h1>
+		<p class="sessions-create-subtitle">
+			Select your electric vehicle.
+		</p>
+	</div>
+
+	<form asp-controller="Cars"
+	      asp-action="Create"
+	      method="post"
+	      class="d-grid gap-4">
+
+		@Html.AntiForgeryToken()
+
+		<div asp-validation-summary="ModelOnly"
+		     class="text-danger sessions-validation-summary">
+		</div>
+
+		<partial name="~/Views/Cars/Partials/_CarFormFields.cshtml"
+		         model="Model" />
+
+		<div class="sessions-create-panel">
+			<div class="sessions-create-actions">
+
+				<a asp-controller="Cars"
+				   asp-action="Index"
+				   class="btn btn-outline-secondary sessions-back-button">
+
+					<i class="bi bi-arrow-left"></i>
+					Back
+				</a>
+
+				<button type="submit"
+				        class="btn btn-primary sessions-create-button">
+
+					<i class="bi bi-plus-lg"></i>
+					Add Car
+				</button>
+
+			</div>
+		</div>
+
+	</form>
+
+</section>
+
+@section Scripts {
+	<script src="~/js/cars-create.js"
+	        asp-append-version="true"></script>
+}

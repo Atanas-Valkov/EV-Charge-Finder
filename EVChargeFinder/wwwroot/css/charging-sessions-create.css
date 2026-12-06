@@ -462,3 +462,52 @@
             width: 100%;
         }
 }
+
+
+
+.cars-create-page .ts-wrapper {
+    width: 100%;
+}
+
+.cars-create-page .ts-control {
+    min-height: 46px;
+    background-color: var(--create-input) !important;
+    border: 1px solid var(--create-border) !important;
+    border-radius: 9px !important;
+    color: var(--create-text) !important;
+    box-shadow: none !important;
+}
+
+    .cars-create-page .ts-control .item,
+    .cars-create-page .ts-control input {
+        color: var(--create-text) !important;
+    }
+
+.cars-create-page .ts-wrapper.focus .ts-control {
+    border-color: var(--create-accent) !important;
+    box-shadow: 0 0 0 3px var(--create-accent-soft) !important;
+}
+
+.cars-create-page .ts-dropdown {
+    background-color: var(--create-input);
+    border: 1px solid var(--create-border);
+    border-radius: 9px;
+    color: var(--create-text);
+    overflow: hidden;
+}
+
+    .cars-create-page .ts-dropdown .option {
+        padding: 10px 12px;
+        background-color: transparent;
+        color: var(--create-text);
+    }
+
+        .cars-create-page .ts-dropdown .option.active {
+            background-color: var(--create-input-hover);
+            color: var(--create-text);
+        }
+
+        .cars-create-page .ts-dropdown .option.selected {
+            background-color: var(--create-accent-soft);
+            color: #8edcff;
+        }

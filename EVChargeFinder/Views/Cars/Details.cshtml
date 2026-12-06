@@ -1,0 +1,268 @@
+﻿@model EVChargeFinder.ViewModels.Cars.CarsDetailsViewModel
+
+@{
+    ViewData["Title"] = "Car Details";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/charging-sessions-create.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/cars-details.css"
+          asp-append-version="true" />
+}
+
+<section class="sessions-create-page cars-details-page">
+
+    <div class="sessions-create-header">
+        <h1 class="sessions-create-title">Car Details</h1>
+        <p class="sessions-create-subtitle">
+            View your electric vehicle specifications.
+        </p>
+    </div>
+
+    <div class="sessions-create-panel">
+        <div class="sessions-form-section">
+
+            <div class="sessions-form-section-header">
+                <div class="sessions-form-section-icon">
+                    <i class="bi bi-car-front"></i>
+                </div>
+
+                <div>
+                    <h2>Vehicle Information</h2>
+                    <p>Your registered electric vehicle.</p>
+                </div>
+            </div>
+
+            <dl class="cars-details-grid">
+
+                <div class="cars-details-item">
+                    <dt>Brand</dt>
+                    <dd>@Model.Brand</dd>
+                </div>
+
+                <div class="cars-details-item">
+                    <dt>Model</dt>
+                    <dd>@Model.Model</dd>
+                </div>
+
+                <div class="cars-details-item">
+                    <dt>Modification</dt>
+                    <dd>@Model.Modification</dd>
+                </div>
+
+                <div class="cars-details-item">
+                    <dt>Vehicle Year</dt>
+                    <dd>@Model.Year</dd>
+                </div>
+
+                <div class="cars-details-item">
+	                <dt>Production Period</dt>
+	                <dd>
+		                @Model.ProductionStartYear -
+		                @(Model.ProductionEndYear?.ToString() ?? "Present")
+	                </dd>
+                </div>
+
+                <div class="cars-details-item">
+                    <dt>Nickname</dt>
+                    <dd>
+                        @(string.IsNullOrWhiteSpace(Model.Nickname)
+                            ? "Not specified"
+                            : Model.Nickname)
+                    </dd>
+                </div>
+
+            </dl>
+        </div>
+    </div>
+
+    <div class="sessions-create-panel">
+        <div class="sessions-form-section">
+
+            <div class="sessions-form-section-header">
+                <div class="sessions-form-section-icon">
+                    <i class="bi bi-battery-charging"></i>
+                </div>
+
+                <div>
+                    <h2>Battery & Range</h2>
+                    <p>Battery capacity, range and energy consumption.</p>
+                </div>
+            </div>
+
+            <dl class="cars-details-grid">
+
+                <div class="cars-details-item">
+                    <dt>Battery Type</dt>
+                    <dd>
+                        @(string.IsNullOrWhiteSpace(Model.BatteryType)
+                            ? "Not specified"
+                            : Model.BatteryType)
+                    </dd>
+                </div>
+
+                <div class="cars-details-item">
+                    <dt>Battery Chemistry</dt>
+                    <dd>
+                        @(string.IsNullOrWhiteSpace(Model.BatteryChemistry)
+                            ? "Not specified"
+                            : Model.BatteryChemistry)
+                    </dd>
+                </div>
+
+                <div class="cars-details-item">
+                    <dt>Battery Capacity</dt>
+                    <dd>
+                        @(Model.BatteryCapacityKWh.HasValue
+                            ? $"{Model.BatteryCapacityKWh.Value:N2} kWh"
+                            : "Not specified")
+                    </dd>
+                </div>
+
+                <div class="cars-details-item">
+                    <dt>Usable Battery Capacity</dt>
+                    <dd>
+                        @(Model.UsableBatteryCapacityKWh.HasValue
+                            ? $"{Model.UsableBatteryCapacityKWh.Value:N2} kWh"
+                            : "Not specified")
+                    </dd>
+                </div>
+
+                <div class="cars-details-item">
+                    <dt>WLTP Range</dt>
+                    <dd>
+                        @(Model.WLTPRangeKm.HasValue
+                            ? $"{Model.WLTPRangeKm.Value:N0} km"
+                            : "Not specified")
+                    </dd>
+                </div>
+
+                <div class="cars-details-item">
+                    <dt>Estimated Real Range</dt>
+                    <dd>
+                        @(Model.EstimatedRealRangeKm.HasValue
+                            ? $"{Model.EstimatedRealRangeKm.Value:N0} km"
+                            : "Not specified")
+                    </dd>
+                </div>
+
+                <div class="cars-details-item">
+                    <dt>Average Consumption</dt>
+                    <dd>
+                        @(Model.AverageConsumptionKWhPer100Km.HasValue
+                            ? $"{Model.AverageConsumptionKWhPer100Km.Value:N2} kWh/100 km"
+                            : "Not specified")
+                    </dd>
+                </div>
+
+            </dl>
+        </div>
+    </div>
+
+    <div class="sessions-create-panel">
+        <div class="sessions-form-section">
+
+            <div class="sessions-form-section-header">
+                <div class="sessions-form-section-icon">
+                    <i class="bi bi-ev-station"></i>
+                </div>
+
+                <div>
+                    <h2>Charging Specifications</h2>
+                    <p>Charging capabilities and connector types.</p>
+                </div>
+            </div>
+
+            <dl class="cars-details-grid">
+
+                <div class="cars-details-item">
+                    <dt>Max AC Charging</dt>
+                    <dd>
+                        @(Model.MaxACChargingKw.HasValue
+                            ? $"{Model.MaxACChargingKw.Value:N2} kW"
+                            : "Not specified")
+                    </dd>
+                </div>
+
+                <div class="cars-details-item">
+                    <dt>Max DC Charging</dt>
+                    <dd>
+                        @(Model.MaxDCChargingKw.HasValue
+                            ? $"{Model.MaxDCChargingKw.Value:N2} kW"
+                            : "Not specified")
+                    </dd>
+                </div>
+
+                <div class="cars-details-item">
+                    <dt>AC Connector Type</dt>
+                    <dd>
+                        @(string.IsNullOrWhiteSpace(Model.ACConnectorType)
+                            ? "Not specified"
+                            : Model.ACConnectorType)
+                    </dd>
+                </div>
+
+                <div class="cars-details-item">
+                    <dt>DC Connector Type</dt>
+                    <dd>
+                        @(string.IsNullOrWhiteSpace(Model.DCConnectorType)
+                            ? "Not specified"
+                            : Model.DCConnectorType)
+                    </dd>
+                </div>
+
+            </dl>
+        </div>
+    </div>
+
+    <div class="sessions-create-panel">
+        <div class="sessions-form-section">
+
+            <div class="sessions-form-section-header">
+                <div class="sessions-form-section-icon">
+                    <i class="bi bi-speedometer2"></i>
+                </div>
+
+                <div>
+                    <h2>Performance</h2>
+                    <p>Motor power and drivetrain configuration.</p>
+                </div>
+            </div>
+
+            <dl class="cars-details-grid">
+
+                <div class="cars-details-item">
+                    <dt>Motor Power</dt>
+                    <dd>
+                        @(Model.MotorPowerKw.HasValue
+                            ? $"{Model.MotorPowerKw.Value:N2} kW"
+                            : "Not specified")
+                    </dd>
+                </div>
+
+                <div class="cars-details-item">
+                    <dt>Drivetrain</dt>
+                    <dd>
+	                    @(Model.ProductionEndYear?.ToString() ?? "Not specified")
+                    </dd>
+                </div>
+
+            </dl>
+        </div>
+
+        <div class="sessions-create-actions">
+            <a asp-controller="Cars"
+               asp-action="Index"
+               class="btn btn-outline-secondary sessions-back-button">
+
+                <i class="bi bi-arrow-left"></i>
+                Back to My Cars
+            </a>
+        </div>
+    </div>
+
+</section>

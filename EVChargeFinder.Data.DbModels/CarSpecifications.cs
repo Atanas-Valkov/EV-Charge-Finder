@@ -24,7 +24,9 @@ namespace EVChargeFinder.Data.DbModels
         [MaxLength(ModificationMaxLength)]
         public string Modification { get; set; } = null!;
 
-        public int ModelYear { get; set; }
+        public int ProductionStartYear { get; set; }
+
+        public int? ProductionEndYear { get; set; }
 
         [MaxLength(BatteryTypeMaxLength)]
         public string? BatteryType { get; set; }

@@ -12,8 +12,9 @@
                 {
                     Brand = "Tesla",
                     Model = "Model 3",
-                    Modification = "Long Range AWD (Highland, LG 5L, Sep 2023-Oct 2025)",
-                    ModelYear = 2023,
+                    Modification = "Long Range AWD (Highland, LG 5L)",
+                    ProductionStartYear = 2023,
+                    ProductionEndYear = 2025,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 78.10m,
@@ -28,13 +29,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 366.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model 3",
-                    Modification = "Long Range RWD (Highland, LG 5L, Oct 2024-Oct 2025)",
-                    ModelYear = 2024,
+                    Modification = "Long Range RWD (Highland, LG 5L)",
+                    ProductionStartYear = 2024,
+                    ProductionEndYear = 2025,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 78.10m,
@@ -49,13 +50,13 @@
                     Drivetrain = "RWD",
                     MotorPowerKw = 235.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model 3",
-                    Modification = "RWD (Highland, CATL 6M, May-Dec 2025)",
-                    ModelYear = 2025,
+                    Modification = "RWD (Highland, CATL 6M)",
+                    ProductionStartYear = 2025,
+                    ProductionEndYear = 2025,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "LFP",
                     BatteryCapacityKWh = 64.00m,
@@ -70,13 +71,13 @@
                     Drivetrain = "RWD",
                     MotorPowerKw = 208.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model 3",
-                    Modification = "Long Range AWD (Highland, LG 5M, Oct-Dec 2025)",
-                    ModelYear = 2025,
+                    Modification = "Long Range AWD (Highland, LG 5M)",
+                    ProductionStartYear = 2025,
+                    ProductionEndYear = 2025,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 82.00m,
@@ -91,13 +92,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 366.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model S",
-                    Modification = "AWD (MY26, Oct 2025-May 2026)",
-                    ModelYear = 2025,
+                    Modification = "AWD",
+                    ProductionStartYear = 2025,
+                    ProductionEndYear = 2026,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NCA",
                     BatteryCapacityKWh = 100.00m,
@@ -112,13 +113,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 504.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model X",
-                    Modification = "Dual Motor (Jan 2023-Jul 2025)",
-                    ModelYear = 2023,
+                    Modification = "Dual Motor",
+                    ProductionStartYear = 2023,
+                    ProductionEndYear = 2025,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NCA",
                     BatteryCapacityKWh = 100.00m,
@@ -133,13 +134,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 504.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model Y",
-                    Modification = "Long Range AWD (Juniper, LG 5L, Feb-Oct 2025)",
-                    ModelYear = 2025,
+                    Modification = "Long Range AWD (Juniper, LG 5L)",
+                    ProductionStartYear = 2025,
+                    ProductionEndYear = 2025,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 78.10m,
@@ -154,13 +155,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 378.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model Y",
-                    Modification = "RWD (Juniper, CATL 6M, Oct 2025-Aug 2026)",
-                    ModelYear = 2025,
+                    Modification = "RWD (Juniper, CATL 6M)",
+                    ProductionStartYear = 2025,
+                    ProductionEndYear = 2026,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "LFP",
                     BatteryCapacityKWh = 64.00m,
@@ -175,13 +176,13 @@
                     Drivetrain = "RWD",
                     MotorPowerKw = 220.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model Y",
-                    Modification = "Premium RWD (Juniper, LG 5L, Oct 2025-Mar 2026)",
-                    ModelYear = 2025,
+                    Modification = "Premium RWD (Juniper, LG 5L)",
+                    ProductionStartYear = 2025,
+                    ProductionEndYear = 2026,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 78.10m,
@@ -196,13 +197,13 @@
                     Drivetrain = "RWD",
                     MotorPowerKw = 220.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model Y",
-                    Modification = "Long Range RWD (Juniper, Tesla 4680, Dec 2025-Apr 2026)",
-                    ModelYear = 2025,
+                    Modification = "Long Range RWD (Juniper, Tesla 4680)",
+                    ProductionStartYear = 2025,
+                    ProductionEndYear = 2026,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 79.00m,
@@ -217,13 +218,13 @@
                     Drivetrain = "RWD",
                     MotorPowerKw = 220.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model Y",
-                    Modification = "Premium RWD (Juniper, LG 5M, Nov 2025-Apr 2026)",
-                    ModelYear = 2025,
+                    Modification = "Premium RWD (Juniper, LG 5M)",
+                    ProductionStartYear = 2025,
+                    ProductionEndYear = 2026,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 82.00m,
@@ -238,13 +239,13 @@
                     Drivetrain = "RWD",
                     MotorPowerKw = 220.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model Y",
-                    Modification = "Premium RWD (Juniper, Tesla 4680, Apr 2026-)",
-                    ModelYear = 2026,
+                    Modification = "Premium RWD (Juniper, Tesla 4680)",
+                    ProductionStartYear = 2026,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 79.00m,
@@ -259,13 +260,13 @@
                     Drivetrain = "RWD",
                     MotorPowerKw = 220.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model Y",
-                    Modification = "Premium AWD (Juniper, LG 5M, Aug-Oct 2026)",
-                    ModelYear = 2026,
+                    Modification = "Premium AWD (Juniper, LG 5M)",
+                    ProductionStartYear = 2026,
+                    ProductionEndYear = 2026,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 82.00m,
@@ -280,13 +281,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 364.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model 3",
-                    Modification = "RWD (Highland, CATL 6M, Dec 2025-Aug 2026)",
-                    ModelYear = 2025,
+                    Modification = "RWD (Highland, CATL 6M)",
+                    ProductionStartYear = 2025,
+                    ProductionEndYear = 2026,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "LFP",
                     BatteryCapacityKWh = 64.00m,
@@ -301,13 +302,13 @@
                     Drivetrain = "RWD",
                     MotorPowerKw = 208.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model 3",
-                    Modification = "Premium RWD (Highland, LG 5M, Dec 2025-)",
-                    ModelYear = 2025,
+                    Modification = "Premium RWD (Highland, LG 5M)",
+                    ProductionStartYear = 2025,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 82.00m,
@@ -322,13 +323,13 @@
                     Drivetrain = "RWD",
                     MotorPowerKw = 235.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model 3",
-                    Modification = "Premium AWD (Highland, LG 5M, Dec 2025-)",
-                    ModelYear = 2025,
+                    Modification = "Premium AWD (Highland, LG 5M)",
+                    ProductionStartYear = 2025,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 82.00m,
@@ -343,13 +344,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 366.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model 3",
-                    Modification = "Performance (Highland, LG 5M, Oct 2025-)",
-                    ModelYear = 2025,
+                    Modification = "Performance (Highland, LG 5M)",
+                    ProductionStartYear = 2025,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 82.00m,
@@ -364,13 +365,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 461.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model S",
-                    Modification = "Dual Motor (Jan 2023-Jul 2025)",
-                    ModelYear = 2023,
+                    Modification = "Dual Motor",
+                    ProductionStartYear = 2023,
+                    ProductionEndYear = 2025,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NCA",
                     BatteryCapacityKWh = 100.00m,
@@ -385,13 +386,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 504.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model S",
-                    Modification = "Plaid (MY26, Oct 2025-May 2026)",
-                    ModelYear = 2025,
+                    Modification = "Plaid",
+                    ProductionStartYear = 2025,
+                    ProductionEndYear = 2026,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NCA",
                     BatteryCapacityKWh = 100.00m,
@@ -406,13 +407,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 760.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model X",
-                    Modification = "Plaid (Nov 2022-Jul 2025)",
-                    ModelYear = 2022,
+                    Modification = "Plaid",
+                    ProductionStartYear = 2022,
+                    ProductionEndYear = 2025,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NCA",
                     BatteryCapacityKWh = 100.00m,
@@ -427,13 +428,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 760.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model X",
-                    Modification = "AWD (MY26, Oct 2025-May 2026)",
-                    ModelYear = 2025,
+                    Modification = "AWD",
+                    ProductionStartYear = 2025,
+                    ProductionEndYear = 2026,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NCA",
                     BatteryCapacityKWh = 100.00m,
@@ -448,13 +449,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 504.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model X",
-                    Modification = "Plaid (MY26, Oct 2025-May 2026)",
-                    ModelYear = 2025,
+                    Modification = "Plaid",
+                    ProductionStartYear = 2025,
+                    ProductionEndYear = 2026,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NCA",
                     BatteryCapacityKWh = 100.00m,
@@ -469,13 +470,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 760.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model Y",
-                    Modification = "Premium AWD (Juniper, LG 5M, Oct 2025-Aug 2026)",
-                    ModelYear = 2025,
+                    Modification = "Premium AWD (Juniper, LG 5M)",
+                    ProductionStartYear = 2025,
+                    ProductionEndYear = 2026,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 82.00m,
@@ -490,13 +491,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 378.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model 3",
-                    Modification = "Standard Range Plus (Apr 2019-Oct 2020)",
-                    ModelYear = 2019,
+                    Modification = "Standard Range Plus",
+                    ProductionStartYear = 2019,
+                    ProductionEndYear = 2020,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NCA",
                     BatteryCapacityKWh = 53.10m,
@@ -511,13 +512,13 @@
                     Drivetrain = "RWD",
                     MotorPowerKw = 239.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model 3",
-                    Modification = "Standard Range Plus (CATL 6C, Nov 2020-Dec 2021)",
-                    ModelYear = 2020,
+                    Modification = "Standard Range Plus (CATL 6C)",
+                    ProductionStartYear = 2020,
+                    ProductionEndYear = 2021,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "LFP",
                     BatteryCapacityKWh = 55.00m,
@@ -532,13 +533,13 @@
                     Drivetrain = "RWD",
                     MotorPowerKw = 239.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model 3",
-                    Modification = "Standard Range Plus (PANA 2170L, Feb-Dec 2021)",
-                    ModelYear = 2021,
+                    Modification = "Standard Range Plus (PANA 2170L)",
+                    ProductionStartYear = 2021,
+                    ProductionEndYear = 2021,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NCA",
                     BatteryCapacityKWh = 55.00m,
@@ -553,13 +554,13 @@
                     Drivetrain = "RWD",
                     MotorPowerKw = 208.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model 3",
-                    Modification = "RWD (CATL 6L, Dec 2021-Oct 2023)",
-                    ModelYear = 2021,
+                    Modification = "RWD (CATL 6L)",
+                    ProductionStartYear = 2021,
+                    ProductionEndYear = 2023,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "LFP",
                     BatteryCapacityKWh = 60.00m,
@@ -574,13 +575,13 @@
                     Drivetrain = "RWD",
                     MotorPowerKw = 208.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model 3",
-                    Modification = "RWD (Highland, CATL 6L, Sep 2023-May 2025)",
-                    ModelYear = 2023,
+                    Modification = "RWD (Highland, CATL 6L)",
+                    ProductionStartYear = 2023,
+                    ProductionEndYear = 2025,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "LFP",
                     BatteryCapacityKWh = 60.00m,
@@ -595,13 +596,13 @@
                     Drivetrain = "RWD",
                     MotorPowerKw = 208.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model 3",
-                    Modification = "Long Range AWD (Panasonic 2170L, 2021)",
-                    ModelYear = 2021,
+                    Modification = "Long Range AWD (Panasonic 2170L)",
+                    ProductionStartYear = 2021,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NCA",
                     BatteryCapacityKWh = 82.00m,
@@ -616,13 +617,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 324.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model 3",
-                    Modification = "Long Range AWD (LG 5L, 2021-2023)",
-                    ModelYear = 2021,
+                    Modification = "Long Range AWD (LG 5L)",
+                    ProductionStartYear = 2021,
+                    ProductionEndYear = 2023,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 78.10m,
@@ -637,13 +638,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 366.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model 3",
-                    Modification = "Long Range AWD (LG 5C, Nov 2020-Feb 2022)",
-                    ModelYear = 2020,
+                    Modification = "Long Range AWD (LG 5C)",
+                    ProductionStartYear = 2020,
+                    ProductionEndYear = 2022,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 75.00m,
@@ -658,13 +659,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 324.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model 3",
-                    Modification = "Long Range AWD (Panasonic 2170C, Feb 2019-Oct 2020)",
-                    ModelYear = 2019,
+                    Modification = "Long Range AWD (Panasonic 2170C)",
+                    ProductionStartYear = 2019,
+                    ProductionEndYear = 2020,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NCA",
                     BatteryCapacityKWh = 78.80m,
@@ -679,13 +680,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 324.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model 3",
-                    Modification = "Long Range RWD (Apr-Jul 2019)",
-                    ModelYear = 2019,
+                    Modification = "Long Range RWD",
+                    ProductionStartYear = 2019,
+                    ProductionEndYear = 2019,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NCA",
                     BatteryCapacityKWh = 78.80m,
@@ -700,13 +701,13 @@
                     Drivetrain = "RWD",
                     MotorPowerKw = 239.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model 3",
-                    Modification = "Performance (Feb 2019-Oct 2020)",
-                    ModelYear = 2019,
+                    Modification = "Performance",
+                    ProductionStartYear = 2019,
+                    ProductionEndYear = 2020,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NCA",
                     BatteryCapacityKWh = 78.80m,
@@ -721,13 +722,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 377.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model 3",
-                    Modification = "Performance (Feb 2022-Oct 2023)",
-                    ModelYear = 2022,
+                    Modification = "Performance",
+                    ProductionStartYear = 2022,
+                    ProductionEndYear = 2023,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 78.10m,
@@ -742,13 +743,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 393.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model Y",
-                    Modification = "RWD (CATL 6L, Nov 2022-Oct 2024)",
-                    ModelYear = 2022,
+                    Modification = "RWD (CATL 6L)",
+                    ProductionStartYear = 2022,
+                    ProductionEndYear = 2024,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "LFP",
                     BatteryCapacityKWh = 60.00m,
@@ -763,13 +764,13 @@
                     Drivetrain = "RWD",
                     MotorPowerKw = 220.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model Y",
-                    Modification = "RWD (BYD 7C BLADE, Nov 2022-Oct 2024)",
-                    ModelYear = 2022,
+                    Modification = "RWD (BYD 7C BLADE)",
+                    ProductionStartYear = 2022,
+                    ProductionEndYear = 2024,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "LFP",
                     BatteryCapacityKWh = 60.00m,
@@ -784,13 +785,13 @@
                     Drivetrain = "RWD",
                     MotorPowerKw = 220.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model Y",
-                    Modification = "Long Range AWD (LG 5L, Feb 2022-Feb 2025)",
-                    ModelYear = 2022,
+                    Modification = "Long Range AWD (LG 5L)",
+                    ProductionStartYear = 2022,
+                    ProductionEndYear = 2025,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 78.10m,
@@ -805,13 +806,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 378.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model Y",
-                    Modification = "Long Range RWD (LG 5L, Feb 2024-Feb 2025)",
-                    ModelYear = 2024,
+                    Modification = "Long Range RWD (LG 5L)",
+                    ProductionStartYear = 2024,
+                    ProductionEndYear = 2025,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 78.10m,
@@ -826,13 +827,13 @@
                     Drivetrain = "RWD",
                     MotorPowerKw = 250.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model Y",
-                    Modification = "Long Range RWD (Juniper, LG 5L, Feb-Dec 2025)",
-                    ModelYear = 2025,
+                    Modification = "Long Range RWD (Juniper, LG 5L)",
+                    ProductionStartYear = 2025,
+                    ProductionEndYear = 2025,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 78.10m,
@@ -847,13 +848,13 @@
                     Drivetrain = "RWD",
                     MotorPowerKw = 220.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model Y",
-                    Modification = "RWD (Juniper, CATL 6M, Feb-Dec 2025)",
-                    ModelYear = 2025,
+                    Modification = "RWD (Juniper, CATL 6M)",
+                    ProductionStartYear = 2025,
+                    ProductionEndYear = 2025,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "LFP",
                     BatteryCapacityKWh = 64.00m,
@@ -868,13 +869,13 @@
                     Drivetrain = "RWD",
                     MotorPowerKw = 220.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model S",
-                    Modification = "85 (Aug 2013-Feb 2015)",
-                    ModelYear = 2013,
+                    Modification = "85",
+                    ProductionStartYear = 2013,
+                    ProductionEndYear = 2015,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = null,
                     BatteryCapacityKWh = 85.00m,
@@ -889,13 +890,13 @@
                     Drivetrain = "RWD",
                     MotorPowerKw = 278.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model S",
-                    Modification = "70D (Apr 2015-Apr 2016)",
-                    ModelYear = 2015,
+                    Modification = "70D",
+                    ProductionStartYear = 2015,
+                    ProductionEndYear = 2016,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = null,
                     BatteryCapacityKWh = 70.00m,
@@ -910,13 +911,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 245.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model S",
-                    Modification = "60D (Jun 2016-Apr 2017)",
-                    ModelYear = 2016,
+                    Modification = "60D",
+                    ProductionStartYear = 2016,
+                    ProductionEndYear = 2017,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = null,
                     BatteryCapacityKWh = 75.00m,
@@ -931,13 +932,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 245.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model S",
-                    Modification = "75D (May 2016-Apr 2019)",
-                    ModelYear = 2016,
+                    Modification = "75D",
+                    ProductionStartYear = 2016,
+                    ProductionEndYear = 2019,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = null,
                     BatteryCapacityKWh = 75.00m,
@@ -952,13 +953,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 350.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model S",
-                    Modification = "P100D (Sep 2016-Feb 2019)",
-                    ModelYear = 2016,
+                    Modification = "P100D",
+                    ProductionStartYear = 2016,
+                    ProductionEndYear = 2019,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = null,
                     BatteryCapacityKWh = 100.00m,
@@ -973,13 +974,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 500.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model S",
-                    Modification = "85D (Apr 2015-Feb 2016)",
-                    ModelYear = 2015,
+                    Modification = "85D",
+                    ProductionStartYear = 2015,
+                    ProductionEndYear = 2016,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = null,
                     BatteryCapacityKWh = 85.00m,
@@ -994,13 +995,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 311.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model X",
-                    Modification = "75D (Oct 2016-Jun 2019)",
-                    ModelYear = 2016,
+                    Modification = "75D",
+                    ProductionStartYear = 2016,
+                    ProductionEndYear = 2019,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = null,
                     BatteryCapacityKWh = 75.00m,
@@ -1015,13 +1016,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 245.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model X",
-                    Modification = "90D (Oct 2016-Jun 2017)",
-                    ModelYear = 2016,
+                    Modification = "90D",
+                    ProductionStartYear = 2016,
+                    ProductionEndYear = 2017,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = null,
                     BatteryCapacityKWh = 90.00m,
@@ -1036,13 +1037,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 311.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model X",
-                    Modification = "100D (Jan 2017-Feb 2019)",
-                    ModelYear = 2017,
+                    Modification = "100D",
+                    ProductionStartYear = 2017,
+                    ProductionEndYear = 2019,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = null,
                     BatteryCapacityKWh = 100.00m,
@@ -1057,13 +1058,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 311.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model X",
-                    Modification = "P100D (Jan 2017-Feb 2019)",
-                    ModelYear = 2017,
+                    Modification = "P100D",
+                    ProductionStartYear = 2017,
+                    ProductionEndYear = 2019,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = null,
                     BatteryCapacityKWh = 100.00m,
@@ -1078,13 +1079,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 500.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model X",
-                    Modification = "P90D (Oct-Nov 2016)",
-                    ModelYear = 2016,
+                    Modification = "P90D",
+                    ProductionStartYear = 2016,
+                    ProductionEndYear = 2016,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = null,
                     BatteryCapacityKWh = 90.00m,
@@ -1099,13 +1100,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 345.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model S",
-                    Modification = "70 (Apr 2015-Apr 2016)",
-                    ModelYear = 2015,
+                    Modification = "70",
+                    ProductionStartYear = 2015,
+                    ProductionEndYear = 2016,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = null,
                     BatteryCapacityKWh = 70.00m,
@@ -1120,13 +1121,13 @@
                     Drivetrain = "RWD",
                     MotorPowerKw = 235.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model S",
-                    Modification = "70 (Apr-Jun 2016)",
-                    ModelYear = 2016,
+                    Modification = "70",
+                    ProductionStartYear = 2016,
+                    ProductionEndYear = 2016,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = null,
                     BatteryCapacityKWh = 75.00m,
@@ -1141,13 +1142,13 @@
                     Drivetrain = "RWD",
                     MotorPowerKw = 235.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model S",
-                    Modification = "75 (May 2016-Oct 2017)",
-                    ModelYear = 2016,
+                    Modification = "75",
+                    ProductionStartYear = 2016,
+                    ProductionEndYear = 2017,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = null,
                     BatteryCapacityKWh = 75.00m,
@@ -1162,13 +1163,13 @@
                     Drivetrain = "RWD",
                     MotorPowerKw = 235.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model S",
-                    Modification = "85 (Feb 2015-Feb 2016)",
-                    ModelYear = 2015,
+                    Modification = "85",
+                    ProductionStartYear = 2015,
+                    ProductionEndYear = 2016,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = null,
                     BatteryCapacityKWh = 85.00m,
@@ -1183,13 +1184,13 @@
                     Drivetrain = "RWD",
                     MotorPowerKw = 278.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model S",
-                    Modification = "90D (Apr 2016-Jun 2017)",
-                    ModelYear = 2016,
+                    Modification = "90D",
+                    ProductionStartYear = 2016,
+                    ProductionEndYear = 2017,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = null,
                     BatteryCapacityKWh = 90.00m,
@@ -1204,13 +1205,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 311.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model S",
-                    Modification = "90D (Jul 2015-Apr 2016)",
-                    ModelYear = 2015,
+                    Modification = "90D",
+                    ProductionStartYear = 2015,
+                    ProductionEndYear = 2016,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = null,
                     BatteryCapacityKWh = 90.00m,
@@ -1225,13 +1226,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 311.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model S",
-                    Modification = "P85D (Nov 2014-Feb 2016)",
-                    ModelYear = 2014,
+                    Modification = "P85D",
+                    ProductionStartYear = 2014,
+                    ProductionEndYear = 2016,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = null,
                     BatteryCapacityKWh = 85.00m,
@@ -1246,13 +1247,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 345.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model S",
-                    Modification = "P90D (Apr-Jun 2016)",
-                    ModelYear = 2016,
+                    Modification = "P90D",
+                    ProductionStartYear = 2016,
+                    ProductionEndYear = 2016,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = null,
                     BatteryCapacityKWh = 90.00m,
@@ -1267,13 +1268,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 345.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model S",
-                    Modification = "P90DL (Apr-Jun 2016)",
-                    ModelYear = 2016,
+                    Modification = "P90DL",
+                    ProductionStartYear = 2016,
+                    ProductionEndYear = 2016,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = null,
                     BatteryCapacityKWh = 90.00m,
@@ -1288,13 +1289,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 397.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model S",
-                    Modification = "Long Range (Apr 2019-Oct 2020)",
-                    ModelYear = 2019,
+                    Modification = "Long Range",
+                    ProductionStartYear = 2019,
+                    ProductionEndYear = 2020,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NCA",
                     BatteryCapacityKWh = 100.00m,
@@ -1309,13 +1310,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 398.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model S",
-                    Modification = "Performance (Apr 2019-Oct 2020)",
-                    ModelYear = 2019,
+                    Modification = "Performance",
+                    ProductionStartYear = 2019,
+                    ProductionEndYear = 2020,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NCA",
                     BatteryCapacityKWh = 100.00m,
@@ -1330,13 +1331,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 580.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model S",
-                    Modification = "Long Range Plus (Nov 2020-May 2021)",
-                    ModelYear = 2020,
+                    Modification = "Long Range Plus",
+                    ProductionStartYear = 2020,
+                    ProductionEndYear = 2021,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NCA",
                     BatteryCapacityKWh = 103.00m,
@@ -1351,13 +1352,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 398.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model S",
-                    Modification = "Performance (Nov 2020-May 2021)",
-                    ModelYear = 2020,
+                    Modification = "Performance",
+                    ProductionStartYear = 2020,
+                    ProductionEndYear = 2021,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NCA",
                     BatteryCapacityKWh = 103.00m,
@@ -1372,13 +1373,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 580.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model S",
-                    Modification = "Plaid (2022-2025)",
-                    ModelYear = 2022,
+                    Modification = "Plaid",
+                    ProductionStartYear = 2022,
+                    ProductionEndYear = 2025,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NCA",
                     BatteryCapacityKWh = 100.00m,
@@ -1393,13 +1394,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 760.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model X",
-                    Modification = "Standard Range (2019)",
-                    ModelYear = 2019,
+                    Modification = "Standard Range",
+                    ProductionStartYear = 2019,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = null,
                     BatteryCapacityKWh = 75.00m,
@@ -1414,13 +1415,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 250.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model X",
-                    Modification = "Performance (Nov 2020-Mar 2021)",
-                    ModelYear = 2020,
+                    Modification = "Performance",
+                    ProductionStartYear = 2020,
+                    ProductionEndYear = 2021,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NCA",
                     BatteryCapacityKWh = 103.00m,
@@ -1435,13 +1436,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 580.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model X",
-                    Modification = "Performance (Jul 2019-Oct 2020)",
-                    ModelYear = 2019,
+                    Modification = "Performance",
+                    ProductionStartYear = 2019,
+                    ProductionEndYear = 2020,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NCA",
                     BatteryCapacityKWh = 100.00m,
@@ -1456,13 +1457,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 580.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model X",
-                    Modification = "Long Range (Jun 2019-Oct 2020)",
-                    ModelYear = 2019,
+                    Modification = "Long Range",
+                    ProductionStartYear = 2019,
+                    ProductionEndYear = 2020,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NCA",
                     BatteryCapacityKWh = 100.00m,
@@ -1477,13 +1478,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 398.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model X",
-                    Modification = "Long Range Plus (Nov 2020-Mar 2021)",
-                    ModelYear = 2020,
+                    Modification = "Long Range Plus",
+                    ProductionStartYear = 2020,
+                    ProductionEndYear = 2021,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NCA",
                     BatteryCapacityKWh = 103.00m,
@@ -1498,13 +1499,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 398.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model X",
-                    Modification = "Long Range (Mar-May 2019)",
-                    ModelYear = 2019,
+                    Modification = "Long Range",
+                    ProductionStartYear = 2019,
+                    ProductionEndYear = 2019,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = null,
                     BatteryCapacityKWh = 100.00m,
@@ -1519,13 +1520,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 311.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model X",
-                    Modification = "Performance (Mar-May 2019)",
-                    ModelYear = 2019,
+                    Modification = "Performance",
+                    ProductionStartYear = 2019,
+                    ProductionEndYear = 2019,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = null,
                     BatteryCapacityKWh = 100.00m,
@@ -1540,13 +1541,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 500.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Tesla",
                     Model = "Model X",
-                    Modification = "Performance (Jun-Jul 2019)",
-                    ModelYear = 2019,
+                    Modification = "Performance",
+                    ProductionStartYear = 2019,
+                    ProductionEndYear = 2019,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = null,
                     BatteryCapacityKWh = 100.00m,
@@ -1560,7 +1561,7 @@
                     DCConnectorType = "CCS",
                     Drivetrain = "AWD",
                     MotorPowerKw = 451.00m,
-                },
+                }
             ];
         }
     }
