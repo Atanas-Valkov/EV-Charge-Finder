@@ -113,9 +113,6 @@ namespace EVChargeFinder.Data.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
-                    b.Property<int>("ModelYear")
-                        .HasColumnType("int");
-
                     b.Property<string>("Modification")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -124,6 +121,12 @@ namespace EVChargeFinder.Data.Migrations
                     b.Property<decimal?>("MotorPowerKw")
                         .HasPrecision(8, 2)
                         .HasColumnType("decimal(8,2)");
+
+                    b.Property<int?>("ProductionEndYear")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ProductionStartYear")
+                        .HasColumnType("int");
 
                     b.Property<decimal?>("UsableBatteryCapacityKWh")
                         .HasPrecision(8, 2)
