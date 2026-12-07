@@ -22,6 +22,10 @@
     <Compile Update="ChargingSessions\ChargingSessionsIndexViewModel.cs" Link="ChargingSessions\01-Index\ChargingSessionsIndexViewModel.cs" />
     <Compile Update="ChargingSessions\ConnectorSelectViewModel.cs" Link="ChargingSessions\02-Create\ConnectorSelectViewModel.cs" />
     <Compile Update="ChargingSessions\MostUsedConnectorViewModel.cs" Link="ChargingSessions\01-Index\MostUsedConnectorViewModel.cs" />
+    <Compile Update="Community\CommunityLatestReportViewModel.cs" Link="Community\01-Index\CommunityLatestReportViewModel.cs" />
+    <Compile Update="Community\CommunityIndexViewModel.cs" Link="Community\01-Index\CommunityIndexViewModel.cs" />
+    
+
   </ItemGroup>
 
 </Project>
