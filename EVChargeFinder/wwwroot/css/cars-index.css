@@ -1,0 +1,173 @@
+﻿
+.cars-index-page {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding-top: 32px;
+    padding-bottom: 48px;
+}
+
+.cars-index-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+    .cars-index-header h1 {
+        margin: 0;
+        color: var(--text-primary);
+        font-size: 2rem;
+        font-weight: 750;
+    }
+
+    .cars-index-header p {
+        margin: 8px 0 0;
+        color: var(--text-secondary);
+    }
+
+.cars-add-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 9px;
+}
+
+.cars-index-panel {
+    padding: 28px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+.cars-index-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+    .cars-index-panel-header h2 {
+        margin: 0;
+        color: var(--text-primary);
+        font-size: 1.25rem;
+        font-weight: 650;
+    }
+
+    .cars-index-panel-header p {
+        margin: 6px 0 0;
+        color: var(--text-secondary);
+    }
+
+.cars-count {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.cars-table {
+    width: 100%;
+    margin-bottom: 0;
+    color: var(--text-primary);
+    vertical-align: middle;
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--text-primary);
+    --bs-table-border-color: var(--border);
+}
+
+    .cars-table th {
+        padding: 14px 16px;
+        font-weight: 600;
+        color: var(--text-secondary);
+        white-space: nowrap;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .cars-table td {
+        padding: 18px 16px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .cars-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .cars-table tbody tr:hover {
+        background-color: var(--surface-hover);
+    }
+
+.cars-empty-state {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+    .cars-empty-state > i {
+        font-size: 2.5rem;
+        color: #2999cf;
+    }
+
+    .cars-empty-state h3 {
+        margin-top: 16px;
+        font-size: 1.3rem;
+        color: var(--text-primary);
+    }
+
+    .cars-empty-state p {
+        color: var(--text-secondary);
+        margin-bottom: 24px;
+    }
+
+@media (max-width: 768px) {
+    .cars-index-panel {
+        padding: 18px;
+    }
+
+    .cars-index-header {
+        align-items: flex-start;
+    }
+
+    .cars-table {
+        min-width: 900px;
+    }
+}
+
+
+.cars-details-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    color: #8fb7ca;
+    background-color: transparent;
+    border: 1px solid #54798b;
+    border-radius: 9px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+    .cars-details-button:hover {
+        color: #ffffff;
+        background-color: rgba(41, 153, 207, 0.15);
+        border-color: #2999cf;
+    }
+
+    .cars-details-button:focus-visible {
+        outline: 2px solid #2999cf;
+        outline-offset: 3px;
+    }
+
+    .cars-details-button i {
+        font-size: 16px;
+        line-height: 1;
+    }
+
+.cars-index-page .table th:last-child,
+.cars-index-page .table td:last-child {
+    text-align: right;
+    white-space: nowrap;
+}

@@ -8,12 +8,13 @@
         {
             return
             [
-                new CarSpecifications
+            new CarSpecifications
                 {
                     Brand = "Jaguar",
                     Model = "I-Pace",
-                    Modification = "EV400 (2018-2020)",
-                    ModelYear = 2018,
+                    Modification = "EV400",
+                    ProductionStartYear = 2018,
+                    ProductionEndYear = 2020,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 90.00m,
@@ -28,13 +29,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 294.00m
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Jaguar",
                     Model = "I-Pace",
-                    Modification = "EV320 (2020-2021)",
-                    ModelYear = 2020,
+                    Modification = "EV320",
+                    ProductionStartYear = 2020,
+                    ProductionEndYear = 2021,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 90.00m,
@@ -49,13 +50,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 235.00m
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Jaguar",
                     Model = "I-Pace",
-                    Modification = "EV400 (2020-2023)",
-                    ModelYear = 2020,
+                    Modification = "EV400",
+                    ProductionStartYear = 2020,
+                    ProductionEndYear = 2023,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 90.00m,
@@ -70,13 +71,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 294.00m
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Jaguar",
                     Model = "I-Pace",
-                    Modification = "EV400 (2023-2025)",
-                    ModelYear = 2023,
+                    Modification = "EV400",
+                    ProductionStartYear = 2023,
+                    ProductionEndYear = 2025,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 90.00m,

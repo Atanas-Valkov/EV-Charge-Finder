@@ -8,12 +8,13 @@
         {
             return
             [
-                new CarSpecifications
+               new CarSpecifications
                 {
                     Brand = "Mini",
                     Model = "Mini E",
-                    Modification = "35 kWh (2009-2010)",
-                    ModelYear = 2009,
+                    Modification = "35 kWh",
+                    ProductionStartYear = 2009,
+                    ProductionEndYear = 2010,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 35.00m,
@@ -28,13 +29,13 @@
                     Drivetrain = "FWD",
                     MotorPowerKw = 150.00m
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Mini",
                     Model = "Cooper SE",
-                    Modification = "32.6 kWh (2020-2021)",
-                    ModelYear = 2020,
+                    Modification = "32.6 kWh",
+                    ProductionStartYear = 2020,
+                    ProductionEndYear = 2021,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 32.60m,
@@ -49,13 +50,13 @@
                     Drivetrain = "FWD",
                     MotorPowerKw = 135.00m
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Mini",
                     Model = "Cooper SE",
-                    Modification = "32.6 kWh (2021-2022)",
-                    ModelYear = 2021,
+                    Modification = "32.6 kWh",
+                    ProductionStartYear = 2021,
+                    ProductionEndYear = 2022,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 32.60m,
@@ -70,13 +71,13 @@
                     Drivetrain = "FWD",
                     MotorPowerKw = 135.00m
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Mini",
                     Model = "Cooper SE",
-                    Modification = "32.6 kWh (2022-2024)",
-                    ModelYear = 2022,
+                    Modification = "32.6 kWh",
+                    ProductionStartYear = 2022,
+                    ProductionEndYear = 2024,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 32.60m,
@@ -91,13 +92,13 @@
                     Drivetrain = "FWD",
                     MotorPowerKw = 135.00m
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Mini",
                     Model = "Cooper E",
-                    Modification = "40.7 kWh (2024-2026)",
-                    ModelYear = 2024,
+                    Modification = "40.7 kWh",
+                    ProductionStartYear = 2024,
+                    ProductionEndYear = 2026,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 40.70m,
@@ -112,13 +113,13 @@
                     Drivetrain = "FWD",
                     MotorPowerKw = 135.00m
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Mini",
                     Model = "Cooper SE",
-                    Modification = "54.2 kWh (2024-2026)",
-                    ModelYear = 2024,
+                    Modification = "54.2 kWh",
+                    ProductionStartYear = 2024,
+                    ProductionEndYear = 2026,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 54.20m,
@@ -133,13 +134,13 @@
                     Drivetrain = "FWD",
                     MotorPowerKw = 160.00m
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Mini",
                     Model = "Cooper JCW",
-                    Modification = "54.2 kWh (2024-2026)",
-                    ModelYear = 2024,
+                    Modification = "54.2 kWh",
+                    ProductionStartYear = 2024,
+                    ProductionEndYear = 2026,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 54.20m,
@@ -154,13 +155,13 @@
                     Drivetrain = "FWD",
                     MotorPowerKw = 190.00m
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Mini",
                     Model = "Aceman E",
-                    Modification = "42.5 kWh (2024-2026)",
-                    ModelYear = 2024,
+                    Modification = "42.5 kWh",
+                    ProductionStartYear = 2024,
+                    ProductionEndYear = 2026,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 42.50m,
@@ -175,13 +176,13 @@
                     Drivetrain = "FWD",
                     MotorPowerKw = 135.00m
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Mini",
                     Model = "Aceman SE",
-                    Modification = "54.2 kWh (2024-2026)",
-                    ModelYear = 2024,
+                    Modification = "54.2 kWh",
+                    ProductionStartYear = 2024,
+                    ProductionEndYear = 2026,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 54.20m,
@@ -196,13 +197,13 @@
                     Drivetrain = "FWD",
                     MotorPowerKw = 160.00m
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Mini",
                     Model = "Aceman JCW",
-                    Modification = "54.2 kWh (2024-2026)",
-                    ModelYear = 2024,
+                    Modification = "54.2 kWh",
+                    ProductionStartYear = 2024,
+                    ProductionEndYear = 2026,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 54.20m,
@@ -217,13 +218,13 @@
                     Drivetrain = "FWD",
                     MotorPowerKw = 190.00m
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Mini",
                     Model = "Countryman E",
-                    Modification = "66.5 kWh (MY24-25)",
-                    ModelYear = 2024,
+                    Modification = "66.5 kWh",
+                    ProductionStartYear = 2024,
+                    ProductionEndYear = 2025,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 66.50m,
@@ -238,13 +239,13 @@
                     Drivetrain = "FWD",
                     MotorPowerKw = 150.00m
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Mini",
                     Model = "Countryman SE ALL4",
-                    Modification = "66.5 kWh (MY24-25)",
-                    ModelYear = 2024,
+                    Modification = "66.5 kWh",
+                    ProductionStartYear = 2024,
+                    ProductionEndYear = 2025,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 66.50m,
@@ -259,13 +260,13 @@
                     Drivetrain = "AWD",
                     MotorPowerKw = 230.00m
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Mini",
                     Model = "Countryman E",
-                    Modification = "66.5 kWh (MY26)",
-                    ModelYear = 2026,
+                    Modification = "66.5 kWh",
+                    ProductionStartYear = 2026,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 66.50m,
@@ -280,13 +281,13 @@
                     Drivetrain = "FWD",
                     MotorPowerKw = 150.00m
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Mini",
                     Model = "Countryman SE ALL4",
-                    Modification = "66.5 kWh (MY26)",
-                    ModelYear = 2026,
+                    Modification = "66.5 kWh",
+                    ProductionStartYear = 2026,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 66.50m,

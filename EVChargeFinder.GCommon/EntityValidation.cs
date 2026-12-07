@@ -77,6 +77,10 @@
         public static class Car
         {
             public const int NicknameMaxLength = 100;
+            public const int CarSpecificationIdMinValue = 1;
+            public const int CarSpecificationIdMaxValue = int.MaxValue;
+            public const int YearMinValue = 2000;
+            public const int YearMaxValue = 2100;
         }
 
         public static class StationReport

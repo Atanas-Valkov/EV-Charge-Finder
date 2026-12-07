@@ -49,6 +49,7 @@ namespace EVChargeFinder
             // Register custom services in DI container
             builder.Services.AddScoped<IChargingStationService, ChargingStationService>();
             builder.Services.AddScoped<IChargingSessionService, ChargingSessionService>();
+            builder.Services.AddScoped<ICarService, CarService>();
 
             // Register Identity in DI container
             builder.Services.AddDefaultIdentity<IdentityUser>(options =>

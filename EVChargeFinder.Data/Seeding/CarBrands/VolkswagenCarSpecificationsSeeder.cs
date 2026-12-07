@@ -8,12 +8,13 @@
         {
             return
             [
-                new CarSpecifications
+              new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.3 Neo",
-                    Modification = "50 kWh (MY27)",
-                    ModelYear = 2026,
+                    Modification = "50 kWh",
+                    ProductionStartYear = 2026,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "LFP",
                     BatteryCapacityKWh = 61.00m,
@@ -26,15 +27,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 125.00m
+                    MotorPowerKw = 125.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.3 Neo",
-                    Modification = "58 kWh (MY27)",
-                    ModelYear = 2026,
+                    Modification = "58 kWh",
+                    ProductionStartYear = 2026,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "LFP",
                     BatteryCapacityKWh = 61.00m,
@@ -47,15 +48,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 140.00m
+                    MotorPowerKw = 140.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.3 Neo",
-                    Modification = "79 kWh (MY27)",
-                    ModelYear = 2026,
+                    Modification = "79 kWh",
+                    ProductionStartYear = 2026,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 84.00m,
@@ -68,15 +69,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 170.00m
+                    MotorPowerKw = 170.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.3",
-                    Modification = "Pure (MY24-26)",
-                    ModelYear = 2024,
+                    Modification = "Pure",
+                    ProductionStartYear = 2024,
+                    ProductionEndYear = 2026,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 55.00m,
@@ -89,15 +90,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 125.00m
+                    MotorPowerKw = 125.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.3",
-                    Modification = "Pro (MY24-26)",
-                    ModelYear = 2024,
+                    Modification = "Pro",
+                    ProductionStartYear = 2024,
+                    ProductionEndYear = 2026,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 63.00m,
@@ -110,15 +111,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 150.00m
+                    MotorPowerKw = 150.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.3",
-                    Modification = "Pro S (MY26)",
-                    ModelYear = 2025,
+                    Modification = "Pro S",
+                    ProductionStartYear = 2025,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 84.00m,
@@ -131,15 +132,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 170.00m
+                    MotorPowerKw = 170.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.3",
-                    Modification = "1st (2020-2021)",
-                    ModelYear = 2020,
+                    Modification = "1st",
+                    ProductionStartYear = 2020,
+                    ProductionEndYear = 2021,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC721",
                     BatteryCapacityKWh = 62.00m,
@@ -152,15 +153,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 150.00m
+                    MotorPowerKw = 150.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.4",
-                    Modification = "Pure (MY27)",
-                    ModelYear = 2026,
+                    Modification = "Pure",
+                    ProductionStartYear = 2026,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "LFP",
                     BatteryCapacityKWh = 61.00m,
@@ -173,15 +174,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 140.00m
+                    MotorPowerKw = 140.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.4",
-                    Modification = "Pro (MY27)",
-                    ModelYear = 2026,
+                    Modification = "Pro",
+                    ProductionStartYear = 2026,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 84.00m,
@@ -194,15 +195,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 210.00m
+                    MotorPowerKw = 210.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.4",
-                    Modification = "Pro 4MOTION (MY27)",
-                    ModelYear = 2026,
+                    Modification = "Pro 4MOTION",
+                    ProductionStartYear = 2026,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 82.00m,
@@ -215,15 +216,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "AWD",
-                    MotorPowerKw = 220.00m
+                    MotorPowerKw = 220.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.4",
-                    Modification = "GTX (MY27)",
-                    ModelYear = 2026,
+                    Modification = "GTX",
+                    ProductionStartYear = 2026,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 82.00m,
@@ -236,15 +237,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "AWD",
-                    MotorPowerKw = 250.00m
+                    MotorPowerKw = 250.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.4",
-                    Modification = "Pure (MY26)",
-                    ModelYear = 2025,
+                    Modification = "Pure",
+                    ProductionStartYear = 2025,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 55.00m,
@@ -257,15 +258,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 125.00m
+                    MotorPowerKw = 125.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.4",
-                    Modification = "Pro (MY26)",
-                    ModelYear = 2025,
+                    Modification = "Pro",
+                    ProductionStartYear = 2025,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 82.00m,
@@ -278,15 +279,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 210.00m
+                    MotorPowerKw = 210.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.4",
-                    Modification = "Pro 4MOTION (MY26)",
-                    ModelYear = 2025,
+                    Modification = "Pro 4MOTION",
+                    ProductionStartYear = 2025,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 82.00m,
@@ -299,15 +300,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "AWD",
-                    MotorPowerKw = 210.00m
+                    MotorPowerKw = 210.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.4",
-                    Modification = "GTX (MY26)",
-                    ModelYear = 2025,
+                    Modification = "GTX",
+                    ProductionStartYear = 2025,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 84.00m,
@@ -320,15 +321,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "AWD",
-                    MotorPowerKw = 250.00m
+                    MotorPowerKw = 250.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.4",
-                    Modification = "1st (2020-2021)",
-                    ModelYear = 2020,
+                    Modification = "1st",
+                    ProductionStartYear = 2020,
+                    ProductionEndYear = 2021,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC721",
                     BatteryCapacityKWh = 82.00m,
@@ -341,15 +342,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 150.00m
+                    MotorPowerKw = 150.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.5",
-                    Modification = "Pure (MY27)",
-                    ModelYear = 2026,
+                    Modification = "Pure",
+                    ProductionStartYear = 2026,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "LFP",
                     BatteryCapacityKWh = 61.00m,
@@ -362,15 +363,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 140.00m
+                    MotorPowerKw = 140.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.5",
-                    Modification = "Pro (MY27)",
-                    ModelYear = 2026,
+                    Modification = "Pro",
+                    ProductionStartYear = 2026,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 84.00m,
@@ -383,15 +384,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 210.00m
+                    MotorPowerKw = 210.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.5",
-                    Modification = "Pro 4MOTION (MY27)",
-                    ModelYear = 2026,
+                    Modification = "Pro 4MOTION",
+                    ProductionStartYear = 2026,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 82.00m,
@@ -404,15 +405,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "AWD",
-                    MotorPowerKw = 220.00m
+                    MotorPowerKw = 220.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.5",
-                    Modification = "GTX (MY27)",
-                    ModelYear = 2026,
+                    Modification = "GTX",
+                    ProductionStartYear = 2026,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 82.00m,
@@ -425,15 +426,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "AWD",
-                    MotorPowerKw = 250.00m
+                    MotorPowerKw = 250.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.5",
-                    Modification = "Pure (MY26)",
-                    ModelYear = 2025,
+                    Modification = "Pure",
+                    ProductionStartYear = 2025,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 55.00m,
@@ -446,15 +447,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 125.00m
+                    MotorPowerKw = 125.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.5",
-                    Modification = "Pro (MY26)",
-                    ModelYear = 2025,
+                    Modification = "Pro",
+                    ProductionStartYear = 2025,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 82.00m,
@@ -467,15 +468,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 210.00m
+                    MotorPowerKw = 210.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.5",
-                    Modification = "GTX (MY26)",
-                    ModelYear = 2025,
+                    Modification = "GTX",
+                    ProductionStartYear = 2025,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 84.00m,
@@ -488,15 +489,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "AWD",
-                    MotorPowerKw = 250.00m
+                    MotorPowerKw = 250.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.7",
-                    Modification = "59 kWh (MY27)",
-                    ModelYear = 2026,
+                    Modification = "59 kWh",
+                    ProductionStartYear = 2026,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 63.00m,
@@ -509,15 +510,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 150.00m
+                    MotorPowerKw = 150.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.7",
-                    Modification = "77 kWh (MY27)",
-                    ModelYear = 2026,
+                    Modification = "77 kWh",
+                    ProductionStartYear = 2026,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 82.00m,
@@ -530,15 +531,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 210.00m
+                    MotorPowerKw = 210.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.7",
-                    Modification = "86 kWh (MY27)",
-                    ModelYear = 2026,
+                    Modification = "86 kWh",
+                    ProductionStartYear = 2026,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 91.00m,
@@ -551,15 +552,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 210.00m
+                    MotorPowerKw = 210.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.7",
-                    Modification = "GTX (MY27)",
-                    ModelYear = 2026,
+                    Modification = "GTX",
+                    ProductionStartYear = 2026,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 91.00m,
@@ -572,15 +573,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "AWD",
-                    MotorPowerKw = 250.00m
+                    MotorPowerKw = 250.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.7",
-                    Modification = "Pro (MY26)",
-                    ModelYear = 2025,
+                    Modification = "Pro",
+                    ProductionStartYear = 2025,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 82.00m,
@@ -593,15 +594,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 210.00m
+                    MotorPowerKw = 210.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.7",
-                    Modification = "Pro S (MY26)",
-                    ModelYear = 2025,
+                    Modification = "Pro S",
+                    ProductionStartYear = 2025,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 91.00m,
@@ -614,15 +615,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 210.00m
+                    MotorPowerKw = 210.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.7",
-                    Modification = "GTX (MY26)",
-                    ModelYear = 2025,
+                    Modification = "GTX",
+                    ProductionStartYear = 2025,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 91.00m,
@@ -635,15 +636,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "AWD",
-                    MotorPowerKw = 250.00m
+                    MotorPowerKw = 250.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.7 Tourer",
-                    Modification = "59 kWh (MY27)",
-                    ModelYear = 2026,
+                    Modification = "59 kWh",
+                    ProductionStartYear = 2026,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 63.00m,
@@ -656,15 +657,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 150.00m
+                    MotorPowerKw = 150.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.7 Tourer",
-                    Modification = "77 kWh (MY27)",
-                    ModelYear = 2026,
+                    Modification = "77 kWh",
+                    ProductionStartYear = 2026,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 82.00m,
@@ -677,15 +678,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 210.00m
+                    MotorPowerKw = 210.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.7 Tourer",
-                    Modification = "86 kWh (MY27)",
-                    ModelYear = 2026,
+                    Modification = "86 kWh",
+                    ProductionStartYear = 2026,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 91.00m,
@@ -698,15 +699,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 210.00m
+                    MotorPowerKw = 210.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.7 Tourer",
-                    Modification = "GTX (MY27)",
-                    ModelYear = 2026,
+                    Modification = "GTX",
+                    ProductionStartYear = 2026,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 91.00m,
@@ -719,15 +720,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "AWD",
-                    MotorPowerKw = 250.00m
+                    MotorPowerKw = 250.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.7 Tourer",
-                    Modification = "Pro (MY26)",
-                    ModelYear = 2025,
+                    Modification = "Pro",
+                    ProductionStartYear = 2025,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 82.00m,
@@ -740,15 +741,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 210.00m
+                    MotorPowerKw = 210.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.7 Tourer",
-                    Modification = "Pro S (MY26)",
-                    ModelYear = 2025,
+                    Modification = "Pro S",
+                    ProductionStartYear = 2025,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 91.00m,
@@ -761,15 +762,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 210.00m
+                    MotorPowerKw = 210.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.7 Tourer",
-                    Modification = "GTX (MY26)",
-                    ModelYear = 2025,
+                    Modification = "GTX",
+                    ProductionStartYear = 2025,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 91.00m,
@@ -782,15 +783,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "AWD",
-                    MotorPowerKw = 250.00m
+                    MotorPowerKw = 250.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID. Polo",
-                    Modification = "99 kW - 37 kWh (MY27)",
-                    ModelYear = 2026,
+                    Modification = "99 kW - 37 kWh",
+                    ProductionStartYear = 2026,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "LFP",
                     BatteryCapacityKWh = 39.00m,
@@ -803,15 +804,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "FWD",
-                    MotorPowerKw = 99.00m
+                    MotorPowerKw = 99.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID. Polo",
-                    Modification = "155 kW - 52 kWh (MY27)",
-                    ModelYear = 2026,
+                    Modification = "155 kW - 52 kWh",
+                    ProductionStartYear = 2026,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 56.00m,
@@ -824,15 +825,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "FWD",
-                    MotorPowerKw = 155.00m
+                    MotorPowerKw = 155.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "e-Up!",
-                    Modification = "2021-2023",
-                    ModelYear = 2021,
+                    Modification = "32.3 kWh",
+                    ProductionStartYear = 2021,
+                    ProductionEndYear = 2023,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC622",
                     BatteryCapacityKWh = 36.80m,
@@ -845,15 +846,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "FWD",
-                    MotorPowerKw = 61.00m
+                    MotorPowerKw = 61.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "e-Up!",
-                    Modification = "2020-2021",
-                    ModelYear = 2020,
+                    Modification = "32.3 kWh",
+                    ProductionStartYear = 2020,
+                    ProductionEndYear = 2021,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC622",
                     BatteryCapacityKWh = 36.80m,
@@ -866,15 +867,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "FWD",
-                    MotorPowerKw = 61.00m
+                    MotorPowerKw = 61.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "e-Golf",
-                    Modification = "2017-2021",
-                    ModelYear = 2017,
+                    Modification = "32 kWh",
+                    ProductionStartYear = 2017,
+                    ProductionEndYear = 2021,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC333",
                     BatteryCapacityKWh = 35.80m,
@@ -887,15 +888,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "FWD",
-                    MotorPowerKw = 100.00m
+                    MotorPowerKw = 100.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "e-Golf",
-                    Modification = "2014-2016",
-                    ModelYear = 2014,
+                    Modification = "20.5 kWh",
+                    ProductionStartYear = 2014,
+                    ProductionEndYear = 2016,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = null,
                     BatteryCapacityKWh = 24.20m,
@@ -908,15 +909,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "FWD",
-                    MotorPowerKw = 85.00m
+                    MotorPowerKw = 85.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID. Buzz",
-                    Modification = "LWB Pro (MY27)",
-                    ModelYear = 2026,
+                    Modification = "LWB Pro",
+                    ProductionStartYear = 2026,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 91.00m,
@@ -929,15 +930,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 210.00m
+                    MotorPowerKw = 210.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID. Buzz",
-                    Modification = "NWB GTX (MY27)",
-                    ModelYear = 2026,
+                    Modification = "NWB GTX",
+                    ProductionStartYear = 2026,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 84.00m,
@@ -950,15 +951,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "AWD",
-                    MotorPowerKw = 250.00m
+                    MotorPowerKw = 250.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID. Buzz",
-                    Modification = "LWB Pro 4MOTION (MY27)",
-                    ModelYear = 2026,
+                    Modification = "LWB Pro 4MOTION",
+                    ProductionStartYear = 2026,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 91.00m,
@@ -971,15 +972,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "AWD",
-                    MotorPowerKw = 250.00m
+                    MotorPowerKw = 250.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID. Buzz",
-                    Modification = "LWB GTX (MY27)",
-                    ModelYear = 2026,
+                    Modification = "LWB GTX",
+                    ProductionStartYear = 2026,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 91.00m,
@@ -992,15 +993,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "AWD",
-                    MotorPowerKw = 250.00m
+                    MotorPowerKw = 250.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID. Buzz",
-                    Modification = "NWB Pure (2024-2026)",
-                    ModelYear = 2024,
+                    Modification = "NWB Pure",
+                    ProductionStartYear = 2024,
+                    ProductionEndYear = 2026,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 63.00m,
@@ -1013,15 +1014,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 125.00m
+                    MotorPowerKw = 125.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.3",
-                    Modification = "Pure Performance (Feb-Aug 2021)",
-                    ModelYear = 2021,
+                    Modification = "Pure Performance",
+                    ProductionStartYear = 2021,
+                    ProductionEndYear = 2021,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC721",
                     BatteryCapacityKWh = 55.00m,
@@ -1034,15 +1035,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 110.00m
+                    MotorPowerKw = 110.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.3",
-                    Modification = "Pure Performance (Aug 2021-Jan 2022)",
-                    ModelYear = 2021,
+                    Modification = "Pure Performance",
+                    ProductionStartYear = 2021,
+                    ProductionEndYear = 2022,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC721",
                     BatteryCapacityKWh = 55.00m,
@@ -1055,15 +1056,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 110.00m
+                    MotorPowerKw = 110.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.3",
-                    Modification = "Pro (2021-2022)",
-                    ModelYear = 2021,
+                    Modification = "Pro",
+                    ProductionStartYear = 2021,
+                    ProductionEndYear = 2022,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC721",
                     BatteryCapacityKWh = 62.00m,
@@ -1076,15 +1077,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 107.00m
+                    MotorPowerKw = 107.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.3",
-                    Modification = "Pro Performance (2021-2023)",
-                    ModelYear = 2021,
+                    Modification = "Pro Performance",
+                    ProductionStartYear = 2021,
+                    ProductionEndYear = 2023,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC721",
                     BatteryCapacityKWh = 62.00m,
@@ -1097,15 +1098,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 150.00m
+                    MotorPowerKw = 150.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.3",
-                    Modification = "Pro S 4 Seats (2020-2021)",
-                    ModelYear = 2020,
+                    Modification = "Pro S 4 Seats",
+                    ProductionStartYear = 2020,
+                    ProductionEndYear = 2021,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC721",
                     BatteryCapacityKWh = 82.00m,
@@ -1118,15 +1119,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 150.00m
+                    MotorPowerKw = 150.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.3",
-                    Modification = "Pro S 4 Seats (2021-2023)",
-                    ModelYear = 2021,
+                    Modification = "Pro S 4 Seats",
+                    ProductionStartYear = 2021,
+                    ProductionEndYear = 2023,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC721",
                     BatteryCapacityKWh = 82.00m,
@@ -1139,15 +1140,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 150.00m
+                    MotorPowerKw = 150.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.3",
-                    Modification = "Pro S 5 Seats (2021-2022)",
-                    ModelYear = 2021,
+                    Modification = "Pro S 5 Seats",
+                    ProductionStartYear = 2021,
+                    ProductionEndYear = 2022,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC721",
                     BatteryCapacityKWh = 82.00m,
@@ -1160,15 +1161,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 150.00m
+                    MotorPowerKw = 150.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.3",
-                    Modification = "Pro (2023-2024)",
-                    ModelYear = 2023,
+                    Modification = "Pro",
+                    ProductionStartYear = 2023,
+                    ProductionEndYear = 2024,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC721",
                     BatteryCapacityKWh = 62.00m,
@@ -1181,15 +1182,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 150.00m
+                    MotorPowerKw = 150.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.3",
-                    Modification = "Pro S 4 Seats (2023-2024)",
-                    ModelYear = 2023,
+                    Modification = "Pro S 4 Seats",
+                    ProductionStartYear = 2023,
+                    ProductionEndYear = 2024,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC721",
                     BatteryCapacityKWh = 82.00m,
@@ -1202,15 +1203,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 150.00m
+                    MotorPowerKw = 150.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.3",
-                    Modification = "Pro S (MY24-25)",
-                    ModelYear = 2024,
+                    Modification = "Pro S",
+                    ProductionStartYear = 2024,
+                    ProductionEndYear = 2025,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 82.00m,
@@ -1223,15 +1224,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 170.00m
+                    MotorPowerKw = 170.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.4",
-                    Modification = "Pure (2021-2023)",
-                    ModelYear = 2021,
+                    Modification = "Pure",
+                    ProductionStartYear = 2021,
+                    ProductionEndYear = 2023,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC721",
                     BatteryCapacityKWh = 55.00m,
@@ -1244,15 +1245,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 109.00m
+                    MotorPowerKw = 109.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.4",
-                    Modification = "Pure Performance (2021-2023)",
-                    ModelYear = 2021,
+                    Modification = "Pure Performance",
+                    ProductionStartYear = 2021,
+                    ProductionEndYear = 2023,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC721",
                     BatteryCapacityKWh = 55.00m,
@@ -1265,15 +1266,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 125.00m
+                    MotorPowerKw = 125.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.4",
-                    Modification = "Pro Performance (2020-2023)",
-                    ModelYear = 2020,
+                    Modification = "Pro Performance",
+                    ProductionStartYear = 2020,
+                    ProductionEndYear = 2023,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC721",
                     BatteryCapacityKWh = 82.00m,
@@ -1286,15 +1287,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 150.00m
+                    MotorPowerKw = 150.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.4",
-                    Modification = "Pro (2022-2023)",
-                    ModelYear = 2022,
+                    Modification = "Pro",
+                    ProductionStartYear = 2022,
+                    ProductionEndYear = 2023,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC721",
                     BatteryCapacityKWh = 82.00m,
@@ -1307,15 +1308,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 128.00m
+                    MotorPowerKw = 128.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.4",
-                    Modification = "Pro 4MOTION (2022-2023)",
-                    ModelYear = 2022,
+                    Modification = "Pro 4MOTION",
+                    ProductionStartYear = 2022,
+                    ProductionEndYear = 2023,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 82.00m,
@@ -1328,15 +1329,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "AWD",
-                    MotorPowerKw = 195.00m
+                    MotorPowerKw = 195.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.4",
-                    Modification = "Pure (MY24-25)",
-                    ModelYear = 2023,
+                    Modification = "Pure",
+                    ProductionStartYear = 2023,
+                    ProductionEndYear = 2025,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 55.00m,
@@ -1349,15 +1350,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 125.00m
+                    MotorPowerKw = 125.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.4",
-                    Modification = "Pro (MY24-25)",
-                    ModelYear = 2023,
+                    Modification = "Pro",
+                    ProductionStartYear = 2023,
+                    ProductionEndYear = 2025,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 82.00m,
@@ -1370,15 +1371,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 210.00m
+                    MotorPowerKw = 210.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.4",
-                    Modification = "Pro 4MOTION (MY24-25)",
-                    ModelYear = 2023,
+                    Modification = "Pro 4MOTION",
+                    ProductionStartYear = 2023,
+                    ProductionEndYear = 2025,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 82.00m,
@@ -1391,15 +1392,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "AWD",
-                    MotorPowerKw = 210.00m
+                    MotorPowerKw = 210.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.5",
-                    Modification = "Pro (MY23)",
-                    ModelYear = 2022,
+                    Modification = "Pro",
+                    ProductionStartYear = 2022,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC721",
                     BatteryCapacityKWh = 82.00m,
@@ -1412,15 +1413,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 128.00m
+                    MotorPowerKw = 128.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.5",
-                    Modification = "Pro Performance (MY23)",
-                    ModelYear = 2022,
+                    Modification = "Pro Performance",
+                    ProductionStartYear = 2022,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC721",
                     BatteryCapacityKWh = 82.00m,
@@ -1433,15 +1434,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 150.00m
+                    MotorPowerKw = 150.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.5",
-                    Modification = "GTX (MY23)",
-                    ModelYear = 2022,
+                    Modification = "GTX",
+                    ProductionStartYear = 2022,
+                    ProductionEndYear = null,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 82.00m,
@@ -1454,15 +1455,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "AWD",
-                    MotorPowerKw = 220.00m
+                    MotorPowerKw = 220.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.5",
-                    Modification = "Pro (MY24-25)",
-                    ModelYear = 2023,
+                    Modification = "Pro",
+                    ProductionStartYear = 2023,
+                    ProductionEndYear = 2025,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 82.00m,
@@ -1475,15 +1476,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 210.00m
+                    MotorPowerKw = 210.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.5",
-                    Modification = "GTX (MY24-25)",
-                    ModelYear = 2023,
+                    Modification = "GTX",
+                    ProductionStartYear = 2023,
+                    ProductionEndYear = 2025,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 82.00m,
@@ -1496,15 +1497,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "AWD",
-                    MotorPowerKw = 250.00m
+                    MotorPowerKw = 250.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.3",
-                    Modification = "GTX (MY24-26)",
-                    ModelYear = 2024,
+                    Modification = "GTX",
+                    ProductionStartYear = 2024,
+                    ProductionEndYear = 2026,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 84.00m,
@@ -1517,15 +1518,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 210.00m
+                    MotorPowerKw = 210.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.3",
-                    Modification = "GTX Performance (MY24-26)",
-                    ModelYear = 2024,
+                    Modification = "GTX Performance",
+                    ProductionStartYear = 2024,
+                    ProductionEndYear = 2026,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 84.00m,
@@ -1538,15 +1539,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "RWD",
-                    MotorPowerKw = 240.00m
+                    MotorPowerKw = 240.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.4",
-                    Modification = "GTX (2021-2022)",
-                    ModelYear = 2021,
+                    Modification = "GTX",
+                    ProductionStartYear = 2021,
+                    ProductionEndYear = 2022,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 82.00m,
@@ -1559,15 +1560,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "AWD",
-                    MotorPowerKw = 220.00m
+                    MotorPowerKw = 220.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.4",
-                    Modification = "GTX (2022-2023)",
-                    ModelYear = 2022,
+                    Modification = "GTX",
+                    ProductionStartYear = 2022,
+                    ProductionEndYear = 2023,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 82.00m,
@@ -1580,15 +1581,15 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "AWD",
-                    MotorPowerKw = 220.00m
+                    MotorPowerKw = 220.00m,
                 },
-
                 new CarSpecifications
                 {
                     Brand = "Volkswagen",
                     Model = "ID.4",
-                    Modification = "GTX (MY24-25)",
-                    ModelYear = 2023,
+                    Modification = "GTX",
+                    ProductionStartYear = 2023,
+                    ProductionEndYear = 2025,
                     BatteryType = "Lithium-ion",
                     BatteryChemistry = "NMC",
                     BatteryCapacityKWh = 82.00m,
@@ -1601,7 +1602,7 @@
                     ACConnectorType = "Type 2",
                     DCConnectorType = "CCS",
                     Drivetrain = "AWD",
-                    MotorPowerKw = 250.00m
+                    MotorPowerKw = 250.00m,
                 }
             ];
         }

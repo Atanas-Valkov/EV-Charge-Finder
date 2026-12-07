@@ -1,0 +1,102 @@
+﻿
+.cars-details-page.sessions-create-page {
+    max-width: 1200px;
+    gap: 14px;
+}
+
+.cars-details-page .sessions-create-header {
+    padding: 20px 24px;
+}
+
+.cars-details-page .sessions-create-title {
+    font-size: 1.65rem;
+}
+
+.cars-details-page .sessions-create-subtitle {
+    margin-top: 4px;
+    font-size: 0.9rem;
+}
+
+.cars-details-page .sessions-create-panel {
+    padding: 20px 24px;
+}
+
+.cars-details-page .sessions-form-section-header {
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.cars-details-page .sessions-form-section-icon {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    font-size: 1rem;
+}
+
+.cars-details-page .sessions-form-section-header h2 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.cars-details-page .sessions-form-section-header p {
+    margin: 3px 0 0;
+    font-size: 0.85rem;
+}
+
+.cars-details-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+}
+
+.cars-details-item {
+    min-width: 0;
+    padding: 11px 14px;
+    background-color: var(--surface-secondary);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+    .cars-details-item dt {
+        margin-bottom: 4px;
+        color: var(--text-secondary);
+        font-size: 0.78rem;
+        font-weight: 500;
+    }
+
+    .cars-details-item dd {
+        margin: 0;
+        color: var(--text-primary);
+        font-size: 0.92rem;
+        font-weight: 600;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+    }
+
+.cars-details-page .sessions-create-actions {
+    margin-top: 18px;
+    padding-top: 16px;
+}
+
+@media (max-width: 900px) {
+    .cars-details-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .cars-details-page .sessions-create-header,
+    .cars-details-page .sessions-create-panel {
+        padding: 16px;
+    }
+
+    .cars-details-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .cars-details-item {
+        padding: 10px 12px;
+    }
+}
