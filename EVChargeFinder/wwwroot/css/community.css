@@ -1,0 +1,207 @@
+﻿
+.community-page {
+    --community-panel: var(--surface);
+    --community-secondary: var(--surface-secondary);
+    --community-border: var(--border);
+    --community-text: var(--text-primary);
+    --community-muted: var(--text-secondary);
+    --community-accent: #2ecc71;
+    --community-accent-soft: rgba(46, 204, 113, 0.13);
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 28px 24px 48px;
+}
+
+    /* Breadcrumb */
+
+    .community-page .breadcrumb {
+        margin-bottom: 0;
+    }
+
+        .community-page .breadcrumb a {
+            color: var(--community-muted);
+            text-decoration: none;
+        }
+
+            .community-page .breadcrumb a:hover,
+            .community-page .breadcrumb-item.active {
+                color: var(--community-accent);
+            }
+
+/* Header */
+
+.community-header {
+    padding: 24px 10px;
+}
+
+    .community-header h1 {
+        margin: 0;
+        color: var(--community-text);
+        font-size: 2rem;
+        font-weight: 750;
+    }
+
+    .community-header p {
+        margin: 10px 0 0;
+        color: var(--community-muted);
+        font-size: 0.95rem;
+    }
+
+/* Statistics */
+
+.community-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-height: 115px;
+    padding: 22px;
+    background-color: var(--community-panel);
+    border: 1px solid var(--community-border);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+}
+
+    .community-stat-card > i {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 58px;
+        height: 58px;
+        flex-shrink: 0;
+        background-color: var(--community-accent-soft);
+        border-radius: 11px;
+        font-size: 1.8rem;
+    }
+
+    .community-stat-card span {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--community-text);
+        font-size: 0.92rem;
+        font-weight: 600;
+    }
+
+    .community-stat-card h2 {
+        margin: 0;
+        color: var(--community-text);
+        font-size: 2rem;
+        font-weight: 750;
+    }
+
+/* Panels */
+
+.community-panel {
+    overflow: hidden;
+    background-color: var(--community-panel);
+    border: 1px solid var(--community-border);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+}
+
+.community-panel-header {
+    padding: 17px 22px;
+    background-color: var(--community-secondary);
+    border-bottom: 1px solid var(--community-border);
+}
+
+    .community-panel-header h2 {
+        margin: 0;
+        color: var(--community-text);
+        font-size: 1.18rem;
+        font-weight: 700;
+    }
+
+.community-panel-body {
+    padding: 22px;
+    color: var(--community-text);
+}
+
+.community-panel-footer {
+    padding: 18px 22px;
+    background-color: var(--community-secondary);
+    border-top: 1px solid var(--community-border);
+}
+
+/* Empty State */
+
+.community-empty-state h3 {
+    color: var(--community-text);
+    font-size: 1.3rem;
+    font-weight: 650;
+}
+
+.community-empty-state p {
+    font-size: 0.9rem;
+}
+
+/* Highlights */
+
+.community-panel-body h3 {
+    margin-top: 5px;
+    color: var(--community-text);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+/* Buttons */
+
+.community-page .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 8px 16px;
+    border-radius: 9px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.community-page .btn-success {
+    --bs-btn-bg: var(--community-accent);
+    --bs-btn-border-color: var(--community-accent);
+    --bs-btn-hover-bg: #27ae60;
+    --bs-btn-hover-border-color: #27ae60;
+    --bs-btn-color: #08150e;
+    --bs-btn-hover-color: #08150e;
+}
+
+/* Responsive */
+
+@media (max-width: 991.98px) {
+    .community-page {
+        padding: 22px 16px 36px;
+    }
+
+    .community-stat-card {
+        padding: 18px;
+        gap: 14px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .community-header h1 {
+        font-size: 1.65rem;
+    }
+
+    .community-stat-card {
+        flex-direction: column;
+        align-items: flex-start;
+        min-height: 145px;
+    }
+
+        .community-stat-card h2 {
+            font-size: 1.7rem;
+        }
+
+    .community-panel-header,
+    .community-panel-body,
+    .community-panel-footer {
+        padding: 16px;
+    }
+
+        .community-panel-footer .btn {
+            width: 100%;
+        }
+}
