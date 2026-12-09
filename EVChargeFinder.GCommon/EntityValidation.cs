@@ -87,8 +87,13 @@
         {
             public const int DescriptionMaxLength = 300;
             public const int PhotoPathMaxLength = 500;
+            public const int ChargingStationIdMinValue = 1;
+            public const int ChargingStationIdMaxValue = int.MaxValue;
+            public const int ConnectorIdMinValue = 1;
+            public const int ConnectorIdMaxValue = int.MaxValue;
 
-            
+
+
         }
     }
 }

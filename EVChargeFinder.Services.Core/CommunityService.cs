@@ -53,14 +53,21 @@
                 })
                 .ToListAsync();
 
+            double resolvedPercentage = totalReports > 0
+                ? Math.Round((double)resolvedReports / totalReports * 100, 1)
+                : 0;
+
             CommunityIndexViewModel viewModel = new CommunityIndexViewModel
             {
                 ActiveReports = activeReports,
                 TotalReports = totalReports,
                 ResolvedReports = resolvedReports,
                 ExpiringSoonReports = expiringSoonReports,
-                LatestReports = lastReports
+                LatestReports = lastReports,
+                ResolvedPercentage = resolvedPercentage
             };
+
+
 
             return viewModel;
         }
