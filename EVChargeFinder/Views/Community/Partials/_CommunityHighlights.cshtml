@@ -1,0 +1,38 @@
+﻿@model CommunityIndexViewModel
+
+<section class="community-panel mb-4">
+
+	<div class="community-panel-header">
+		<h2>
+			<i class="bi bi-star text-success me-2"></i>
+			Community Highlights
+		</h2>
+	</div>
+
+	<div class="community-panel-body">
+
+		<div class="community-highlight-item">
+			<div class="community-highlight-icon">
+				<i class="bi bi-people"></i>
+			</div>
+
+			<div class="community-highlight-content">
+				<h3>@Model.ActiveContributors</h3>
+				<span>Active Contributors</span>
+			</div>
+		</div>
+
+		<div class="community-highlight-item">
+			<div class="community-highlight-icon">
+				<i class="bi bi-check-lg"></i>
+			</div>
+
+			<div class="community-highlight-content">
+				<h3>@Model.ResolvedPercentage.ToString("F1")%</h3>
+				<span>Reports Resolved</span>
+			</div>
+		</div>
+
+	</div>
+
+</section>

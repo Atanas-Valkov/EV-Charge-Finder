@@ -1,0 +1,83 @@
+﻿
+@using EVChargeFinder.Helpers
+@using EVChargeFinder.Data.DbModels.Enums
+@model IReadOnlyList<CommunityLatestReportViewModel>
+
+@if (Model.Count == 0)
+{
+    <div class="community-empty-state text-center py-5">
+        <i class="bi bi-clipboard-check fs-1 text-success"></i>
+
+        <h3 class="mt-3">No reports yet</h3>
+
+        <p class="text-secondary">
+            Be the first to report a charging station issue.
+        </p>
+    </div>
+}
+else
+{
+    <div class="community-reports-list">
+
+        @foreach (CommunityLatestReportViewModel report in Model)
+        {
+            <article class="community-report-item">
+
+                <div class="community-report-station">
+                    <div class="community-report-icon">
+                        <i class="bi bi-ev-station"></i>
+                    </div>
+
+                    <div>
+                        <h3 class="community-report-title">
+                            @report.StationName
+                        </h3>
+
+                        <div class="community-report-operator">
+                            @report.OperatorName
+                        </div>
+
+                        <div class="community-report-address">
+                            <i class="bi bi-geo-alt"></i>
+                            @report.StationAddress
+                        </div>
+                    </div>
+                </div>
+
+                <div class="community-report-info">
+                    <div class="community-report-badges">
+	                    <span class="community-report-type @ReportDisplayHelper.GetReportTypeCssClass(report.ReportType)">
+		                    @ReportDisplayHelper.GetReportTypeText(report.ReportType)
+	                    </span>
+
+                        <span class="community-report-status @ReportDisplayHelper.GetReportStatusCssClass(report.Status)">
+	                        @ReportDisplayHelper.GetReportStatusText(report.Status)
+                        </span>
+                    </div>
+
+                    <p class="community-report-description">
+                        @report.Description
+                    </p>
+
+                    <div class="community-report-meta">
+                        <i class="bi bi-person"></i>
+                        Reported by @report.ReportedBy
+                        · @report.CreatedAt.ToString("dd-MM-yyyy HH:mm")
+                    </div>
+                </div>
+
+                <div class="community-report-actions">
+                    <a asp-controller="StationReports"
+                       asp-action="Details"
+                       asp-route-id="@report.Id"
+                       class="btn btn-outline-light btn-sm">
+                        <i class="bi bi-eye"></i>
+                        Details
+                    </a>
+                </div>
+
+            </article>
+        }
+
+    </div>
+}

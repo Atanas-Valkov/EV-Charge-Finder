@@ -1,0 +1,49 @@
+﻿@model CommunityIndexViewModel
+
+<div class="row g-3 mb-4">
+
+	<div class="col-6 col-xl-3">
+		<div class="community-stat-card">
+			<i class="bi bi-megaphone text-success"></i>
+
+			<div>
+				<span>Active Reports</span>
+				<h2>@Model.ActiveReports</h2>
+			</div>
+		</div>
+	</div>
+
+	<div class="col-6 col-xl-3">
+		<div class="community-stat-card">
+			<i class="bi bi-check-circle text-success"></i>
+
+			<div>
+				<span>Resolved Reports</span>
+				<h2>@Model.ResolvedReports</h2>
+			</div>
+		</div>
+	</div>
+
+	<div class="col-6 col-xl-3">
+		<div class="community-stat-card">
+			<i class="bi bi-clock text-warning"></i>
+
+			<div>
+				<span>Expiring Soon</span>
+				<h2>@Model.ExpiringSoonReports</h2>
+			</div>
+		</div>
+	</div>
+
+	<div class="col-6 col-xl-3">
+		<div class="community-stat-card">
+			<i class="bi bi-bar-chart text-info"></i>
+
+			<div>
+				<span>Total Reports</span>
+				<h2>@Model.TotalReports</h2>
+			</div>
+		</div>
+	</div>
+
+</div>

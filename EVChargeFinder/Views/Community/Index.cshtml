@@ -25,59 +25,9 @@
 		</ol>
 	</nav>
 
-	<header class="community-header mb-4">
-		<h1>
-			<i class="bi bi-people text-success me-2"></i>
-			Community
-		</h1>
-		<p class="text-secondary">
-			Report issues, share updates and help keep the charging network accurate and reliable.
-		</p>
-	</header>
+	<partial name="~/Views/Community/Partials/_CommunityHeader.cshtml" />
 
-	<div class="row g-3 mb-4">
-
-		<div class="col-6 col-xl-3">
-			<div class="community-stat-card">
-				<i class="bi bi-megaphone text-success"></i>
-				<div>
-					<span>Active Reports</span>
-					<h2>@Model.ActiveReports</h2>
-				</div>
-			</div>
-		</div>
-
-		<div class="col-6 col-xl-3">
-			<div class="community-stat-card">
-				<i class="bi bi-check-circle text-success"></i>
-				<div>
-					<span>Resolved Reports</span>
-					<h2>@Model.ResolvedReports</h2>
-				</div>
-			</div>
-		</div>
-
-		<div class="col-6 col-xl-3">
-			<div class="community-stat-card">
-				<i class="bi bi-clock text-warning"></i>
-				<div>
-					<span>Expiring Soon</span>
-					<h2>@Model.ExpiringSoonReports</h2>
-				</div>
-			</div>
-		</div>
-
-		<div class="col-6 col-xl-3">
-			<div class="community-stat-card">
-				<i class="bi bi-bar-chart text-info"></i>
-				<div>
-					<span>Total Reports</span>
-					<h2>@Model.TotalReports</h2>
-				</div>
-			</div>
-		</div>
-
-	</div>
+	<partial name="~/Views/Community/Partials/_CommunityStatistics.cshtml" model="Model" />
 
 	<div class="row g-4">
 
@@ -91,20 +41,11 @@
 					</h2>
 				</div>
 
+				
 				<div class="community-panel-body">
-
-					@if (Model.LatestReports.Count == 0)
-					{
-						<div class="community-empty-state text-center py-5">
-							<i class="bi bi-clipboard-check fs-1 text-success"></i>
-							<h3 class="mt-3">No reports yet</h3>
-							<p class="text-secondary">
-								Be the first to report a charging station issue.
-							</p>
-						</div>
-					}
-
+					<partial name="~/Views/Community/Partials/_CommunityLatestReports.cshtml" model="Model.LatestReports" />
 				</div>
+
 
 				<div class="community-panel-footer d-flex flex-wrap gap-2 justify-content-between align-items-center">
 					<span class="text-secondary">
@@ -133,56 +74,10 @@
 
 		<div class="col-lg-4">
 
-			<section class="community-panel mb-4">
-				<div class="community-panel-header">
-					<h2>
-						<i class="bi bi-star text-success me-2"></i>
-						Community Highlights
-					</h2>
-				</div>
+			<partial name="~/Views/Community/Partials/_CommunityHighlights.cshtml" model="Model" />
 
-				<div class="community-panel-body">
-					<p class="text-secondary mb-3">
-						Community activity and report statistics.
-					</p>
-
-					<div class="mb-3">
-						<span>Active Contributors</span>
-						<h3>@Model.ActiveContributors</h3>
-					</div>
-
-					<div>
-						<span>Reports Resolved</span>
-						<h3>@Model.ResolvedPercentage.ToString("F1")%</h3>
-					</div>
-				</div>
-			</section>
-
-			<section class="community-panel">
-				<div class="community-panel-header">
-					<h2>
-						<i class="bi bi-info-circle text-success me-2"></i>
-						How It Works?
-					</h2>
-				</div>
-
-				<div class="community-panel-body">
-					<p>
-						<i class="bi bi-check-lg text-success me-2"></i>
-						Report problems with charging stations.
-					</p>
-
-					<p>
-						<i class="bi bi-check-lg text-success me-2"></i>
-						Help verify reports through community voting.
-					</p>
-
-					<p class="mb-0">
-						<i class="bi bi-check-lg text-success me-2"></i>
-						Resolved reports remain visible for reference.
-					</p>
-				</div>
-			</section>
+			
+			<partial name="~/Views/Community/Partials/_CommunityHowItWorks.cshtml" />
 
 		</div>
 
