@@ -22,7 +22,6 @@
 		
 
   <ItemGroup>
-    <Folder Include="Views\Community\StationReports\" />
     <Folder Include="wwwroot\images\connectors\" />
   </ItemGroup>
 		

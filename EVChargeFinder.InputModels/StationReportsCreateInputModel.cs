@@ -1,4 +1,4 @@
-﻿namespace EVChargeFinder.ViewModels.StationReports
+﻿namespace EVChargeFinder.InputModels.StationReports
 {
     using System.ComponentModel.DataAnnotations;
     using Microsoft.AspNetCore.Http;
@@ -56,12 +56,13 @@
 
                 string extension = Path.GetExtension(Photo.FileName);
 
-                if (!allowedExtensions.Contains( extension, StringComparer.OrdinalIgnoreCase))
+                if (!allowedExtensions.Contains(extension, StringComparer.OrdinalIgnoreCase))
                 {
                     yield return new ValidationResult(
                         "Only JPG, PNG and WebP images are allowed.",
                         new[] { nameof(Photo) });
                 }
             }
+        }
     }
 }
