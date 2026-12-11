@@ -1,0 +1,197 @@
+﻿/* EVChargeFinder - Shared TomSelect 2.4.3 Dark Theme */
+/* Load after tom-select.bootstrap5.min.css and page-specific CSS files. */
+
+/* Shared tokens */
+:root {
+    --ts-app-bg: var(--surface-secondary, #1d2b36);
+    --ts-app-hover: var(--surface-hover, #233440);
+    --ts-app-border: var(--border, #2b3b47);
+    --ts-app-border-light: var(--border-light, #354957);
+    --ts-app-text: var(--text-primary, #f1f5f7);
+    --ts-app-muted: var(--text-muted, #77858f);
+    --ts-app-green: #2ecc71;
+    --ts-app-green-soft: rgba(46, 204, 113, 0.14);
+}
+
+/* Wrapper and input */
+body .ts-wrapper {
+    width: 100%;
+}
+
+    body .ts-wrapper .ts-control {
+        min-height: 46px;
+        display: flex;
+        align-items: center;
+        padding: 10px 12px;
+        background: var(--ts-app-bg) !important;
+        border: 1px solid var(--ts-app-border) !important;
+        border-radius: 9px !important;
+        color: var(--ts-app-text) !important;
+        box-shadow: none !important;
+        transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+        body .ts-wrapper .ts-control:hover {
+            border-color: var(--ts-app-border-light) !important;
+        }
+
+    body .ts-wrapper.focus .ts-control,
+    body .ts-wrapper.dropdown-active .ts-control {
+        background: var(--ts-app-bg) !important;
+        border-color: var(--ts-app-green) !important;
+        box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.12) !important;
+    }
+
+        body .ts-wrapper .ts-control .item,
+        body .ts-wrapper .ts-control input,
+        body .ts-wrapper.input-active .ts-control input,
+        body .ts-wrapper.dropdown-active .ts-control input {
+            color: var(--ts-app-text) !important;
+            -webkit-text-fill-color: var(--ts-app-text) !important;
+            opacity: 1 !important;
+        }
+
+            body .ts-wrapper .ts-control input::placeholder {
+                color: var(--ts-app-muted) !important;
+                -webkit-text-fill-color: var(--ts-app-muted) !important;
+                opacity: 1 !important;
+            }
+
+    body .ts-wrapper.single.dropdown-active .ts-control .item {
+        display: none;
+    }
+
+    body .ts-wrapper.single.dropdown-active .ts-control input {
+        width: 100% !important;
+        min-width: 100% !important;
+        margin: 0 !important;
+    }
+
+/* Open dropdown - works without an additional wrapper class */
+body .ts-dropdown {
+    margin-top: 6px;
+    background: var(--ts-app-bg) !important;
+    border: 1px solid var(--ts-app-border) !important;
+    border-radius: 9px !important;
+    color: var(--ts-app-text) !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28) !important;
+    overflow: hidden;
+}
+
+    body .ts-dropdown .ts-dropdown-content {
+        background: var(--ts-app-bg) !important;
+    }
+
+    body .ts-dropdown .option {
+        padding: 10px 12px;
+        background: transparent !important;
+        color: var(--ts-app-text) !important;
+    }
+
+        body .ts-dropdown .option:hover,
+        body .ts-dropdown .option.active {
+            background: var(--ts-app-hover) !important;
+            color: #ffffff !important;
+        }
+
+        body .ts-dropdown .option.selected {
+            background: var(--ts-app-green-soft) !important;
+            color: #75e8a4 !important;
+        }
+
+    body .ts-dropdown .highlight {
+        padding: 0 1px;
+        background: rgba(46, 204, 113, 0.20) !important;
+        border-radius: 3px;
+        color: #ffffff !important;
+    }
+
+    /* Dropdown scrollbar */
+    body .ts-dropdown .ts-dropdown-content {
+        scrollbar-width: thin;
+        scrollbar-color: #526572 var(--ts-app-bg);
+    }
+
+        body .ts-dropdown .ts-dropdown-content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        body .ts-dropdown .ts-dropdown-content::-webkit-scrollbar-track {
+            background: var(--ts-app-bg);
+        }
+
+        body .ts-dropdown .ts-dropdown-content::-webkit-scrollbar-thumb {
+            background: #526572;
+            border: 2px solid var(--ts-app-bg);
+            border-radius: 10px;
+        }
+
+            body .ts-dropdown .ts-dropdown-content::-webkit-scrollbar-thumb:hover {
+                background: #6a7e8b;
+            }
+
+        body .ts-dropdown .ts-dropdown-content::-webkit-scrollbar-button {
+            display: none;
+            width: 0;
+            height: 0;
+        }
+
+/* Validation: style the actual control, not the outer wrapper border */
+body .ts-wrapper.input-validation-error .ts-control,
+body .ts-wrapper.is-invalid .ts-control,
+body select.input-validation-error + .ts-wrapper .ts-control,
+body .ts-wrapper:has(> select.input-validation-error) .ts-control {
+    border-color: #dc3545 !important;
+    box-shadow: none !important;
+}
+
+body .ts-wrapper.input-validation-error.focus .ts-control,
+body .ts-wrapper.is-invalid.focus .ts-control,
+body select.input-validation-error + .ts-wrapper.focus .ts-control,
+body .ts-wrapper:has(> select.input-validation-error).focus .ts-control {
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.15) !important;
+}
+
+/* Keep familiar green focus even in modules with old scoped blue styles */
+body .sessions-filters .ts-wrapper.focus .ts-control,
+body .sessions-filters .ts-wrapper.dropdown-active .ts-control,
+body .cars-create-page .ts-wrapper.focus .ts-control,
+body .cars-create-page .ts-wrapper.dropdown-active .ts-control {
+    border-color: var(--ts-app-green) !important;
+    box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.12) !important;
+}
+
+
+/* TomSelect Dark Control */
+.ts-wrapper .ts-control,
+.ts-wrapper.single .ts-control,
+.ts-wrapper.single.input-active .ts-control,
+.ts-wrapper.single.dropdown-active .ts-control {
+    background: var(--surface-secondary) !important;
+    background-color: var(--surface-secondary) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border) !important;
+    box-shadow: none !important;
+}
+
+    /* TomSelect Input and Selected Item */
+    .ts-wrapper .ts-control input,
+    .ts-wrapper .ts-control .item {
+        color: var(--text-primary) !important;
+        -webkit-text-fill-color: var(--text-primary) !important;
+    }
+
+        /* TomSelect Placeholder */
+        .ts-wrapper .ts-control input::placeholder {
+            color: var(--text-secondary) !important;
+            -webkit-text-fill-color: var(--text-secondary) !important;
+            opacity: 1;
+        }
+
+/* TomSelect Green Focus */
+.ts-wrapper.focus .ts-control,
+.ts-wrapper.dropdown-active .ts-control {
+    border-color: #2ecc71 !important;
+    box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.12) !important;
+}
