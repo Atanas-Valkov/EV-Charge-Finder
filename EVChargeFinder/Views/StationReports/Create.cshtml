@@ -1,0 +1,391 @@
+﻿
+@model EVChargeFinder.ViewModels.StationReports.StationReportsCreateViewModel
+
+@{
+    ViewData["Title"] = "Create Station Report";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/station-reports/create.css"
+          asp-append-version="true" />
+}
+
+<section class="station-reports-create-page container py-4">
+
+   
+
+<nav aria-label="breadcrumb" class="report-breadcrumb mb-4">
+    <ol class="breadcrumb mb-0">
+
+        <li class="breadcrumb-item">
+            <a asp-controller="Home"
+               asp-action="Index">
+                <i class="bi bi-house"></i>
+                Home
+            </a>
+        </li>
+
+        <li class="breadcrumb-item">
+            <a asp-controller="Community"
+               asp-action="Index">
+                Community
+            </a>
+        </li>
+
+        <li class="breadcrumb-item active"
+            aria-current="page">
+            Create Report
+        </li>
+
+    </ol>
+</nav>
+
+
+
+    <header class="station-report-header mb-4">
+        <div class="d-flex align-items-center gap-3">
+
+            <div class="station-report-header-icon">
+                <i class="bi bi-clipboard2-plus"></i>
+            </div>
+
+            <div>
+                <h1 class="mb-2">Create a Station Report</h1>
+                <p class="mb-0">
+                    Report an issue or share updated information
+                    about a charging station.
+                </p>
+            </div>
+
+        </div>
+    </header>
+
+    <form asp-controller="StationReports"
+          asp-action="Create"
+          method="post"
+          enctype="multipart/form-data"
+          class="station-report-form-panel">
+
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger mb-3">
+        </div>
+
+        <!-- Charging Station Details -->
+
+        <div class="report-form-section">
+
+            <div class="report-section-heading">
+                <i class="bi bi-geo-alt"></i>
+                <h5 class="mb-0">Charging Station Details</h5>
+            </div>
+
+            <p class="report-section-description">
+                Select the charging station and connector
+                associated with your report.
+            </p>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+
+                    <label asp-for="InputModel.ChargingStationId"
+                           class="form-label">
+                        Charging Station *
+                    </label>
+
+                    <select asp-for="InputModel.ChargingStationId"
+                            asp-items="Model.ChargingStations"
+                            id="chargingStationSelect">
+
+                        <option value="">
+                            Select a charging station...
+                        </option>
+
+                    </select>
+
+                    <span asp-validation-for="InputModel.ChargingStationId"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <label asp-for="InputModel.ConnectorId"
+                           class="form-label">
+                        Connector (optional)
+                    </label>
+
+                    <select asp-for="InputModel.ConnectorId"
+                            asp-items="Model.Connectors"
+                            id="connectorSelect"
+                            disabled>
+
+                        <option value="">
+                            Select a connector...
+                        </option>
+
+                    </select>
+
+                    <span asp-validation-for="InputModel.ConnectorId"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+            </div>
+        </div>
+
+        <hr class="report-section-divider" />
+
+        <!-- Issue Details -->
+
+        <div class="report-form-section">
+
+            <div class="report-section-heading">
+                <i class="bi bi-exclamation-triangle"></i>
+                <h5 class="mb-0">Issue Details</h5>
+            </div>
+
+            <p class="report-section-description">
+                Choose the type of issue and describe what happened.
+            </p>
+
+            <h6 class="mb-2">Report Type *</h6>
+
+            <p class="text-secondary mb-3">
+                Select the issue you want to report.
+            </p>
+
+            @{
+                (int Value, string Text, string Icon)[] reportTypes =
+                {
+                    (1, "Out of Order", "bi-x-circle"),
+                    (2, "Charging Problem", "bi-lightning-charge"),
+                    (3, "Occupied", "bi-car-front"),
+                    (4, "Blocked", "bi-slash-circle"),
+                    (5, "Incorrect Information", "bi-info-circle"),
+                    (6, "Other", "bi-three-dots")
+                };
+            }
+
+            <div class="row g-3">
+
+                @foreach ((int Value, string Text, string Icon) reportType in reportTypes)
+                {
+                    <div class="col-12 col-md-6 col-lg-4">
+
+                        <label class="report-type-card">
+
+                            <input asp-for="InputModel.ReportType"
+                                   type="radio"
+                                   id="reportType-@reportType.Value"
+                                   value="@reportType.Value"
+                                   class="report-type-input" />
+
+                            <i class="bi @reportType.Icon"></i>
+
+                            <span>@reportType.Text</span>
+
+                        </label>
+
+                    </div>
+                }
+
+            </div>
+
+            <span asp-validation-for="InputModel.ReportType"
+                  class="text-danger">
+            </span>
+
+            <div class="mt-4">
+
+                <label asp-for="InputModel.Description"
+                       class="form-label">
+                    Description (optional)
+                </label>
+
+                <textarea asp-for="InputModel.Description"
+                          class="form-control report-description"
+                          rows="5"
+                          placeholder="Describe the issue or provide additional details..."></textarea>
+
+                <span asp-validation-for="InputModel.Description"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+        </div>
+
+        <hr class="report-section-divider" />
+
+        <!-- Photo Evidence -->
+
+        <div class="report-form-section">
+
+            <div class="report-section-heading">
+                <i class="bi bi-image"></i>
+                <h5 class="mb-0">Photo Evidence</h5>
+            </div>
+
+            <p class="report-section-description">
+                Add a photo to help other drivers understand the issue.
+            </p>
+
+            <label asp-for="InputModel.Photo"
+                   class="form-label">
+                Photo (optional)
+            </label>
+
+            <p class="text-secondary mb-2">
+                Upload a photo of the issue. JPG, PNG or WebP, up to 10 MB.
+            </p>
+
+            <div class="report-photo-container">
+
+                <input asp-for="InputModel.Photo"
+                       type="file"
+                       class="form-control report-photo-input"
+                       id="reportPhotoInput"
+                       accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" />
+
+                <button type="button"
+                        id="removeReportPhoto"
+                        class="report-photo-remove d-none"
+                        aria-label="Remove selected photo"
+                        title="Remove photo">
+
+                    <i class="bi bi-x-lg"></i>
+
+                </button>
+
+            </div>
+
+            <span asp-validation-for="InputModel.Photo"
+                  class="text-danger">
+            </span>
+
+        </div>
+
+    </form>
+
+</section>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const connectorSelect = new TomSelect("#connectorSelect", {
+                create: false,
+                maxItems: 1,
+                placeholder: "Select a connector..."
+            });
+
+            connectorSelect.disable();
+
+            let connectorRequestController = null;
+
+            const chargingStationSelect = new TomSelect(
+                "#chargingStationSelect",
+                {
+                    create: false,
+                    maxItems: 1,
+                    allowEmptyOption: false,
+                    placeholder: "Select a charging station...",
+                    searchField: ["text"],
+                    sortField: {
+                        field: "text",
+                        direction: "asc"
+                    },
+
+                    onChange: async function (chargingStationId) {
+
+                        if (connectorRequestController !== null) {
+                            connectorRequestController.abort();
+                            connectorRequestController = null;
+                        }
+
+                        connectorSelect.clear(true);
+                        connectorSelect.clearOptions();
+                        connectorSelect.disable();
+
+                        if (!chargingStationId) {
+                            return;
+                        }
+
+                        const requestController = new AbortController();
+                        connectorRequestController = requestController;
+
+                        try {
+                            const url = new URL(
+                                '@Url.Action("GetConnectors", "StationReports")',
+                                window.location.origin
+                            );
+
+                            url.searchParams.set(
+                                "chargingStationId",
+                                chargingStationId
+                            );
+
+                            const response = await fetch(url, {
+                                signal: requestController.signal
+                            });
+
+                            if (!response.ok) {
+                                throw new Error("Failed to load connectors.");
+                            }
+
+                            const connectors = await response.json();
+
+                            if (connectorRequestController !== requestController) {
+                                return;
+                            }
+
+                            connectorSelect.addOptions(connectors);
+                            connectorSelect.refreshOptions(false);
+                            connectorSelect.enable();
+
+                        } catch (error) {
+
+                            if (error.name !== "AbortError") {
+                                console.error(
+                                    "Error loading connectors:",
+                                    error
+                                );
+                            }
+
+                        } finally {
+
+                            if (connectorRequestController === requestController) {
+                                connectorRequestController = null;
+                            }
+
+                        }
+                    }
+                }
+            );
+
+            const photoInput = document.getElementById("reportPhotoInput");
+            const removePhotoButton = document.getElementById("removeReportPhoto");
+
+            function updatePhotoRemoveButton() {
+                const hasPhoto = photoInput.files.length > 0;
+                removePhotoButton.classList.toggle("d-none", !hasPhoto);
+            }
+
+            photoInput.addEventListener("change", updatePhotoRemoveButton);
+
+            removePhotoButton.addEventListener("click", () => {
+                photoInput.value = "";
+                updatePhotoRemoveButton();
+            });
+
+            updatePhotoRemoveButton();
+
+        });
+    </script>
+}
