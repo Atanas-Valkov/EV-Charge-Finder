@@ -23,7 +23,7 @@
     <Compile Update="ChargingSessions\ConnectorSelectViewModel.cs" Link="ChargingSessions\02-Create\ConnectorSelectViewModel.cs" />
     <Compile Update="ChargingSessions\MostUsedConnectorViewModel.cs" Link="ChargingSessions\01-Index\MostUsedConnectorViewModel.cs" />
 
-    <Compile Update="StationReports\StationReportsCreateInputModel.cs" Link="StationReports\02-Create\StationReportsCreateInputModel.cs" />
+    <Compile Update="StationReports\StationReportsCreateViewModel.cs" Link="StationReports\02-Create\StationReportsCreateViewModel.cs" />
 
   </ItemGroup>
 
