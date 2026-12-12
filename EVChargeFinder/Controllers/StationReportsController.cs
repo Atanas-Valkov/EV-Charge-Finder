@@ -1,10 +1,11 @@
 ﻿namespace EVChargeFinder.Controllers
 {
+    using EVChargeFinder.InputModels.StationReports;
+    using Microsoft.AspNetCore.Authorization;
     using Microsoft.AspNetCore.Mvc;
     using Microsoft.AspNetCore.Mvc.Rendering;
     using Services.Core.Interfaces;
     using ViewModels.StationReports;
-    using Microsoft.AspNetCore.Authorization;
 
     public class StationReportsController : ControllerBase
     {
@@ -111,6 +112,17 @@
 
             return View(viewModel);
         }
+
+
+        [HttpGet]
+        [AllowAnonymous]
+        public async Task<IActionResult> Index( [FromQuery] StationReportsIndexInputModel inputModel)
+        {
+            StationReportsIndexViewModel viewModel = await _stationReportsService.GetIndexAsync(inputModel);
+
+            return View(viewModel);
+        }
+
 
 
         private async Task PopulateDropdownsAsync(StationReportsCreateViewModel viewModel)

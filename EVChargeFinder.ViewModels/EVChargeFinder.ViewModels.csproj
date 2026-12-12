@@ -24,6 +24,9 @@
     <Compile Update="ChargingSessions\MostUsedConnectorViewModel.cs" Link="ChargingSessions\01-Index\MostUsedConnectorViewModel.cs" />
 
     <Compile Update="StationReports\StationReportsCreateViewModel.cs" Link="StationReports\02-Create\StationReportsCreateViewModel.cs" />
+    <Compile Update="StationReports\StationReportsDetailsViewModel.cs" Link="StationReports\03-Details\StationReportsDetailsViewModel.cs" />
+    <Compile Update="StationReports\StationReportsIndexItemViewModel.cs" Link="StationReports\01-Index\StationReportsIndexItemViewModel.cs" />
+    <Compile Update="StationReports\StationReportsIndexViewModel.cs" Link="StationReports\01-Index\StationReportsIndexViewModel.cs" />
 
   </ItemGroup>
 

@@ -1,0 +1,36 @@
+﻿@using EVChargeFinder.ViewModels.StationReports
+
+@model StationReportsIndexViewModel
+
+@if (Model.TotalPages > 1)
+{
+	<nav aria-label="Reports pagination" class="mt-4">
+
+		<ul class="pagination justify-content-center">
+
+			@for (int page = 1; page <= Model.TotalPages; page++)
+			{
+				bool isActivePage = page == Model.PageNumber;
+				string activeClass = isActivePage ? "active" : "";
+				string ariaCurrent = isActivePage ? "page" : "false";
+
+				<li class="page-item @activeClass">
+
+					<a class="page-link"
+					   asp-controller="StationReports"
+					   asp-action="Index"
+					   asp-route-SearchTerm="@Model.InputModel.SearchTerm"
+					   asp-route-ReportType="@((int?)Model.InputModel.ReportType)"
+					   asp-route-Status="@((int?)Model.InputModel.Status)"
+					   asp-route-PageNumber="@(page)"
+					   aria-current="@ariaCurrent">
+						@(page)
+					</a>
+
+				</li>
+			}
+
+		</ul>
+
+	</nav>
+}

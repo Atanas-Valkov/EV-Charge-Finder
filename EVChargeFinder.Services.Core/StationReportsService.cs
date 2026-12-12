@@ -10,7 +10,7 @@
     using Microsoft.AspNetCore.Mvc.Rendering;
     using Microsoft.EntityFrameworkCore;
     using ViewModels.StationReports;
-
+   
     public class StationReportsService : IStationReportsService
     {
         private readonly ApplicationDbContext _dbContext;
@@ -227,7 +227,6 @@
             return validationErrors;
         }
 
-
         public async Task<StationReportsDetailsViewModel?> GetDetailsAsync(int id)
         {
             if (id <= 0)
@@ -271,6 +270,71 @@
             return report;
         }
 
+        public async Task<StationReportsIndexViewModel> GetIndexAsync( StationReportsIndexInputModel inputModel)
+        {
+            const int pageSize = 10;
+
+            IQueryable<StationReport> reportsQuery = _dbContext.StationReports
+                .AsNoTracking();
+
+            if (!string.IsNullOrWhiteSpace(inputModel.SearchTerm))
+            {
+                string searchTerm = inputModel.SearchTerm.Trim();
+
+                reportsQuery = reportsQuery.Where(r =>
+                    r.ChargingStation.Name.Contains(searchTerm) ||
+                    r.ChargingStation.Address.Contains(searchTerm) ||
+                    r.ChargingStation.Operator.Name.Contains(searchTerm));
+            }
+
+            if (inputModel.ReportType.HasValue)
+            {
+                reportsQuery = reportsQuery.Where(r => r.ReportType == inputModel.ReportType.Value);
+            }
+
+            if (inputModel.Status.HasValue)
+            {
+                reportsQuery = reportsQuery.Where(r => r.Status == inputModel.Status.Value);
+            }
+
+            int totalReports = await reportsQuery.CountAsync();
+            int totalPages = (int)Math.Ceiling( (double)totalReports / pageSize);
+            int pageNumber = Math.Max(1, inputModel.PageNumber);
+
+            if (totalPages > 0)
+            {
+                pageNumber = Math.Min(pageNumber, totalPages);
+            }
+
+            List<StationReportsIndexItemViewModel> reports = await reportsQuery
+                .OrderByDescending(r => r.CreatedAt)
+                .ThenByDescending(r => r.Id)
+                .Skip((pageNumber - 1) * pageSize)
+                .Take(pageSize)
+                .Select(r => new StationReportsIndexItemViewModel
+                {
+                    Id = r.Id,
+                    StationName = r.ChargingStation.Name,
+                    OperatorName = r.ChargingStation.Operator.Name,
+                    StationAddress = r.ChargingStation.Address,
+                    ReportType = r.ReportType,
+                    Status = r.Status,
+                    Description = r.Description,
+                    CreatedAt = r.CreatedAt,
+                    ExpiresAt = r.ExpiresAt,
+                    ReportedBy = r.User.UserName ?? "Unknown"
+                })
+                .ToListAsync();
+
+            return new StationReportsIndexViewModel
+            {
+                InputModel = inputModel,
+                Reports = reports,
+                TotalReports = totalReports,
+                PageNumber = pageNumber,
+                PageSize = pageSize
+            };
+        }
 
         private static bool IsValidImageSignature(byte[] header, int length, string extension)
         {
