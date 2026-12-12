@@ -1,16 +1,16 @@
 ﻿namespace EVChargeFinder.Controllers
 {
-    using EVChargeFinder.ViewModels.StationReports;
     using Microsoft.AspNetCore.Mvc;
     using Microsoft.AspNetCore.Mvc.Rendering;
     using Services.Core.Interfaces;
     using ViewModels.StationReports;
+    using Microsoft.AspNetCore.Authorization;
 
     public class StationReportsController : ControllerBase
     {
         private readonly IStationReportsService _stationReportsService;
 
-        public StationReportsController( IStationReportsService stationReportsService)
+        public StationReportsController(IStationReportsService stationReportsService)
         {
             _stationReportsService = stationReportsService;
         }
@@ -26,7 +26,6 @@
 
             return View(viewModel);
         }
-
 
         [HttpGet]
         public async Task<IActionResult> GetConnectors(int chargingStationId)
@@ -45,5 +44,84 @@
             }));
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(StationReportsCreateViewModel viewModel)
+        {
+            if (!ModelState.IsValid)
+            {
+                await PopulateDropdownsAsync(viewModel);
+                return View(viewModel);
+            }
+
+            string? currentUserId = User.FindFirst(
+                System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+
+            if (string.IsNullOrWhiteSpace(currentUserId))
+            {
+                return Challenge();
+            }
+
+            try
+            {
+                Dictionary<string, string> validationErrors =
+                    await _stationReportsService.CreateAsync(viewModel.InputModel, currentUserId);
+
+                foreach (KeyValuePair<string, string> error in validationErrors)
+                {
+                    ModelState.AddModelError($"{nameof(StationReportsCreateViewModel.InputModel)}.{error.Key}",
+                        error.Value);
+                }
+
+                if (!ModelState.IsValid)
+                {
+                    await PopulateDropdownsAsync(viewModel);
+                    return View(viewModel);
+                }
+
+                TempData["SuccessMessage"] = "Your station report has been submitted successfully.";
+
+                return RedirectToAction("Index", "Community");
+            }
+            catch (Exception exception)
+            {
+                ModelState.AddModelError(string.Empty, "An unexpected error occurred while submitting your report.");
+
+                await PopulateDropdownsAsync(viewModel);
+                return View(viewModel);
+            }
+        }
+
+
+        [HttpGet]
+        [AllowAnonymous]
+        public async Task<IActionResult> Details(int id)
+        {
+            if (id <= 0)
+            {
+                return NotFound();
+            }
+
+            StationReportsDetailsViewModel? viewModel = await _stationReportsService.GetDetailsAsync(id);
+
+            if (viewModel == null)
+            {
+                return NotFound();
+            }
+
+            return View(viewModel);
+        }
+
+
+        private async Task PopulateDropdownsAsync(StationReportsCreateViewModel viewModel)
+        {
+            viewModel.ChargingStations = await _stationReportsService.GetChargingStationsAsync();
+
+            if (viewModel.InputModel.ChargingStationId > 0)
+            {
+                viewModel.Connectors = await _stationReportsService.GetConnectorsAsync(
+                    viewModel.InputModel.ChargingStationId);
+            }
+        }
     }
 }

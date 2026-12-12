@@ -23,7 +23,6 @@
         public string? Description { get; set; }
 
         [Display(Name = "Photo")]
-        [MaxLength(PhotoPathMaxLength, ErrorMessage = "Photo path cannot exceed 500 characters.")]
         public IFormFile? Photo { get; set; }
 
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
