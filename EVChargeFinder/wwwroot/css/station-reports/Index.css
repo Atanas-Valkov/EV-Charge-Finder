@@ -1,0 +1,228 @@
+﻿
+/* Station Reports Index */
+.station-reports-index-page {
+    max-width: 1280px;
+    color: var(--text-primary);
+}
+
+    /* Breadcrumb */
+    .station-reports-index-page .breadcrumb {
+        --bs-breadcrumb-divider-color: var(--text-muted);
+    }
+
+        .station-reports-index-page .breadcrumb a {
+            color: var(--text-secondary);
+            text-decoration: none;
+        }
+
+            .station-reports-index-page .breadcrumb a:hover,
+            .station-reports-index-page .breadcrumb-item.active {
+                color: #2ecc71;
+            }
+
+    /* Page Header */
+    .station-reports-index-page > header {
+        padding: 24px 28px;
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+    }
+
+        .station-reports-index-page > header h1 {
+            color: var(--text-primary);
+            font-size: 1.55rem;
+            font-weight: 700;
+        }
+
+        .station-reports-index-page > header p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+/* Filters Panel */
+.station-reports-filters {
+    padding: 22px 24px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+    .station-reports-filters .form-label {
+        color: var(--text-secondary);
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+
+    .station-reports-filters .form-control,
+    .station-reports-filters .form-select {
+        min-height: 42px;
+        background-color: var(--surface-secondary);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        color: var(--text-primary);
+        font-size: 0.88rem;
+    }
+
+        .station-reports-filters .form-control::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* Filter Input Focus */
+        .station-reports-filters .form-control:focus,
+        .station-reports-filters .form-select:focus {
+            background-color: var(--surface-secondary);
+            color: var(--text-primary);
+            border-color: #2ecc71;
+            box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.12);
+            outline: none;
+        }
+
+        .station-reports-filters .form-select option {
+            background-color: #17212b;
+            color: #ffffff;
+        }
+
+    .station-reports-filters .btn {
+        min-height: 42px;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+/* Reports Section Heading */
+.station-reports-index-page h2.h5 {
+    color: var(--text-primary);
+    font-size: 1.1rem;
+    font-weight: 650;
+}
+
+/* Report Cards */
+.station-reports-index-page article {
+    padding: 20px 24px !important;
+    background-color: var(--surface);
+    border: 1px solid var(--border) !important;
+    border-radius: 12px !important;
+    transition: border-color 0.2s ease;
+}
+
+    .station-reports-index-page article:hover {
+        border-color: rgba(46, 204, 113, 0.4) !important;
+    }
+
+    /* Station Name */
+    .station-reports-index-page article h3 {
+        color: var(--text-primary);
+        font-size: 1rem;
+        font-weight: 650;
+    }
+
+    /* Card Text */
+    .station-reports-index-page article p {
+        font-size: 0.85rem;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .station-reports-index-page article .text-secondary {
+        color: var(--text-secondary) !important;
+    }
+
+/* Report Status */
+.station-reports-index-page .report-details-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.station-reports-index-page .report-status-active {
+    background-color: rgba(46, 204, 113, 0.14);
+    color: #2ecc71;
+}
+
+.station-reports-index-page .report-status-resolved {
+    background-color: rgba(39, 174, 96, 0.14);
+    color: #27ae60;
+}
+
+.station-reports-index-page .report-status-expired {
+    background-color: rgba(148, 163, 184, 0.14);
+    color: #94a3b8;
+}
+
+.station-reports-index-page .report-status-rejected {
+    background-color: rgba(239, 68, 68, 0.14);
+    color: #ef4444;
+}
+
+/* Report Actions */
+.station-reports-index-page article .btn {
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* Pagination */
+.station-reports-index-page .pagination {
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.station-reports-index-page .page-link {
+    min-width: 38px;
+    padding: 8px 12px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-secondary);
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+    .station-reports-index-page .page-link:hover {
+        background-color: var(--surface-secondary);
+        border-color: #2ecc71;
+        color: #2ecc71;
+    }
+
+.station-reports-index-page .page-item.active .page-link {
+    background-color: #2ecc71;
+    border-color: #2ecc71;
+    color: #101820;
+    font-weight: 700;
+}
+
+.station-reports-index-page .page-link:focus {
+    box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.12);
+}
+
+/* Tablet */
+@media (max-width: 991.98px) {
+    .station-reports-index-page > header,
+    .station-reports-filters {
+        padding: 20px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 575.98px) {
+    .station-reports-index-page > header,
+    .station-reports-filters {
+        padding: 18px;
+    }
+
+        .station-reports-index-page > header h1 {
+            font-size: 1.3rem;
+        }
+
+    .station-reports-index-page article {
+        padding: 18px !important;
+    }
+
+        .station-reports-index-page article .btn {
+            width: 100%;
+        }
+}
