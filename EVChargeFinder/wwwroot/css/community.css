@@ -642,3 +642,127 @@
         justify-content: flex-start;
     }
 }
+
+
+/* Community Report Votes */
+.community-report-votes {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    margin-top: 6px;
+}
+
+/* Vote Slider */
+.community-vote-slider {
+    display: flex;
+    width: 100%;
+    height: 3px;
+    background-color: var(--border, #354653);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+/* Still an Issue */
+.community-vote-still {
+    height: 100%;
+    flex-shrink: 0;
+    background-color: #e6a23c;
+}
+
+/* No Longer an Issue */
+.community-vote-resolved {
+    height: 100%;
+    flex-shrink: 0;
+    background-color: #2ecc71;
+}
+
+/* Vote Labels */
+.community-vote-labels {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-top: 10px;
+}
+
+/* Vote Label */
+.community-vote-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+    line-height: 1.4;
+}
+
+    .community-vote-label strong {
+        color: var(--text-primary);
+        font-size: 0.82rem;
+        font-weight: 600;
+    }
+
+/* Vote Color Indicators */
+.community-vote-dot {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+.community-vote-dot-still {
+    background-color: #e6a23c;
+}
+
+.community-vote-dot-resolved {
+    background-color: #2ecc71;
+}
+
+/* Vote Slider Mobile */
+@media (max-width: 575.98px) {
+    .community-vote-labels {
+        gap: 8px;
+    }
+
+    .community-vote-label {
+        font-size: 0.72rem;
+    }
+}
+
+
+/* Latest Reports Card Spacing */
+.community-reports-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+    /* Individual Report Card */
+    .community-reports-list .community-report-item {
+        padding: 18px 20px;
+        background-color: var(--surface-secondary);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        /* Report Card Hover */
+        .community-reports-list .community-report-item:hover {
+            background-color: var(--surface-hover, #233440);
+            border-color: rgba(46, 204, 113, 0.45);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Remove Old Report Dividers */
+        .community-reports-list .community-report-item:not(:last-child) {
+            border-bottom: 1px solid var(--border);
+        }
+
+/* Mobile Cards */
+@media (max-width: 575.98px) {
+    .community-reports-list .community-report-item {
+        padding: 16px;
+    }
+}
+

@@ -1,6 +1,6 @@
 ﻿namespace EVChargeFinder.ViewModels.StationReports
 {
-    using EVChargeFinder.Data.DbModels.Enums;
+    using Data.DbModels.Enums;
 
     public class StationReportsDetailsViewModel
     {
@@ -35,5 +35,11 @@
         public DateTime? ResolvedAt { get; set; }
 
         public string ReportedBy { get; set; } = null!;
+
+        public int StillAnIssueVotes { get; set; }
+
+        public int NoLongerAnIssueVotes { get; set; }
+
+        public VoteType? CurrentUserVote { get; set; }
     }
 }

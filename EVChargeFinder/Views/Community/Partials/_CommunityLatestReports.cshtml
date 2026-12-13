@@ -21,12 +21,23 @@ else
 
         @foreach (CommunityLatestReportViewModel report in Model)
         {
+            int totalVotes = report.StillAnIssueVotes
+                             + report.NoLongerAnIssueVotes;
+
+            double stillIssueWidth = totalVotes > 0
+                ? (double)report.StillAnIssueVotes / totalVotes * 100
+                : 0;
+
+            double resolvedWidth = totalVotes > 0
+                ? (double)report.NoLongerAnIssueVotes / totalVotes * 100
+                : 0;
+
             <article class="community-report-item">
 
                 <div class="community-report-station">
-	                <div class="community-report-icon">
-		                <i class="bi bi-lightning-charge-fill"></i>
-	                </div>
+                    <div class="community-report-icon">
+                        <i class="bi bi-lightning-charge-fill"></i>
+                    </div>
 
                     <div>
                         <h3 class="community-report-title">
@@ -45,14 +56,17 @@ else
                 </div>
 
                 <div class="community-report-info">
+
                     <div class="community-report-badges">
-	                    <span class="community-report-type @ReportDisplayHelper.GetReportTypeCssClass(report.ReportType)">
-		                    @ReportDisplayHelper.GetReportTypeText(report.ReportType)
-	                    </span>
+
+                        <span class="community-report-type @ReportDisplayHelper.GetReportTypeCssClass(report.ReportType)">
+                            @ReportDisplayHelper.GetReportTypeText(report.ReportType)
+                        </span>
 
                         <span class="community-report-status @ReportDisplayHelper.GetReportStatusCssClass(report.Status)">
-	                        @ReportDisplayHelper.GetReportStatusText(report.Status)
+                            @ReportDisplayHelper.GetReportStatusText(report.Status)
                         </span>
+
                     </div>
 
                     <p class="community-report-description">
@@ -64,6 +78,7 @@ else
                         Reported by @report.ReportedBy
                         · @report.CreatedAt.ToString("dd-MM-yyyy HH:mm")
                     </div>
+
                 </div>
 
                 <div class="community-report-actions">
@@ -74,6 +89,43 @@ else
                         <i class="bi bi-eye"></i>
                         Details
                     </a>
+                </div>
+
+                <div class="community-report-votes">
+
+                    <div class="community-vote-slider"
+                         role="img"
+                         aria-label="Still an Issue: @report.StillAnIssueVotes votes. No Longer an Issue: @report.NoLongerAnIssueVotes votes.">
+
+                        @if (totalVotes > 0)
+                        {
+                            <div class="community-vote-still"
+                                 style="width: @(stillIssueWidth.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture))%">
+                            </div>
+
+                            <div class="community-vote-resolved"
+                                 style="width: @(resolvedWidth.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture))%">
+                            </div>
+                        }
+
+                    </div>
+
+                    <div class="community-vote-labels">
+
+                        <span class="community-vote-label">
+                            <span class="community-vote-dot community-vote-dot-still"></span>
+                            Still an Issue
+                            <strong>@report.StillAnIssueVotes</strong>
+                        </span>
+
+                        <span class="community-vote-label">
+                            <strong>@report.NoLongerAnIssueVotes</strong>
+                            No Longer an Issue
+                            <span class="community-vote-dot community-vote-dot-resolved"></span>
+                        </span>
+
+                    </div>
+
                 </div>
 
             </article>

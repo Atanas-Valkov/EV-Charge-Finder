@@ -21,5 +21,9 @@
         public DateTime CreatedAt { get; set; }
 
         public string ReportedBy { get; set; } = null!;
+
+        public int StillAnIssueVotes { get; set; }
+
+        public int NoLongerAnIssueVotes { get; set; }
     }
 }
