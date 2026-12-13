@@ -6,6 +6,7 @@ namespace EVChargeFinder.Services.Core
     using Data.DbModels.Enums;
     using Interfaces;
     using Microsoft.EntityFrameworkCore;
+    using Rules;
 
     public class ReportVotesService : IReportVotesService
     {
@@ -25,17 +26,20 @@ namespace EVChargeFinder.Services.Core
 
             DateTime utcNow = DateTime.UtcNow;
 
-            bool reportIsActive = await _dbContext.StationReports
-                .AsNoTracking()
-                .AnyAsync(report => report.Id == stationReportId && report.Status == ReportStatus.Active && (!report.ExpiresAt.HasValue || report.ExpiresAt.Value > utcNow));
+            StationReport? report = await _dbContext.StationReports
+                .FirstOrDefaultAsync(r =>
+                    r.Id == stationReportId &&
+                    r.Status == ReportStatus.Active &&
+                    (!r.ExpiresAt.HasValue ||
+                     r.ExpiresAt.Value > utcNow));
 
-            if (!reportIsActive)
+            if (report == null)
             {
                 return false;
             }
 
             ReportVote? existingVote = await _dbContext.ReportVotes
-                .FirstOrDefaultAsync(vote => vote.StationReportId == stationReportId && vote.UserId == userId);
+                .FirstOrDefaultAsync(v => v.StationReportId == stationReportId && v.UserId == userId);
 
             if (existingVote != null)
             {
@@ -60,9 +64,54 @@ namespace EVChargeFinder.Services.Core
                 await _dbContext.ReportVotes.AddAsync(newVote);
             }
 
+            if (voteType == VoteType.StillAnIssue)
+            {
+                TimeSpan duration = ReportExpirationRules.GetDuration(report.ReportType);
+                DateTime newExpiresAt = utcNow.Add(duration);
+
+                if (!report.ExpiresAt.HasValue || newExpiresAt > report.ExpiresAt.Value)
+                {
+                    report.ExpiresAt = newExpiresAt;
+                    report.UpdatedAt = utcNow;
+                }
+            }
+
             await _dbContext.SaveChangesAsync();
 
+            if (voteType == VoteType.NoLongerAnIssue)
+            {
+                await ExpireReportByVotesAsync(report, utcNow);
+            }
+
             return true;
+        }
+
+        private async Task ExpireReportByVotesAsync(StationReport report, DateTime utcNow)
+        {
+            DateTime? lastPositiveVoteAt = await _dbContext.ReportVotes
+                .AsNoTracking()
+                .Where(v =>
+                    v.StationReportId == report.Id &&
+                    v.VoteType == VoteType.StillAnIssue)
+                .Select(v => (DateTime?)(v.UpdatedAt ?? v.CreatedAt))
+                .MaxAsync();
+
+            int negativeVotesCount = await _dbContext.ReportVotes
+                .AsNoTracking()
+                .CountAsync(v =>
+                    v.StationReportId == report.Id &&
+                    v.VoteType == VoteType.NoLongerAnIssue &&
+                    (!lastPositiveVoteAt.HasValue || (v.UpdatedAt ?? v.CreatedAt) > lastPositiveVoteAt.Value));
+
+            if (negativeVotesCount < 2)
+            {
+                return;
+            }
+
+            report.Status = ReportStatus.Expired;
+            report.UpdatedAt = utcNow;
+
+            await _dbContext.SaveChangesAsync();
         }
     }
 }
