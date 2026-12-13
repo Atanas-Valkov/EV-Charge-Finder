@@ -1,11 +1,12 @@
 namespace EVChargeFinder
 {
-    using Services.Core.Interfaces;
-    using Services.Core;
     using Data;
     using Data.Seeding;
+    using EVChargeFinder.BackgroundServices;
     using Microsoft.AspNetCore.Identity;
     using Microsoft.EntityFrameworkCore;
+    using Services.Core;
+    using Services.Core.Interfaces;
 
     public class Program
     {
@@ -53,6 +54,7 @@ namespace EVChargeFinder
             builder.Services.AddScoped<ICommunityService, CommunityService>();
             builder.Services.AddScoped<IStationReportsService, StationReportsService>();
             builder.Services.AddScoped<IReportVotesService, ReportVotesService>();
+            builder.Services.AddHostedService<StationReportExpirationBackgroundService>();
 
             // Register Identity in DI container
             builder.Services.AddDefaultIdentity<IdentityUser>(options =>
