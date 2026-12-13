@@ -1,0 +1,122 @@
+﻿
+@model StationReportsIndexViewModel
+
+@{
+    ViewData["Title"] = "Station Reports";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/station-reports/index.css"
+          asp-append-version="true" />
+}
+
+<section class="station-reports-index-page container py-4">
+
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+
+            <li class="breadcrumb-item">
+                <a asp-controller="Home" asp-action="Index">
+                    Home
+                </a>
+            </li>
+
+            <li class="breadcrumb-item">
+                <a asp-controller="Community" asp-action="Index">
+                    Community
+                </a>
+            </li>
+
+            <li class="breadcrumb-item active" aria-current="page">
+                Station Reports
+            </li>
+
+        </ol>
+    </nav>
+
+    <header class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+
+        <div>
+            <h1 class="h3 mb-2">
+                Station Reports
+            </h1>
+
+            <p class="text-secondary mb-0">
+                Browse reported issues at charging stations.
+            </p>
+        </div>
+
+        <a asp-controller="StationReports"
+           asp-action="Create"
+           class="btn btn-success">
+
+            <i class="bi bi-plus-lg me-2"></i>
+            Submit Report
+
+        </a>
+
+    </header>
+
+    <div class="mb-4">
+
+        <partial name="~/Views/StationReports/Partials/_StationReportsIndexFilters.cshtml"
+                 model="Model.InputModel" />
+
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <h2 class="h5 mb-0">
+            All Reports
+        </h2>
+
+        <span class="text-secondary">
+            @Model.TotalReports reports found
+        </span>
+
+    </div>
+
+    <partial name="~/Views/StationReports/Partials/_StationReportsIndexList.cshtml"
+             model="Model.Reports" />
+
+    <partial name="~/Views/StationReports/Partials/_StationReportsIndexPagination.cshtml"
+             model="Model" />
+
+</section>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            if (typeof TomSelect === "undefined") {
+                console.error("TomSelect is not loaded.");
+                return;
+            }
+
+            const reportTypeSelect = document.querySelector("#ReportType");
+            const statusSelect = document.querySelector("#Status");
+
+            if (reportTypeSelect && !reportTypeSelect.tomselect) {
+                new TomSelect(reportTypeSelect, {
+                    create: false,
+                    maxItems: 1,
+                    allowEmptyOption: true,
+                    searchField: ["text"],
+                    controlInput: "<input type='text' autocomplete='off'>"
+                });
+            }
+
+            if (statusSelect && !statusSelect.tomselect) {
+                new TomSelect(statusSelect, {
+                    create: false,
+                    maxItems: 1,
+                    allowEmptyOption: true,
+                    searchField: ["text"],
+                    controlInput: "<input type='text' autocomplete='off'>"
+                });
+            }
+
+        });
+    </script>
+}

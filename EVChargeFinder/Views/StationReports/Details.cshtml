@@ -1,0 +1,377 @@
+﻿
+@using EVChargeFinder.Helpers
+@using EVChargeFinder.Data.DbModels.Enums
+@model EVChargeFinder.ViewModels.StationReports.StationReportsDetailsViewModel
+
+@{
+    ViewData["Title"] = "Station Report Details";
+
+    bool canVote =
+        Model.Status == ReportStatus.Active &&
+        (!Model.ExpiresAt.HasValue ||
+         Model.ExpiresAt.Value > DateTime.UtcNow);
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/station-reports/details.css"
+          asp-append-version="true" />
+}
+
+<section class="station-report-details-page container py-4">
+
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+
+            <li class="breadcrumb-item">
+                <a asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-house"></i> Home
+                </a>
+            </li>
+
+            <li class="breadcrumb-item">
+                <a asp-controller="Community" asp-action="Index">
+                    Community
+                </a>
+            </li>
+
+            <li class="breadcrumb-item active" aria-current="page">
+                Report Details
+            </li>
+
+        </ol>
+    </nav>
+
+    <header class="report-details-header mb-4">
+        <div>
+            <p class="report-details-number mb-2">
+                STATION REPORT #@Model.Id
+            </p>
+
+            <h1>Report Details</h1>
+
+            <p class="report-details-subtitle mb-0">
+                @Model.StationName
+            </p>
+        </div>
+
+        <span class="report-details-status @ReportDisplayHelper.GetReportStatusCssClass(Model.Status)">
+            @ReportDisplayHelper.GetReportStatusText(Model.Status)
+        </span>
+    </header>
+
+    <div class="row g-4 mb-4">
+
+        <div class="col-lg-6">
+
+            <div class="report-details-panel h-100">
+
+                <h2 class="report-details-section-title">
+                    <i class="bi bi-geo-alt"></i>
+                    Charging Station
+                </h2>
+
+                <h3 class="report-station-name">
+                    @Model.StationName
+                </h3>
+
+                <p class="report-details-muted mb-2">
+                    @Model.OperatorName
+                </p>
+
+                <p class="report-details-address mb-0">
+                    <i class="bi bi-geo-alt"></i>
+                    @Model.StationAddress
+                </p>
+
+                @if (!string.IsNullOrWhiteSpace(Model.ConnectorName))
+                {
+                    <hr class="report-details-divider" />
+
+                    <div class="report-details-field">
+                        <span>Connector</span>
+                        <strong>@Model.ConnectorName</strong>
+                    </div>
+                }
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-6">
+
+            <div class="report-details-panel h-100">
+
+                <h2 class="report-details-section-title">
+                    <i class="bi bi-info-circle"></i>
+                    Report Information
+                </h2>
+
+                <div class="report-details-field">
+                    <span>Reported By</span>
+                    <strong>@Model.ReportedBy</strong>
+                </div>
+
+                <hr class="report-details-divider" />
+
+                <div class="report-details-field">
+                    <span>Created At</span>
+                    <strong>
+                        @Model.CreatedAt.ToString("dd-MM-yyyy HH:mm") UTC
+                    </strong>
+                </div>
+
+                @if (Model.UpdatedAt.HasValue)
+                {
+                    <hr class="report-details-divider" />
+
+                    <div class="report-details-field">
+                        <span>Last Updated</span>
+                        <strong>
+                            @Model.UpdatedAt.Value.ToString("dd-MM-yyyy HH:mm") UTC
+                        </strong>
+                    </div>
+                }
+
+                @if (Model.ExpiresAt.HasValue)
+                {
+                    <hr class="report-details-divider" />
+
+                    <div class="report-details-field">
+                        <span>Expires At</span>
+                        <strong>
+                            @Model.ExpiresAt.Value.ToString("dd-MM-yyyy HH:mm") UTC
+                        </strong>
+                    </div>
+                }
+
+                @if (Model.ResolvedAt.HasValue)
+                {
+                    <hr class="report-details-divider" />
+
+                    <div class="report-details-field">
+                        <span>Resolved At</span>
+                        <strong>
+                            @Model.ResolvedAt.Value.ToString("dd-MM-yyyy HH:mm") UTC
+                        </strong>
+                    </div>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="report-details-panel mb-4">
+
+        <h2 class="report-details-section-title">
+            <i class="bi bi-exclamation-triangle"></i>
+            Issue Details
+        </h2>
+
+        <div class="report-details-field mb-3">
+            <span>Report Type</span>
+
+            <div>
+                <span class="report-details-type @ReportDisplayHelper.GetReportTypeCssClass(Model.ReportType)">
+                    @ReportDisplayHelper.GetReportTypeText(Model.ReportType)
+                </span>
+            </div>
+        </div>
+
+        <div class="report-details-field">
+            <span>Description</span>
+
+            <p class="report-details-description">@(string.IsNullOrWhiteSpace(Model.Description) ? "No description provided." : Model.Description)</p>
+        </div>
+
+    </div>
+
+    <div class="report-details-panel mb-4">
+
+        <h2 class="report-details-section-title">
+            <i class="bi bi-people"></i>
+            Community Verification
+        </h2>
+
+        <p class="report-details-muted mb-4">
+            Help other drivers by confirming whether this issue is still present.
+        </p>
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+
+                <div class="report-vote-card">
+
+                    <div class="report-vote-content">
+                        <i class="bi bi-exclamation-circle text-warning"></i>
+
+                        <div>
+                            <h3>Still an Issue</h3>
+
+                            <p>
+                                The problem is still present.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="report-vote-count">
+                        @Model.StillAnIssueVotes votes
+                    </div>
+
+                    @if (Model.CurrentUserVote == VoteType.StillAnIssue)
+                    {
+                        <span class="report-vote-selected">
+                            <i class="bi bi-check-circle"></i>
+                            Your Vote
+                        </span>
+                    }
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="report-vote-card">
+
+                    <div class="report-vote-content">
+                        <i class="bi bi-check-circle text-success"></i>
+
+                        <div>
+                            <h3>No Longer an Issue</h3>
+
+                            <p>
+                                The problem has been resolved.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="report-vote-count">
+                        @Model.NoLongerAnIssueVotes votes
+                    </div>
+
+                    @if (Model.CurrentUserVote == VoteType.NoLongerAnIssue)
+                    {
+                        <span class="report-vote-selected">
+                            <i class="bi bi-check-circle"></i>
+                            Your Vote
+                        </span>
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+        @if (canVote && User.Identity?.IsAuthenticated == true)
+        {
+            <div class="row g-3 mt-2">
+
+                <div class="col-md-6">
+
+                    <form asp-controller="ReportVotes"
+                          asp-action="Vote"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               name="stationReportId"
+                               value="@Model.Id" />
+
+                        <input type="hidden"
+                               name="voteType"
+                               value="@((int)VoteType.StillAnIssue)" />
+
+                        <button type="submit"
+                                class="btn btn-outline-warning w-100">
+                            <i class="bi bi-exclamation-circle me-2"></i>
+                            Still an Issue
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <form asp-controller="ReportVotes"
+                          asp-action="Vote"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               name="stationReportId"
+                               value="@Model.Id" />
+
+                        <input type="hidden"
+                               name="voteType"
+                               value="@((int)VoteType.NoLongerAnIssue)" />
+
+                        <button type="submit"
+                                class="btn btn-outline-success w-100">
+                            <i class="bi bi-check-circle me-2"></i>
+                            No Longer an Issue
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+        }
+        else if (canVote)
+        {
+            <p class="report-details-muted mt-3 mb-0">
+                <a asp-area="Identity"
+                   asp-page="/Account/Login">
+                    Log in
+                </a>
+                to vote on this report.
+            </p>
+        }
+        else
+        {
+            <p class="report-details-muted mt-3 mb-0">
+                Voting is closed for this report.
+            </p>
+        }
+
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.PhotoPath))
+    {
+        <div class="report-details-panel mb-4">
+
+            <h2 class="report-details-section-title">
+                <i class="bi bi-image"></i>
+                Photo Evidence
+            </h2>
+
+            <div class="report-details-photo-container">
+                <img src="@Url.Content(Model.PhotoPath)"
+                     alt="Photo evidence for report #@Model.Id"
+                     class="report-details-photo"
+                     loading="lazy" />
+            </div>
+
+        </div>
+    }
+
+    <div class="report-details-actions">
+
+        <a asp-controller="Community"
+           asp-action="Index"
+           class="btn btn-outline-light">
+            <i class="bi bi-arrow-left me-2"></i>
+            Back to Community
+        </a>
+
+    </div>
+
+</section>

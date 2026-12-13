@@ -1,0 +1,333 @@
+﻿
+/* Details Page */
+.station-report-details-page {
+    color: var(--text-primary);
+}
+
+    /* Breadcrumb */
+    .station-report-details-page .breadcrumb {
+        --bs-breadcrumb-divider-color: var(--text-muted);
+    }
+
+        .station-report-details-page .breadcrumb a {
+            color: var(--text-secondary);
+            text-decoration: none;
+        }
+
+            .station-report-details-page .breadcrumb a:hover {
+                color: #2ecc71;
+            }
+
+    .station-report-details-page .breadcrumb-item.active {
+        color: #2ecc71;
+    }
+
+/* Details Header */
+.report-details-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 28px 32px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+    .report-details-header h1 {
+        margin: 0 0 8px;
+        color: var(--text-primary);
+        font-size: 1.8rem;
+        font-weight: 700;
+    }
+
+        .report-details-header h1 .bi {
+            color: #2ecc71;
+        }
+
+    .report-details-header p {
+        color: var(--text-secondary);
+    }
+
+/* Report Status */
+.report-details-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+    /* Active Status */
+    .report-details-status.report-status-active {
+        background-color: rgba(46, 204, 113, 0.14);
+        color: #2ecc71;
+    }
+
+    /* Resolved Status */
+    .report-details-status.report-status-resolved {
+        background-color: rgba(39, 174, 96, 0.14);
+        color: #27ae60;
+    }
+
+    /* Expired Status */
+    .report-details-status.report-status-expired {
+        background-color: rgba(148, 163, 184, 0.14);
+        color: #94a3b8;
+    }
+
+    /* Rejected Status */
+    .report-details-status.report-status-rejected {
+        background-color: rgba(239, 68, 68, 0.14);
+        color: #ef4444;
+    }
+
+    /* Unknown Status */
+    .report-details-status.report-status-unknown {
+        background-color: rgba(148, 163, 184, 0.14);
+        color: #94a3b8;
+    }
+
+/* Details Panel */
+.report-details-panel {
+    padding: 28px 30px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+/* Section Title */
+.report-details-section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 22px;
+    color: var(--text-primary);
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+    .report-details-section-title .bi {
+        color: #2ecc71;
+        font-size: 1.25rem;
+    }
+
+/* Station Name */
+.report-station-name {
+    margin: 0 0 8px;
+    color: var(--text-primary);
+    font-size: 1.2rem;
+    font-weight: 650;
+    line-height: 1.4;
+}
+
+/* Muted Text */
+.report-details-muted {
+    color: var(--text-secondary);
+}
+
+/* Field Information */
+.report-details-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+    .report-details-field > span {
+        color: var(--text-secondary);
+        font-size: 0.82rem;
+    }
+
+    .report-details-field > strong {
+        color: var(--text-primary);
+        font-size: 0.92rem;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
+/* Description */
+.report-details-description {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 0.92rem;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Dividers */
+.report-details-divider {
+    margin: 20px 0;
+    border: 0;
+    border-top: 1px solid var(--border);
+    opacity: 1;
+}
+
+/* Photo Evidence */
+.report-details-photo {
+    display: block;
+    width: 100%;
+    max-height: 500px;
+    object-fit: contain;
+    background-color: var(--surface-secondary);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+/* Action Buttons */
+.report-details-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+    .report-details-actions .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 8px 16px;
+        border-radius: 9px;
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+
+/* Tablet Layout */
+@media (max-width: 991.98px) {
+    .report-details-header,
+    .report-details-panel {
+        padding: 24px;
+    }
+
+        .report-details-header h1 {
+            font-size: 1.6rem;
+        }
+}
+
+/* Mobile Layout */
+@media (max-width: 575.98px) {
+    .report-details-header,
+    .report-details-panel {
+        padding: 20px;
+        border-radius: 12px;
+    }
+
+        .report-details-header h1 {
+            font-size: 1.4rem;
+        }
+
+    .report-details-section-title {
+        font-size: 1.05rem;
+    }
+
+    .report-station-name {
+        font-size: 1.05rem;
+    }
+
+    .report-details-actions .btn {
+        width: 100%;
+    }
+}
+
+
+/* Community Verification */
+.report-vote-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 145px;
+    height: 100%;
+    padding: 18px 20px;
+    background-color: var(--surface-secondary);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+/* Vote Card Content */
+.report-vote-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+    .report-vote-content > .bi {
+        flex-shrink: 0;
+        font-size: 1.4rem;
+        line-height: 1.2;
+    }
+
+    .report-vote-content h3 {
+        margin: 0 0 5px;
+        color: var(--text-primary);
+        font-size: 0.95rem;
+        font-weight: 650;
+    }
+
+    .report-vote-content p {
+        margin: 0;
+        color: var(--text-secondary);
+        font-size: 0.82rem;
+        line-height: 1.5;
+    }
+
+/* Vote Count */
+.report-vote-count {
+    margin-top: auto;
+    color: var(--text-primary);
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+/* Selected Vote */
+.report-vote-selected {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    padding: 5px 10px;
+    background-color: rgba(46, 204, 113, 0.12);
+    border: 1px solid rgba(46, 204, 113, 0.3);
+    border-radius: 6px;
+    color: #2ecc71;
+    font-size: 0.76rem;
+    font-weight: 600;
+}
+
+/* Vote Buttons */
+.station-report-details-page .report-vote-card + form {
+    margin-top: 12px;
+}
+
+.station-report-details-page form[action*="ReportVotes"] .btn {
+    min-height: 42px;
+    border-radius: 9px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Verification Links */
+.station-report-details-page .report-details-muted a {
+    color: #2ecc71;
+    text-decoration: none;
+}
+
+    .station-report-details-page .report-details-muted a:hover {
+        text-decoration: underline;
+    }
+
+/* Vote Cards Mobile */
+@media (max-width: 575.98px) {
+    .report-vote-card {
+        min-height: 125px;
+        padding: 16px;
+    }
+
+    .report-vote-content h3 {
+        font-size: 0.9rem;
+    }
+}
+

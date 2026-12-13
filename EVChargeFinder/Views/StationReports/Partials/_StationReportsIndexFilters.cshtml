@@ -1,0 +1,102 @@
+﻿
+@using EVChargeFinder.Helpers
+@using EVChargeFinder.Data.DbModels.Enums
+@using EVChargeFinder.InputModels.StationReports
+
+@model StationReportsIndexInputModel
+
+<form asp-controller="StationReports"
+      asp-action="Index"
+      method="get"
+      class="station-reports-filters">
+
+    <div class="row g-3">
+
+        <div class="col-lg-5">
+
+            <label for="SearchTerm" class="form-label">
+                Search
+            </label>
+
+            <input type="search"
+                   id="SearchTerm"
+                   name="SearchTerm"
+                   value="@Model.SearchTerm"
+                   class="form-control"
+                   placeholder="Station, address or operator" />
+
+        </div>
+
+        <div class="col-lg-3">
+
+            <label for="ReportType" class="form-label">
+                Report Type
+            </label>
+
+            <select id="ReportType"
+                    name="ReportType"
+                    class="form-select">
+
+                <option value="">All Types</option>
+
+                @foreach (ReportType reportType in Enum.GetValues<ReportType>())
+                {
+                    <option value="@((int)reportType)"
+                            selected="@(Model.ReportType == reportType)">
+                        @ReportDisplayHelper.GetReportTypeText(reportType)
+                    </option>
+                }
+
+            </select>
+
+        </div>
+
+        <div class="col-lg-2">
+
+            <label for="Status" class="form-label">
+                Status
+            </label>
+
+            <select id="Status"
+                    name="Status"
+                    class="form-select">
+
+                <option value="">All Statuses</option>
+
+                @foreach (ReportStatus status in Enum.GetValues<ReportStatus>())
+                {
+                    <option value="@((int)status)"
+                            selected="@(Model.Status == status)">
+                        @ReportDisplayHelper.GetReportStatusText(status)
+                    </option>
+                }
+
+            </select>
+
+        </div>
+
+        <div class="col-lg-2 d-flex align-items-end gap-2">
+
+            <button type="submit"
+                    class="btn btn-success flex-grow-1">
+
+                <i class="bi bi-search me-1"></i>
+                Filter
+
+            </button>
+
+            <a asp-controller="StationReports"
+               asp-action="Index"
+               class="btn btn-outline-secondary"
+               title="Clear filters"
+               aria-label="Clear filters">
+
+                <i class="bi bi-x-lg"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</form>
