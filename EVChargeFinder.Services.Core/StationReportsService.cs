@@ -10,6 +10,7 @@
     using Microsoft.AspNetCore.Mvc.Rendering;
     using Microsoft.EntityFrameworkCore;
     using ViewModels.StationReports;
+    using Rules;
    
     public class StationReportsService : IStationReportsService
     {
@@ -205,7 +206,7 @@
                 UserId = currentUserId,
                 Status = ReportStatus.Active,
                 CreatedAt = utcNow,
-                ExpiresAt = utcNow.AddDays(7)
+                ExpiresAt = utcNow.Add(ReportExpirationRules.GetDuration(inputModel.ReportType.Value))
             };
 
             try
