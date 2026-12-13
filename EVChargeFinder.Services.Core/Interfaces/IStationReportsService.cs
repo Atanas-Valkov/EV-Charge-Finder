@@ -9,7 +9,7 @@
         Task<IEnumerable<SelectListItem>> GetChargingStationsAsync();
         Task<IEnumerable<SelectListItem>> GetConnectorsAsync(int chargingStationId);
         Task<Dictionary<string, string>> CreateAsync(StationReportsCreateInputModel inputModel, string currentUserId);
-        Task<StationReportsDetailsViewModel?> GetDetailsAsync(int id);
+        Task<StationReportsDetailsViewModel?> GetDetailsAsync(int id, string? currentUserId);
         Task<StationReportsIndexViewModel> GetIndexAsync(StationReportsIndexInputModel inputModel);
     }
 }

@@ -232,3 +232,102 @@
         width: 100%;
     }
 }
+
+
+/* Community Verification */
+.report-vote-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 145px;
+    height: 100%;
+    padding: 18px 20px;
+    background-color: var(--surface-secondary);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+/* Vote Card Content */
+.report-vote-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+    .report-vote-content > .bi {
+        flex-shrink: 0;
+        font-size: 1.4rem;
+        line-height: 1.2;
+    }
+
+    .report-vote-content h3 {
+        margin: 0 0 5px;
+        color: var(--text-primary);
+        font-size: 0.95rem;
+        font-weight: 650;
+    }
+
+    .report-vote-content p {
+        margin: 0;
+        color: var(--text-secondary);
+        font-size: 0.82rem;
+        line-height: 1.5;
+    }
+
+/* Vote Count */
+.report-vote-count {
+    margin-top: auto;
+    color: var(--text-primary);
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+/* Selected Vote */
+.report-vote-selected {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    padding: 5px 10px;
+    background-color: rgba(46, 204, 113, 0.12);
+    border: 1px solid rgba(46, 204, 113, 0.3);
+    border-radius: 6px;
+    color: #2ecc71;
+    font-size: 0.76rem;
+    font-weight: 600;
+}
+
+/* Vote Buttons */
+.station-report-details-page .report-vote-card + form {
+    margin-top: 12px;
+}
+
+.station-report-details-page form[action*="ReportVotes"] .btn {
+    min-height: 42px;
+    border-radius: 9px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Verification Links */
+.station-report-details-page .report-details-muted a {
+    color: #2ecc71;
+    text-decoration: none;
+}
+
+    .station-report-details-page .report-details-muted a:hover {
+        text-decoration: underline;
+    }
+
+/* Vote Cards Mobile */
+@media (max-width: 575.98px) {
+    .report-vote-card {
+        min-height: 125px;
+        padding: 16px;
+    }
+
+    .report-vote-content h3 {
+        font-size: 0.9rem;
+    }
+}
+

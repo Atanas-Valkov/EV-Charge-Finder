@@ -227,7 +227,9 @@
             return validationErrors;
         }
 
-        public async Task<StationReportsDetailsViewModel?> GetDetailsAsync(int id)
+
+
+        public async Task<StationReportsDetailsViewModel?> GetDetailsAsync( int id, string? currentUserId)
         {
             if (id <= 0)
             {
@@ -267,8 +269,33 @@
                 })
                 .FirstOrDefaultAsync();
 
+            if (report == null)
+            {
+                return null;
+            }
+
+            report.StillAnIssueVotes = await _dbContext.ReportVotes
+                .AsNoTracking()
+                .CountAsync(vote =>
+                    vote.StationReportId == id &&
+                    vote.VoteType == VoteType.StillAnIssue);
+
+            report.NoLongerAnIssueVotes = await _dbContext.ReportVotes
+                .AsNoTracking()
+                .CountAsync(vote => vote.StationReportId == id && vote.VoteType == VoteType.NoLongerAnIssue);
+
+            if (!string.IsNullOrWhiteSpace(currentUserId))
+            {
+                report.CurrentUserVote = await _dbContext.ReportVotes
+                    .AsNoTracking()
+                    .Where(v => v.StationReportId == id && v.UserId == currentUserId)
+                    .Select(v => (VoteType?)v.VoteType)
+                    .FirstOrDefaultAsync();
+            }
+
             return report;
         }
+
 
         public async Task<StationReportsIndexViewModel> GetIndexAsync( StationReportsIndexInputModel inputModel)
         {

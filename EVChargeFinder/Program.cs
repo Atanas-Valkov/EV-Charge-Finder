@@ -52,6 +52,7 @@ namespace EVChargeFinder
             builder.Services.AddScoped<ICarService, CarService>();
             builder.Services.AddScoped<ICommunityService, CommunityService>();
             builder.Services.AddScoped<IStationReportsService, StationReportsService>();
+            builder.Services.AddScoped<IReportVotesService, ReportVotesService>();
 
             // Register Identity in DI container
             builder.Services.AddDefaultIdentity<IdentityUser>(options =>

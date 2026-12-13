@@ -1,9 +1,15 @@
 ﻿
 @using EVChargeFinder.Helpers
+@using EVChargeFinder.Data.DbModels.Enums
 @model EVChargeFinder.ViewModels.StationReports.StationReportsDetailsViewModel
 
 @{
     ViewData["Title"] = "Station Report Details";
+
+    bool canVote =
+        Model.Status == ReportStatus.Active &&
+        (!Model.ExpiresAt.HasValue ||
+         Model.ExpiresAt.Value > DateTime.UtcNow);
 }
 
 @section Styles {
@@ -49,8 +55,7 @@
             </p>
         </div>
 
-        <span class="report-details-status
-              @ReportDisplayHelper.GetReportStatusCssClass(Model.Status)">
+        <span class="report-details-status @ReportDisplayHelper.GetReportStatusCssClass(Model.Status)">
             @ReportDisplayHelper.GetReportStatusText(Model.Status)
         </span>
     </header>
@@ -169,8 +174,7 @@
             <span>Report Type</span>
 
             <div>
-                <span class="report-details-type
-                      @ReportDisplayHelper.GetReportTypeCssClass(Model.ReportType)">
+                <span class="report-details-type @ReportDisplayHelper.GetReportTypeCssClass(Model.ReportType)">
                     @ReportDisplayHelper.GetReportTypeText(Model.ReportType)
                 </span>
             </div>
@@ -181,6 +185,162 @@
 
             <p class="report-details-description">@(string.IsNullOrWhiteSpace(Model.Description) ? "No description provided." : Model.Description)</p>
         </div>
+
+    </div>
+
+    <div class="report-details-panel mb-4">
+
+        <h2 class="report-details-section-title">
+            <i class="bi bi-people"></i>
+            Community Verification
+        </h2>
+
+        <p class="report-details-muted mb-4">
+            Help other drivers by confirming whether this issue is still present.
+        </p>
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+
+                <div class="report-vote-card">
+
+                    <div class="report-vote-content">
+                        <i class="bi bi-exclamation-circle text-warning"></i>
+
+                        <div>
+                            <h3>Still an Issue</h3>
+
+                            <p>
+                                The problem is still present.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="report-vote-count">
+                        @Model.StillAnIssueVotes votes
+                    </div>
+
+                    @if (Model.CurrentUserVote == VoteType.StillAnIssue)
+                    {
+                        <span class="report-vote-selected">
+                            <i class="bi bi-check-circle"></i>
+                            Your Vote
+                        </span>
+                    }
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="report-vote-card">
+
+                    <div class="report-vote-content">
+                        <i class="bi bi-check-circle text-success"></i>
+
+                        <div>
+                            <h3>No Longer an Issue</h3>
+
+                            <p>
+                                The problem has been resolved.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="report-vote-count">
+                        @Model.NoLongerAnIssueVotes votes
+                    </div>
+
+                    @if (Model.CurrentUserVote == VoteType.NoLongerAnIssue)
+                    {
+                        <span class="report-vote-selected">
+                            <i class="bi bi-check-circle"></i>
+                            Your Vote
+                        </span>
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+        @if (canVote && User.Identity?.IsAuthenticated == true)
+        {
+            <div class="row g-3 mt-2">
+
+                <div class="col-md-6">
+
+                    <form asp-controller="ReportVotes"
+                          asp-action="Vote"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               name="stationReportId"
+                               value="@Model.Id" />
+
+                        <input type="hidden"
+                               name="voteType"
+                               value="@((int)VoteType.StillAnIssue)" />
+
+                        <button type="submit"
+                                class="btn btn-outline-warning w-100">
+                            <i class="bi bi-exclamation-circle me-2"></i>
+                            Still an Issue
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <form asp-controller="ReportVotes"
+                          asp-action="Vote"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               name="stationReportId"
+                               value="@Model.Id" />
+
+                        <input type="hidden"
+                               name="voteType"
+                               value="@((int)VoteType.NoLongerAnIssue)" />
+
+                        <button type="submit"
+                                class="btn btn-outline-success w-100">
+                            <i class="bi bi-check-circle me-2"></i>
+                            No Longer an Issue
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+        }
+        else if (canVote)
+        {
+            <p class="report-details-muted mt-3 mb-0">
+                <a asp-area="Identity"
+                   asp-page="/Account/Login">
+                    Log in
+                </a>
+                to vote on this report.
+            </p>
+        }
+        else
+        {
+            <p class="report-details-muted mt-3 mb-0">
+                Voting is closed for this report.
+            </p>
+        }
 
     </div>
 
