@@ -1,0 +1,74 @@
+﻿
+/* Error Page Layout */
+.error-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 70vh;
+    padding: 48px 20px;
+}
+
+/* Error Content */
+.error-content {
+    width: 100%;
+    max-width: 600px;
+    text-align: center;
+}
+
+/* Error Icon */
+.error-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 24px;
+    background-color: rgba(46, 204, 113, 0.08);
+    border: 1px solid rgba(46, 204, 113, 0.2);
+    border-radius: 50%;
+    color: #2ecc71;
+    font-size: 40px;
+}
+
+/* Error Code */
+.error-code {
+    margin-bottom: 8px;
+    color: #2ecc71;
+    font-size: clamp(80px, 12vw, 120px);
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* Error Title */
+.error-title {
+    margin-bottom: 20px;
+    var(--text-primary);
+    font-size: 30px;
+    font-weight: 600;
+}
+
+/* Error Description */
+.error-description {
+    margin-bottom: 8px;
+    color: #94a3b8;
+    .error-title font-size: 17px;
+}
+
+/* Error Subtitle */
+.error-subtitle {
+    margin-bottom: 32px;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+/* Error Actions */
+.error-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+    .error-actions .btn {
+        padding: 10px 24px;
+        border-radius: 8px;
+    }
