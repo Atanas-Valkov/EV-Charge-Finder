@@ -38,12 +38,23 @@ const marker = L.marker(
     .addTo(map);
 
 
-marker.bindPopup(`
-    <strong>${stationName}</strong>
-    <br>
-    ${stationAddress}
-`);
+const popupContent = document.createElement("div");
 
+const stationTitle = document.createElement("strong");
+stationTitle.textContent = stationName;
+
+const lineBreak = document.createElement("br");
+
+const stationAddressElement = document.createElement("span");
+stationAddressElement.textContent = stationAddress;
+
+popupContent.append(
+    stationTitle,
+    lineBreak,
+    stationAddressElement
+);
+
+marker.bindPopup(popupContent);
 
 requestAnimationFrame(() => {
     map.invalidateSize();

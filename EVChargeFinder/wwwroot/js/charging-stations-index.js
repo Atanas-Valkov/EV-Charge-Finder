@@ -230,49 +230,53 @@ stations.forEach(station => {
 
     marker.addTo(map);
 
-    marker.bindPopup(`
-        <div style="min-width: 210px;">
+    
+const popupContent = document.createElement("div");
+popupContent.style.minWidth = "210px";
 
-            <strong
-                style="
-                    font-size: 14px;
-                    color: #172033;
-                ">
-                ${station.Name}
-            </strong>
+const stationTitle = document.createElement("strong");
+stationTitle.style.fontSize = "14px";
+stationTitle.style.color = "#172033";
+stationTitle.textContent = station.Name ?? "";
 
-            <br>
+const operatorElement = document.createElement("span");
+operatorElement.style.color = "#64748b";
+operatorElement.style.fontSize = "12px";
+operatorElement.textContent = station.Operator ?? "";
 
-            <span
-                style="
-                    color: #64748b;
-                    font-size: 12px;
-                ">
-                ${station.Operator}
-            </span>
+const cityElement = document.createElement("span");
+cityElement.textContent = station.City ?? "";
 
-            <br><br>
+const addressElement = document.createElement("span");
+addressElement.textContent = station.Address ?? "";
 
-            ${station.City ?? ""}
+const chargingDetails = document.createElement("strong");
+chargingDetails.textContent =
+    `${station.ChargingType} · ${displayPower} kW`;
 
-            <br>
+const detailsLink = document.createElement("a");
+detailsLink.href =
+    `/ChargingStations/Details/${encodeURIComponent(station.Id)}`;
+detailsLink.textContent = "View details";
 
-            ${station.Address}
+popupContent.append(
+    stationTitle,
+    document.createElement("br"),
+    operatorElement,
+    document.createElement("br"),
+    document.createElement("br"),
+    cityElement,
+    document.createElement("br"),
+    addressElement,
+    document.createElement("br"),
+    document.createElement("br"),
+    chargingDetails,
+    document.createElement("br"),
+    document.createElement("br"),
+    detailsLink
+);
 
-            <br><br>
+marker.bindPopup(popupContent);
 
-            <strong>
-                ${station.ChargingType}
-                ·
-                ${displayPower} kW
-            </strong>
 
-            <br><br>
-
-            <a href="/ChargingStations/Details/${station.Id}">
-                View details
-            </a>
-
-        </div>
-    `);
 });
