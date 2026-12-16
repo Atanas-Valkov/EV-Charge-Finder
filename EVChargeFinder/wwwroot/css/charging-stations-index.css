@@ -1104,3 +1104,40 @@
     font-weight: 700;
 }
 
+/* Favorite Column */
+.favorite-column {
+    width: 48px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Favorite Button */
+.favorite-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary, #94a3b8);
+    font-size: 19px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+    .favorite-toggle-btn:hover,
+    .favorite-toggle-btn.is-favorite {
+        color: #2ecc71;
+    }
+
+    .favorite-toggle-btn:disabled {
+        opacity: 0.5;
+        cursor: wait;
+    }
+
+    .favorite-toggle-btn:focus-visible {
+        outline: 2px solid #2ecc71;
+        outline-offset: 2px;
+    }

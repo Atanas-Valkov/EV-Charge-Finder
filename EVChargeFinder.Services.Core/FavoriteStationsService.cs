@@ -96,5 +96,14 @@ namespace EVChargeFinder.Services.Core
             return await _dbContext.FavoriteStations
                 .AnyAsync(fs => fs.ChargingStationId == chargingStationId && fs.UserId == currentUserId);
         }
+
+        public async Task<HashSet<int>> GetFavoriteStationIdsAsync( string currentUserId)
+        {
+            return await _dbContext.FavoriteStations
+                .AsNoTracking()
+                .Where(fs => fs.UserId == currentUserId)
+                .Select(fs => fs.ChargingStationId)
+                .ToHashSetAsync();
+        }
     }
 }

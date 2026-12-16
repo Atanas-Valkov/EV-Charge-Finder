@@ -2,90 +2,95 @@
 @using System.Text.Json
 
 @{
-	ViewData["Title"] = "Charging Stations";
+    ViewData["Title"] = "Charging Stations";
 
-	var mapStations = Model.MapStations
-		.Select(station => new
-		{
-			station.Id,
-			station.Name,
-			station.City,
-			station.Address,
-			station.Latitude,
-			station.Longitude,
-			Operator = station.OperatorName,
-			station.ChargingType,
-			station.MaxPowerKw
-		});
-
-	string stationsJson = JsonSerializer.Serialize(mapStations);
+    string stationsJson = JsonSerializer.Serialize(
+        Model.MapStations.Select(station => new
+        {
+            station.Id,
+            station.Name,
+            station.City,
+            station.Address,
+            station.Latitude,
+            station.Longitude,
+            Operator = station.OperatorName,
+            station.ChargingType,
+            station.MaxPowerKw
+        }));
 }
 
 @section Styles
 {
-	<link rel="stylesheet"
-	      href="~/css/charging-stations-index.css"
-	      asp-append-version="true" />
+    <link rel="stylesheet"
+          href="~/css/charging-stations-index.css"
+          asp-append-version="true" />
 }
 
 <div class="container stations-page">
 
-<!-- =========================================PAGE HEADER========================================== -->
+    <!-- PAGE HEADER -->
 
-<div class="stations-header">
+    <div class="stations-header">
 
-	<div class="row align-items-center">
+        <div class="row align-items-center">
 
-		<div class="col-md-8">
+            <div class="col-md-8">
 
-			<h1 class="stations-title">
-				Charging Stations
-			</h1>
+                <h1 class="stations-title">
+                    Charging Stations
+                </h1>
 
-			<p class="stations-subtitle">
-				Find and explore electric vehicle charging stations
-			</p>
+                <p class="stations-subtitle">
+                    Find and explore electric vehicle charging stations
+                </p>
 
-		</div>
+            </div>
 
-	</div>
+        </div>
+
+    </div>
+
+    <!-- DASHBOARD METRICS -->
+
+    <partial name="Partials/_ChargingStationsMetrics"
+             model="Model" />
+
+    <partial name="Partials/_ChargingStationsFilters"
+             model="Model" />
+
+    <!-- MAP -->
+
+    <partial name="Partials/_ChargingStationsMap" />
+
+    <!-- STATIONS LIST -->
+
+    <partial name="Partials/_ChargingStationsList"
+             model="Model" />
+
+    <partial name="Partials/_ChargingStationsPagination"
+             model="Model" />
 
 </div>
 
-
-<!-- =========================================DASHBOARD METRICS========================================== -->
-
-<partial name="Partials/_ChargingStationsMetrics"
-         model="Model" />
-
-<partial name="Partials/_ChargingStationsFilters"
-         model="Model" />
-
-<!-- =========================================MAP========================================== -->
-
-<partial name="Partials/_ChargingStationsMap" />
-
-<!-- ==============================STATIONS LIST ========================================== -->
-
-<partial name="Partials/_ChargingStationsList"
-         model="Model" />
-
-<partial name="Partials/_ChargingStationsPagination"
-         model="Model" />
-
-</div> <!-- close .container stations-page -->
-
-
-
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <div id="favorite-antiforgery" hidden>
+        @Html.AntiForgeryToken()
+    </div>
+}
 
 <script id="stationsData" type="application/json">
     @Html.Raw(stationsJson)
 </script>
 
-
 @section Scripts
 {
-	<script src="~/js/charging-stations-index.js"
-	        asp-append-version="true">
-    </script>
+    <script src="~/js/charging-stations-index.js"
+            asp-append-version="true"></script>
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <script src="~/js/favorite-stations.js"
+                asp-append-version="true"></script>
+    }
 }

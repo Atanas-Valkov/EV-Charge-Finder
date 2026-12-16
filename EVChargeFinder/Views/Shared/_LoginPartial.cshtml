@@ -3,59 +3,96 @@
 @inject UserManager<IdentityUser> UserManager
 
 @{
-	string currentPage = ViewContext.RouteData.Values["page"]?.ToString() ?? "";
+    string currentPage = ViewContext.RouteData.Values["page"]?.ToString() ?? "";
+    string currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
 
-	bool isRegisterActive = currentPage == "/Account/Register";
-	bool isLoginActive = currentPage == "/Account/Login";
-	bool isManageActive = currentPage.StartsWith(
-		"/Account/Manage/",
-		StringComparison.OrdinalIgnoreCase);
+    bool isRegisterActive = currentPage == "/Account/Register";
+    bool isLoginActive = currentPage == "/Account/Login";
+
+    bool isManageActive = currentPage.StartsWith(
+        "/Account/Manage/",
+        StringComparison.OrdinalIgnoreCase);
+
+    bool isFavoritesActive = currentController == "FavoriteStations";
+    bool isAccountActive = isManageActive || isFavoritesActive;
 }
 
 <ul class="navbar-nav">
-	@if (SignInManager.IsSignedIn(User))
-	{
-		<li class="nav-item">
-			<a class="nav-link app-nav-link @(isManageActive ? "active" : "")"
-			   asp-area="Identity"
-			   asp-page="/Account/Manage/Index"
-			   aria-current="@(isManageActive ? "page" : null)"
-			   title="Manage">
-				Hello @User.Identity?.Name!
-			</a>
-		</li>
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <li class="nav-item dropdown">
 
-		<li class="nav-item">
-			<form class="d-flex"
-			      asp-area="Identity"
-			      asp-page="/Account/Logout"
-			      asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+            <button type="button"
+                    class="nav-link app-nav-link dropdown-toggle @(isAccountActive ? "active" : "")"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false">
 
-				<button type="submit"
-				        class="nav-link btn btn-link app-nav-link">
-					Logout
-				</button>
-			</form>
-		</li>
-	}
-	else
-	{
-		<li class="nav-item">
-			<a class="nav-link app-nav-link @(isRegisterActive ? "active" : "")"
-			   asp-area="Identity"
-			   asp-page="/Account/Register"
-			   aria-current="@(isRegisterActive ? "page" : null)">
-				Register
-			</a>
-		</li>
+                <i class="bi bi-person-circle me-1"></i>
+                Hello @User.Identity?.Name!
 
-		<li class="nav-item">
-			<a class="nav-link app-nav-link @(isLoginActive ? "active" : "")"
-			   asp-area="Identity"
-			   asp-page="/Account/Login"
-			   aria-current="@(isLoginActive ? "page" : null)">
-				Login
-			</a>
-		</li>
-	}
+            </button>
+
+            <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark">
+
+                <li>
+                    <a class="dropdown-item @(isManageActive ? "active" : "")"
+                       asp-area="Identity"
+                       asp-page="/Account/Manage/Index">
+
+                        <i class="bi bi-person-gear me-2"></i>
+                        Manage Account
+
+                    </a>
+                </li>
+
+                <li>
+                    <a class="dropdown-item @(isFavoritesActive ? "active" : "")"
+                       asp-area=""
+                       asp-controller="FavoriteStations"
+                       asp-action="Index">
+
+                        <i class="bi bi-heart me-2"></i>
+                        Favorite Stations
+
+                    </a>
+                </li>
+
+            </ul>
+
+        </li>
+
+        <li class="nav-item">
+            <form class="d-flex"
+                  asp-area="Identity"
+                  asp-page="/Account/Logout"
+                  asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+
+                <button type="submit"
+                        class="nav-link btn btn-link app-nav-link">
+                    Logout
+                </button>
+
+            </form>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link app-nav-link @(isRegisterActive ? "active" : "")"
+               asp-area="Identity"
+               asp-page="/Account/Register"
+               aria-current="@(isRegisterActive ? "page" : null)">
+                Register
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link app-nav-link @(isLoginActive ? "active" : "")"
+               asp-area="Identity"
+               asp-page="/Account/Login"
+               aria-current="@(isLoginActive ? "page" : null)">
+                Login
+            </a>
+        </li>
+    }
 </ul>

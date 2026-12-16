@@ -1,0 +1,74 @@
+﻿@model EVChargeFinder.ViewModels.FavoriteStations.FavoriteStationsIndexViewModel
+
+@{
+	ViewData["Title"] = "Favorite Stations";
+}
+
+@section Styles
+{
+	<link rel="stylesheet"
+	      href="~/css/favorite-stations-index.css"
+	      asp-append-version="true" />
+}
+
+<div id="favorite-antiforgery" hidden>
+	@Html.AntiForgeryToken()
+</div>
+
+<section class="container favorite-stations-page py-4">
+
+	<nav aria-label="breadcrumb" class="mb-4">
+		<ol class="breadcrumb">
+
+			<li class="breadcrumb-item">
+				<a asp-controller="Home"
+				   asp-action="Index">
+					Home
+				</a>
+			</li>
+
+			<li class="breadcrumb-item active"
+			    aria-current="page">
+				Favorite Stations
+			</li>
+
+		</ol>
+	</nav>
+
+	<header class="favorite-stations-header">
+
+		<div>
+			<h1>Favorite Stations</h1>
+
+			<p>Access your saved charging stations.</p>
+		</div>
+
+		<i class="bi bi-heart-fill favorite-header-icon"></i>
+
+	</header>
+
+	<div class="favorite-stations-panel">
+
+		<div class="favorite-stations-panel-header">
+
+			<h2>Saved Stations</h2>
+
+			<span id="favorite-stations-count"
+			      class="text-secondary">
+				@Model.Stations.Count stations
+			</span>
+
+		</div>
+
+		<partial name="Partial/_FavoriteStationsList"
+		         model="Model.Stations" />
+
+	</div>
+
+</section>
+
+@section Scripts
+{
+	<script src="~/js/favorite-stations.js"
+	        asp-append-version="true"></script>
+}

@@ -1,0 +1,91 @@
+﻿@using EVChargeFinder.ViewModels.FavoriteStations
+@model IReadOnlyList<FavoriteStationsIndexItemViewModel>
+
+@if (Model.Count == 0)
+{
+    <div class="favorite-empty-state">
+
+        <i class="bi bi-heart"></i>
+
+        <h3>No favorite stations yet</h3>
+
+        <p>Save your favorite charging stations for quick access.</p>
+
+        <a asp-controller="ChargingStations"
+           asp-action="Index"
+           class="btn btn-success">
+
+            <i class="bi bi-ev-station me-2"></i>
+            Explore Charging Stations
+
+        </a>
+
+    </div>
+}
+else
+{
+    <div class="favorite-stations-list">
+
+        @foreach (FavoriteStationsIndexItemViewModel station in Model)
+        {
+            <article class="favorite-station-card"
+                     data-station-id="@station.ChargingStationId">
+
+                <div class="favorite-station-info">
+
+                    <div class="favorite-station-icon">
+                        <i class="bi bi-lightning-charge-fill"></i>
+                    </div>
+
+                    <div class="favorite-station-details">
+
+                        <h3 class="favorite-station-name">
+                            @station.StationName
+                        </h3>
+
+                        <p class="favorite-station-operator">
+                            @station.OperatorName
+                        </p>
+
+                        <p class="favorite-station-address">
+                            <i class="bi bi-geo-alt"></i>
+                            @station.Address
+                        </p>
+
+                        <span class="favorite-station-date">
+                            Added on @station.AddedAt.ToString("dd-MM-yyyy")
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="favorite-station-actions">
+
+                    <button type="button"
+                            class="favorite-toggle-btn is-favorite"
+                            data-station-id="@station.ChargingStationId"
+                            aria-label="Remove from favorites"
+                            title="Remove from favorites">
+
+                        <i class="bi bi-heart-fill"></i>
+
+                    </button>
+
+                    <a asp-controller="ChargingStations"
+                       asp-action="Details"
+                       asp-route-id="@station.ChargingStationId"
+                       class="btn btn-sm btn-outline-success">
+
+                        View Details
+                        <i class="bi bi-arrow-right ms-1"></i>
+
+                    </a>
+
+                </div>
+
+            </article>
+        }
+
+    </div>
+}

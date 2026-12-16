@@ -1,243 +1,263 @@
 ﻿@model ChargingStationsIndexViewModel
 @using EVChargeFinder.Data.DbModels.Enums
+@using EVChargeFinder.ViewModels.ChargingStations
 
 <div class="dashboard-card stations-list-card">
 
-	<div class="section-header">
+    <div class="section-header">
 
-		<h2 class="section-title">
+        <h2 class="section-title">
 
-			<i class="bi bi-list-ul"></i>
+            <i class="bi bi-list-ul"></i>
 
-			Charging Stations
+            Charging Stations
 
-		</h2>
+        </h2>
 
+        <span class="stations-total">
 
-		<span class="stations-total">
+            @Model.StationsCount total
 
-			@Model.StationsCount total
+        </span>
 
-		</span>
+    </div>
 
-	</div>
+    @if (!Model.Stations.Any())
+    {
+        <div class="empty-stations">
 
+            <i class="bi bi-ev-station"></i>
 
-	@if (!Model.Stations.Any())
-	{
-		<div class="empty-stations">
+            <h5>
+                No charging stations found
+            </h5>
 
-			<i class="bi bi-ev-station"></i>
+            <p class="mb-0">
+                There are currently no stations available.
+            </p>
 
-			<h5>
-				No charging stations found
-			</h5>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
 
-			<p class="mb-0">
-				There are currently no stations available.
-			</p>
+            <table class="table stations-table">
 
-		</div>
-	}
-	else
-	{
-		<div class="table-responsive">
+                <thead>
 
-			<table class="table stations-table">
+                    <tr>
 
-				<thead>
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <th class="favorite-column">
+                                <i class="bi bi-heart"></i>
+                            </th>
+                        }
 
-				<tr>
+                        <th>
+                            Name
+                        </th>
 
-					<th>
-						Name
-					</th>
+                        <th>
+                            Operator
+                        </th>
 
-					<th>
-						Operator
-					</th>
+                        <th>
+                            City
+                        </th>
 
-					<th>
-						City
-					</th>
+                        <th>
+                            Address
+                        </th>
 
-					<th>
-						Address
-					</th>
+                        <th>
+                            Status
+                        </th>
 
-					<th>
-						Status
-					</th>
+                    </tr>
 
-				</tr>
+                </thead>
 
-				</thead>
+                <tbody>
 
+                    @foreach (ChargingStationIndexItemViewModel station in Model.Stations)
+                    {
+                        <tr>
 
-				<tbody>
+                            @if (User.Identity?.IsAuthenticated == true)
+                            {
+                                <td class="favorite-column">
 
-				@foreach (var station in Model.Stations)
-				{
-					<tr>
+                                    <button type="button"
+                                            class="favorite-toggle-btn @(station.IsFavorite ? "is-favorite" : "")"
+                                            data-station-id="@station.Id"
+                                            aria-pressed="@(station.IsFavorite ? "true" : "false")"
+                                            aria-label="@(station.IsFavorite ? "Remove from favorites" : "Add to favorites")"
+                                            title="@(station.IsFavorite ? "Remove from favorites" : "Add to favorites")">
 
-						<td>
+                                        <i class="bi @(station.IsFavorite ? "bi-heart-fill" : "bi-heart")"></i>
 
-							<a asp-controller="ChargingStations"
-							   asp-action="Details"
-							   asp-route-id="@station.Id"
-							   class="station-name-link">
-								@station.Name
-							</a>
+                                    </button>
 
-						</td>
+                                </td>
+                            }
 
+                            <td>
 
-						<td>
+                                <a asp-controller="ChargingStations"
+                                   asp-action="Details"
+                                   asp-route-id="@station.Id"
+                                   class="station-name-link">
 
-							@if (station.OperatorName != null)
-							{
-								<span class="operator-name">
-									@station.OperatorName
-								</span>
-							}
-							else
-							{
-								<span class="text-muted">
-									N/A
-								</span>
-							}
+                                    @station.Name
 
-						</td>
+                                </a>
 
+                            </td>
 
-						<td>
+                            <td>
 
-							@if (!string.IsNullOrWhiteSpace(station.City))
-							{
-								<span class="city-name">
-									@station.City
-								</span>
-							}
-							else
-							{
-								<span class="text-muted">
-									N/A
-								</span>
-							}
+                                @if (station.OperatorName != null)
+                                {
+                                    <span class="operator-name">
+                                        @station.OperatorName
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">
+                                        N/A
+                                    </span>
+                                }
 
-						</td>
+                            </td>
 
+                            <td>
 
-						<td>
+                                @if (!string.IsNullOrWhiteSpace(station.City))
+                                {
+                                    <span class="city-name">
+                                        @station.City
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">
+                                        N/A
+                                    </span>
+                                }
 
-							<span class="station-address">
-								@station.Address
-							</span>
+                            </td>
 
-						</td>
+                            <td>
 
+                                <span class="station-address">
+                                    @station.Address
+                                </span>
 
-						<td>
+                            </td>
 
-							@if (station.Status == ChargingStationStatus.Active)
-							{
-								<span class="status-badge status-active">
+                            <td>
 
-									<span class="status-dot"></span>
+                                @if (station.Status == ChargingStationStatus.Active)
+                                {
+                                    <span class="status-badge status-active">
 
-									Active
+                                        <span class="status-dot"></span>
 
-								</span>
-							}
+                                        Active
 
-							else if (station.Status == ChargingStationStatus.Inactive)
-							{
-								<span class="status-badge status-inactive">
+                                    </span>
+                                }
 
-									<span class="status-dot"></span>
+                                else if (station.Status == ChargingStationStatus.Inactive)
+                                {
+                                    <span class="status-badge status-inactive">
 
-									Inactive
+                                        <span class="status-dot"></span>
 
-								</span>
-							}
+                                        Inactive
 
-							else if (station.Status == ChargingStationStatus.PartiallyAvailable)
-							{
-								<span class="status-badge status-partial">
+                                    </span>
+                                }
 
-									<span class="status-dot"></span>
+                                else if (station.Status == ChargingStationStatus.PartiallyAvailable)
+                                {
+                                    <span class="status-badge status-partial">
 
-									Partially Available
+                                        <span class="status-dot"></span>
 
-								</span>
-							}
+                                        Partially Available
 
-							else if (station.Status == ChargingStationStatus.Unavailable)
-							{
-								<span class="status-badge status-unavailable">
+                                    </span>
+                                }
 
-									<span class="status-dot"></span>
+                                else if (station.Status == ChargingStationStatus.Unavailable)
+                                {
+                                    <span class="status-badge status-unavailable">
 
-									Unavailable
+                                        <span class="status-dot"></span>
 
-								</span>
-							}
+                                        Unavailable
 
-							else if (station.Status == ChargingStationStatus.Maintenance)
-							{
-								<span class="status-badge status-maintenance">
+                                    </span>
+                                }
 
-									<span class="status-dot"></span>
+                                else if (station.Status == ChargingStationStatus.Maintenance)
+                                {
+                                    <span class="status-badge status-maintenance">
 
-									Maintenance
+                                        <span class="status-dot"></span>
 
-								</span>
-							}
+                                        Maintenance
 
-							else if (station.Status == ChargingStationStatus.Faulted)
-							{
-								<span class="status-badge status-faulted">
+                                    </span>
+                                }
 
-									<span class="status-dot"></span>
+                                else if (station.Status == ChargingStationStatus.Faulted)
+                                {
+                                    <span class="status-badge status-faulted">
 
-									Faulted
+                                        <span class="status-dot"></span>
 
-								</span>
-							}
+                                        Faulted
 
-							else if (station.Status == ChargingStationStatus.Offline)
-							{
-								<span class="status-badge status-offline">
+                                    </span>
+                                }
 
-									<span class="status-dot"></span>
+                                else if (station.Status == ChargingStationStatus.Offline)
+                                {
+                                    <span class="status-badge status-offline">
 
-									Offline
+                                        <span class="status-dot"></span>
 
-								</span>
-							}
+                                        Offline
 
-							else
-							{
-								<span class="status-badge status-unknown">
+                                    </span>
+                                }
 
-									<span class="status-dot"></span>
+                                else
+                                {
+                                    <span class="status-badge status-unknown">
 
-									Unknown
+                                        <span class="status-dot"></span>
 
-								</span>
-							}
+                                        Unknown
 
-						</td>
+                                    </span>
+                                }
 
-					</tr>
-				}
+                            </td>
 
-				</tbody>
+                        </tr>
+                    }
 
-			</table>
+                </tbody>
 
-		</div>
-	}
+            </table>
 
+        </div>
+    }
 
 </div>

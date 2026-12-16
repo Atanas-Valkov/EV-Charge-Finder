@@ -24,6 +24,8 @@
 
         public decimal MaxPowerKw { get; set; }
 
+        public bool IsFavorite { get; set; }
+
         public ChargingStationIndexItemViewModel[] MapStations { get; set; }
             = Array.Empty<ChargingStationIndexItemViewModel>();
     }
