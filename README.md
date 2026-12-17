@@ -1,231 +1,258 @@
-# ⚡ EVChargeFinder
+<div align="center">
 
-**Find EV charging stations, explore connectors, and manage your charging history.**
+# EVChargeFinder
 
-EVChargeFinder is a web application built with **ASP.NET Core MVC (.NET 10)** and **SQL Server**. It combines a public charging-station directory and an interactive map with a personal charging-session dashboard for registered users.
+**Find your next charging station. Track your energy. Share updates with other EV drivers.**
 
-The project was developed as part of the **SoftUni ASP.NET Core MVC Fundamentals** learning path. It demonstrates MVC architecture, Entity Framework Core, relational data modeling, application services, input validation, ASP.NET Core Identity, and role-based authorization.
+![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)
+![ASP.NET Core MVC](https://img.shields.io/badge/ASP.NET%20Core-MVC-512BD4)
+![C%23](https://img.shields.io/badge/C%23-239120?logo=sharp&logoColor=white)
+![Entity Framework Core](https://img.shields.io/badge/Entity%20Framework-Core-512BD4)
+![SQL Server](https://img.shields.io/badge/SQL%20Server-Database-CC2927)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-5-7952B3?logo=bootstrap&logoColor=white)
 
-![EVChargeFinder home page artwork](EVChargeFinder/wwwroot/images/ev-home-hero.webp)
+![EVChargeFinder home page](docs/images/home.webp)
 
-> The image above is the background artwork used on the Home page. Station and session data are stored locally in SQL Server; the application is **not** connected to a live charging-network availability API.
+[Overview](#overview) · [Features](#features) · [Architecture](#architecture) · [Database](#database) · [Getting Started](#getting-started)
+
+</div>
+
+## Overview
+
+EVChargeFinder is an ASP.NET Core MVC web application for electric vehicle drivers in Bulgaria. It brings charging station discovery, personal charging records, vehicle specifications and community-reported station issues into one application.
+
+The project was developed as part of the SoftUni ASP.NET Core Advanced course. It demonstrates layered application design, relational data modeling, MVC, asynchronous database access and user-specific functionality.
+
+### Demonstration dataset
+
+| Charging stations | Charging connectors | Charging operators | Solution projects |
+| :---: | :---: | :---: | :---: |
+| 402 | 933 | 19 | 7 |
+
+These figures reflect the development dataset shown in the application screenshots. Station information and prices are stored data, not a guarantee of current availability or live pricing.
 
 ## Features
 
-### 🔎 Charging Stations — public access
+### Charging station discovery
 
-Visitors can browse stations without creating an account or signing in.
+- Interactive Leaflet map with Mapbox map tiles, color-coded AC, DC and AC/DC station markers, and user geolocation.
+- Search by name, address, city or operator.
+- Filter by charging type, station status, operator and connector type.
+- Station details with location, operator, charging power, connector type, price per kWh and recorded status.
+- Paginated station listings.
 
-- Explore charging stations on an interactive **Leaflet** map and in a paginated list.
-- Search by station name, city, address, or operator.
-- Filter by **charging type (AC, DC, AC/DC)**, station status, operator, and connector type.
-- See station counts, active-station counts, operator counts, and connector counts.
-- View station details, location, operator, status, connector types, charging power, and prices.
-- Display the filtered station set on the map, independently of the current list page.
+![Charging station search and map](docs/images/charging-stations.webp)
 
-### 🔋 Charging Sessions — signed-in users
+<details>
+<summary>Charging station details</summary>
 
-Registered users can manage their own charging history.
+![Charging station details with connector information](docs/images/station-details.webp)
 
-- **Create, view, edit, and delete** charging-session records.
-- Select a station and then a connector from a dependent dropdown.
-- Record charging start/end times, consumed energy (kWh), and the applied price per kWh.
-- Calculate total charging cost on the server.
-- Search sessions by charging-station name and filter by a date range.
-- Browse results with pagination.
-- View dashboard metrics: **total sessions, total energy, total cost, and average charging duration**.
-- Explore **daily energy consumption** and the **five most-used connectors** through dashboard components and charts.
+</details>
 
-Editing is currently restricted to completed sessions.
+### Charging history and analytics
 
-### 🔐 Authentication and access control
+Authenticated users can create, view, edit and delete personal charging sessions, with server-side validation of dates, energy and pricing.
 
-- Registration, login, logout, and account management with **ASP.NET Core Identity**.
-- New accounts receive the **User** role upon successful registration.
-- **User** role: access to the user's own charging sessions.
-- **Admin** role: access to all charging sessions.
-- Ownership checks are applied in the service layer to session read and write operations, not only to visible UI links.
-- Charging-station browsing, searching, and details are available anonymously.
-- Account deletion removes the related charging-session records through an EF Core / SQL Server **cascade-delete** relationship.
+The dashboard summarizes recorded sessions, energy consumption, charging cost and average duration. Chart.js visualizes energy over selectable periods, while filters and pagination help users explore their history.
 
-### ✅ Validation and data integrity
+[View the charging sessions dashboard](docs/images/charging-sessions.webp)
 
-Charging-session input is checked with Data Annotations, cross-field validation, and service-level rules. The current rules include:
+### Personal vehicle management
 
-- End time must be later than start time.
-- Charging duration must not exceed **96 hours**.
-- The selected station must exist, and the connector must belong to that station.
-- Entered energy cannot exceed the theoretical maximum based on connector power and duration.
-- The applied price cannot exceed the selected connector's configured price.
-- Energy and applied price accept at most **two decimal places** in the create/edit input models.
-- Total cost is calculated from energy and price, rounded to two decimal places.
+Users can register their EVs, assign nicknames, edit their vehicles and archive vehicles they no longer use. A shared vehicle specification catalog supports dependent brand, model and modification selection, production year validation and reference information about batteries, range, connector compatibility and charging power.
 
-## Technology stack
+<details>
+<summary>My Cars</summary>
 
-**Backend**
-- C# / **.NET 10**
-- **ASP.NET Core MVC** and Razor Views
-- **ASP.NET Core Identity** for authentication and roles
-- **Entity Framework Core 10**, migrations, and LINQ
-- **Microsoft SQL Server**
-- Dependency injection and asynchronous service methods
+![Personal vehicle list](docs/images/my-cars.webp)
 
-**Frontend**
-- HTML, CSS, JavaScript, and **Bootstrap 5**
-- **Leaflet 1.9.4** for interactive maps
-- **Tom Select 2.4.3** for searchable select controls
-- **Chart.js 4.4.8** for charging-session analytics
-- **Bootstrap Icons 1.11.3**
-- Responsive dark-themed UI
+</details>
 
-## Solution architecture
+### Community and station reports
 
-The solution is organized into seven projects, with responsibilities separated between presentation, services, data, and shared definitions.
+- Submit station issues with a report category, description, optional connector and optional photo.
+- Browse reports by search term, type or status.
+- Confirm whether an issue remains present through community voting.
+- Change an existing vote instead of creating duplicate votes.
+- Automatically expire outdated reports. Positive votes can extend the expiration interval according to the report type. Negative-vote rules can expire a report early.
 
-```text
-EVChargeFinder.slnx
-│
-├── EVChargeFinder/                 ASP.NET Core MVC web app
-│   ├── Areas/Identity/            Account pages
-│   ├── Controllers/               MVC actions and authorization
-│   ├── Views/                     Razor views and partial views
-│   └── wwwroot/                   CSS, JavaScript, images and libraries
-│
-├── EVChargeFinder.InputModels/     Input models and request validation
-├── EVChargeFinder.ViewModels/      Models used by Razor views
-├── EVChargeFinder.Services.Core/   Business logic and service interfaces
-├── EVChargeFinder.Data/            DbContext, EF configurations,
-│                                   migrations and database seeding
-├── EVChargeFinder.Data.DbModels/   Entity models and enumerations
-└── EVChargeFinder.GCommon/         Shared constants and validation values
-```
+![Community dashboard with recent station reports](docs/images/community.webp)
 
-**Application flow**
+<details>
+<summary>Station report submission form</summary>
+
+![Create a station report](docs/images/create-report.webp)
+
+</details>
+
+### Favorite stations
+
+Authenticated users can save or remove favorite stations through heart buttons in the station list. A personal favorites page provides quick access to their saved stations. AJAX updates the interface without requiring a full page reload for each action.
+
+## Technology Stack
+
+| Area | Technologies |
+| --- | --- |
+| Backend | C#, .NET 10, ASP.NET Core MVC |
+| Data | Entity Framework Core, SQL Server, LINQ |
+| Authentication | ASP.NET Core Identity |
+| Frontend | Razor Views, HTML, CSS, JavaScript, Bootstrap 5, Bootstrap Icons |
+| Interactive components | TomSelect, Chart.js, Fetch API |
+| Maps | Leaflet, Mapbox, OpenStreetMap |
+| Development | Visual Studio, Git, GitHub |
+
+## Architecture
+
+The solution separates presentation, business logic, persistence and shared definitions across seven projects. Controllers coordinate requests, services implement application behavior, and EF Core manages database operations. Input models and view models define separate boundaries for inbound data and presentation.
 
 ```text
-Browser / Razor Views
-        │
-        ▼
-MVC Controllers ───── ASP.NET Core Identity / Authorization
-        │
-        ▼
-Service interfaces and implementations
-        │
-        ▼
-Entity Framework Core / ApplicationDbContext
-        │
-        ▼
-SQL Server
+EVChargeFinder
+├── 01-Web
+│   ├── EVChargeFinder
+│   ├── EVChargeFinder.InputModels
+│   └── EVChargeFinder.ViewModels
+├── 02-Services
+│   └── EVChargeFinder.Services.Core
+├── 03-Data
+│   ├── EVChargeFinder.Data
+│   └── EVChargeFinder.Data.DbModels
+└── 04-Shared
+    └── EVChargeFinder.GCommon
 ```
 
-Controller actions delegate the main station and session operations to `IChargingStationService` and `IChargingSessionService`. The service layer is responsible for querying, validation, and ownership restrictions.
+The following diagram illustrates the logical request flow (rather than an exhaustive project-reference graph).
 
-## Database model
-
-The core domain contains four entities:
-
-- **Operator**: charging-network operator information.
-- **ChargingStation**: name, address, city, geographic coordinates, status, source metadata, and operator.
-- **Connector**: connector number, type, power, price, status, and parent station.
-- **ChargingSession**: selected connector, session times, energy, price, cost, and owning Identity user.
-
-```text
-Operator
-  └── ChargingStation
-        └── Connector
-              └── ChargingSession
-                    └── IdentityUser (owner)
+```mermaid
+flowchart TD
+    Browser["Browser / Razor UI"] --> Web["MVC controllers"]
+    Web --> Input["Input models and validation"]
+    Web --> Services["Service interfaces and implementations"]
+    Services --> Context["ApplicationDbContext / EF Core"]
+    Context --> Database[("SQL Server")]
+    Context --> Models["Database entities"]
+    Services --> ViewModels["View models"]
+    ViewModels --> Web
+    Shared["Shared constants and validation rules"] -.-> Input
+    Shared -.-> Models
+    Background["Report expiration background service"] --> Context
 ```
 
-A station belongs to an operator, connectors belong to a station, and each session references a connector. Personal sessions reference an ASP.NET Core Identity user. The `UserId` association is optional in the data model to accommodate existing/seeded records.
+### Background processing
 
-## Getting started
+A hosted background service checks for outdated station reports while the application is running. Community voting also participates in the report lifecycle. This keeps historical reports visible while preventing expired reports from remaining indefinitely active.
 
-### Requirements
+## Database
 
-- **.NET 10 SDK**
-- **SQL Server**, SQL Server Express, or SQL Server LocalDB
-- A version of Visual Studio compatible with .NET 10, or another editor with the .NET CLI
-- EF Core command-line tools if using the CLI for migrations
+The relational database contains charging infrastructure, charging sessions, personal cars, vehicle specifications, favorites, station reports and votes, together with ASP.NET Core Identity tables.
 
-### 1. Clone the repository
+- Station operators own multiple charging stations.
+- Charging stations have multiple connectors, reports and saved-favorite records.
+- Charging sessions reference a connector and a user.
+- Cars reference a user and a vehicle specification.
+- Station reports reference a station and a user, and optionally a connector.
+- Votes reference one report and one user.
 
-```bash
-git clone https://github.com/Atanas-Valkov/EV-Charge-Finder.git
-cd EV-Charge-Finder
+Composite unique indexes prevent duplicate favorites for the same user and station, and duplicate vote records for the same user and report.
+
+<!-- Add the final verified ER diagram exported from Draw.io:
+![EVChargeFinder database entity relationship diagram](docs/images/database-erd.png)
+-->
+
+## Authentication and Security
+
+ASP.NET Core Identity handles registration, login, logout, password hashing and roles. Public station browsing and authenticated user-specific operations are separated through authorization rules.
+
+Security measures implemented in the application include:
+
+- Entity Framework Core LINQ queries instead of manually concatenated SQL.
+- Razor output encoding and safer DOM construction for charging station map popups.
+- Anti-forgery validation for state-changing form and AJAX requests.
+- Server-side validation of identifiers and ownership checks in user-specific operations.
+- Configurable Identity password and account-lockout policies.
+- HTTPS redirection and HSTS outside the development environment.
+- Custom error pages for HTTP 400, 404 and 500 responses.
+
+These measures are not a claim of comprehensive security certification. Automated test coverage and further security review remain future work.
+
+## Getting Started
+
+### Prerequisites
+
+- .NET 10 SDK.
+- Visual Studio with the ASP.NET and web development workload, or an equivalent .NET development environment.
+- A running Microsoft SQL Server instance accessible from the development machine.
+- A Mapbox public access token for the map tiles.
+
+### 1. Clone and open the solution
+
+Clone this repository from GitHub using Visual Studio or Git. Open the EVChargeFinder solution in Visual Studio, select the web project as the startup project and restore NuGet packages.
+
+### 2. Configure local settings
+
+Set the development environment and use **Manage User Secrets** on the startup web project to supply a local connection string and the development seed-user password. The following JSON is an example of the configuration shape expected by the startup code. Replace the values locally and do not commit real credentials.
+
+```json
+{
+  "ConnectionStrings": {
+    "DevConnectionString": "Server=YOUR_SQL_SERVER;Database=EVChargeFinder;Integrated Security=True;TrustServerCertificate=True"
+  },
+  "SeedUsers": {
+    "Password": "REPLACE_WITH_A_STRONG_LOCAL_PASSWORD"
+  },
+  "Identity": {
+    "SignIn": {
+      "RequireConfirmedEmail": false,
+      "RequireConfirmedAccount": false,
+      "RequireConfirmedPhoneNumber": false
+    },
+    "User": {
+      "RequireUniqueEmail": true
+    },
+    "Lockout": {
+      "MaxFailedAccessAttempts": 5,
+      "DefaultLockoutTimeSpan": 10
+    },
+    "Password": {
+      "RequireDigit": true,
+      "RequireLowercase": true,
+      "RequireUppercase": true,
+      "RequiredLength": 8,
+      "RequiredUniqueChars": 3,
+      "RequireNonAlphanumeric": true
+    }
+  }
+}
 ```
 
-### 2. Restore and build
+This example assumes Windows integrated authentication for local SQL Server development; adapt it to your own server and authentication method. The lockout duration is expressed in minutes, matching the startup code. The Identity settings belong under the `Identity` key, not `IdentityOptions`. Email confirmation is disabled in this local example because an email delivery service is not configured.
 
-```bash
-dotnet restore EVChargeFinder.slnx
-dotnet build EVChargeFinder.slnx
+Configure the Mapbox public token using the configuration key referenced by the map partial views. Do not publish private tokens.
+
+### 3. Initialize the database
+
+In Visual Studio, open **Tools → NuGet Package Manager → Package Manager Console**, with EVChargeFinder as the startup project, and run:
+
+```powershell
+Update-Database -Project EVChargeFinder.Data -StartupProject EVChargeFinder
 ```
 
-### 3. Configure the database connection
+The EF Core seeding configuration provides initial operator, station, connector, charging-session and vehicle specification data when the database is initialized through migrations. Development role and user seeding runs at application startup.
 
-The web project reads the connection string named **`DevConnectionString`** in `Program.cs`.
+### 4. Run the application
 
-For a local SQL Server LocalDB installation, configure it with **.NET User Secrets** rather than committing a password:
+Select the HTTPS launch profile in Visual Studio and press F5 or Ctrl+F5. Open the local URL shown by the application, register a local account and explore the station map and personal features.
 
-```bash
-dotnet user-secrets set "ConnectionStrings:DevConnectionString" "Server=(localdb)\MSSQLLocalDB;Database=EVChargeFinder;Trusted_Connection=True;TrustServerCertificate=True;" --project EVChargeFinder
-```
+## Future Improvements
 
-Adapt the server name and authentication settings for your own SQL Server instance. Do not commit production credentials, personal secrets, or private connection strings.
-
-### 4. Create/update the database
-
-From the repository root:
-
-```bash
-dotnet ef database update --project EVChargeFinder.Data --startup-project EVChargeFinder
-```
-
-The repository includes EF Core migrations. Its database-seeding configuration populates operators, stations, connectors, and demonstration charging sessions.
-
-**Fresh-installation caveat:** The current development `IdentityRoleSeeder` also expects three pre-existing accounts (`user1@test.test`, `user2@test.test`, and `admin@test.test`) when the application starts in Development. It throws an exception if they do not exist. For a clean installation, this development seeder needs to be made tolerant of missing accounts, or those accounts must be provisioned beforehand. No sample passwords are included in this README. This is a remaining setup issue, not an automatic first-run feature.
-
-### 5. Run the application
-
-```bash
-dotnet run --project EVChargeFinder --launch-profile https
-```
-
-The checked-in HTTPS launch profile uses **`https://localhost:7174`**. The HTTP profile uses **`http://localhost:5021`**. You can also launch the `EVChargeFinder` startup project from Visual Studio.
-
-If prompted to trust a local HTTPS development certificate, follow the .NET development-certificate setup for your operating system.
-
-## How to explore the application
-
-1. Open **Charging Stations** as a guest to try search, filters, station details, and the map.
-2. Register a new account and sign in to access **Charging Sessions**.
-3. Create a session by choosing a station and a valid connector, then enter its time range and energy usage.
-4. Review the calculated cost, edit or remove a completed record, and inspect the dashboard metrics and charts.
-5. Use the account-management pages to review account options and personal-data deletion.
-
-**Permissions:** Guests can browse station data. Regular users can manage their own sessions. Admin access to other users' session data requires an explicitly assigned Admin role; registration does not create an admin account.
-
-## Demo data and project scope
-
-Charging operators, station records, connectors, and demonstration sessions are supplied through the repository's local database seeders. They are intended to demonstrate the application; station/connector status and pricing should **not** be treated as verified live information. The app does not initiate real vehicle charging, reserve a charger, or process payments.
-
-Account confirmation in development can use the standard Identity development confirmation-link flow. **A production email sender is not configured** in this project.
-
-## Verification
-
-The following flows have been exercised during development:
-
-- Registration, login, logout, and User/Admin role behavior.
-- Anonymous station navigation, search, and details.
-- Charging-session ownership restrictions, including protection against opening another user's session by ID.
-- Account deletion and related charging-session cascade deletion.
-- Session creation and input validation during manual testing.
-
-These are manual development checks, **not a claim of automated test coverage**.
+- Dedicated administration area and report moderation.
+- Automated unit and integration testing.
+- Improved concurrency handling for community voting.
+- Live charging operator data integrations.
+- Production deployment, email delivery and operational monitoring.
 
 ## Author
 
-Developed by [Atanas Valkov](https://github.com/Atanas-Valkov) as an ASP.NET Core MVC educational project.
+**Atanas Valkov**
 
-Repository: [github.com/Atanas-Valkov/EV-Charge-Finder](https://github.com/Atanas-Valkov/EV-Charge-Finder)
+SoftUni ASP.NET Core Advanced project · 2026
