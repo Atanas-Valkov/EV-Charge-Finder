@@ -155,9 +155,11 @@ The relational database contains charging infrastructure, charging sessions, per
 
 Composite unique indexes prevent duplicate favorites for the same user and station, and duplicate vote records for the same user and report.
 
-<!-- Add the final verified ER diagram exported from Draw.io:
-![EVChargeFinder database entity relationship diagram](docs/images/database-erd.png)
--->
+### Entity Relationship Diagram
+
+![EVChargeFinder database entity relationship diagram](docs/images/database-erd.webp)
+
+*Design overview illustrating the Fundamentals and Advanced schema. The diagram is not a complete migration snapshot: fields marked with a plus sign are design additions that have not all been verified against the current database, and some Identity tables are omitted.*
 
 ## Authentication and Security
 
